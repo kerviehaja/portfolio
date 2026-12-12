@@ -561,3 +561,65 @@ body, .band, .modal-content, .course-card, .pa-card, .skill, .facts div, .note-b
 .pa-card .pa-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .pa-badge { display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 700; line-height: 1.3; }
 :root[data-theme="dark"] .pa-badge { background: var(--pink); }
+
+/* =========================================================================
+   PAGE VIEWS — each menu item is its own page (no long scrolling page)
+   ========================================================================= */
+.view[hidden] { display: none !important; }
+.view {
+  min-height: 100vh; display: flex; flex-direction: column;
+  animation: viewIn .35s ease both;
+}
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.view > .container-xl:first-child { flex: 1 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; }
+.hero.view { align-items: stretch; justify-content: center; }
+html { scroll-padding-top: 0; }
+@media (max-width: 1199.98px) { .view { min-height: calc(100vh - 0px); } .band.view { padding-top: 96px; } }
+
+/* Previous / Next pager */
+.pager {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px;
+  width: 100%; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line);
+}
+.band-ink .pager, .hero .pager { border-top-color: var(--ink-line); }
+.pager-link {
+  display: flex; flex-direction: column; gap: 4px; padding: 16px 20px; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--white); color: inherit; text-decoration: none;
+  box-shadow: var(--shadow-sm); transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.pager-link.next { text-align: right; align-items: flex-end; grid-column: 2; }
+.pager-link:hover, .pager-link:focus-visible { border-color: var(--pink); box-shadow: var(--shadow-md); transform: translateY(-2px); color: inherit; }
+.pager-dir { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.pager-name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+.pager-link:hover .pager-name { color: var(--pink-ink); }
+.pager-link .bi-arrow-right, .pager-link .bi-arrow-left { transition: transform .18s ease; }
+.pager-link:hover .bi-arrow-right { transform: translateX(3px); }
+.pager-link:hover .bi-arrow-left { transform: translateX(-3px); }
+/* pager on dark pages (hero, labs) */
+.hero .pager-link, .band-ink .pager-link { background: rgba(255,255,255,.04); border-color: var(--ink-line); color: #fff; box-shadow: none; }
+.hero .pager-dir, .band-ink .pager-dir { color: #8fb3c0; }
+.hero .pager-link:hover .pager-name, .band-ink .pager-link:hover .pager-name { color: #ff8ab6; }
+:root[data-theme="dark"] .pager-link { background: #0b2f3e; }
+@media (max-width: 575.98px) { .pager-name { font-size: 1rem; } .pager-link { padding: 14px 16px; } }
+.pager { border-top: 0; padding-top: 0; }
+.course-card p { text-align: left; hyphens: manual; }
+
+/* ---------------- Brand logo (badge image, transparent) ---------------- */
+.sb-head { position: relative; justify-content: center; padding: 4px 6px 16px; }
+.sb-id { display: block; margin: 0 auto; border-radius: 12px; }
+.sb-logo {
+  display: block; width: auto; height: clamp(96px, 21vh, 190px); max-width: 100%;
+  filter: drop-shadow(0 6px 18px rgba(255, 46, 126, .28));
+  transition: transform .25s ease;
+}
+.sb-id:hover .sb-logo { transform: scale(1.03); }
+.sb-head .btn-close { position: absolute; top: 2px; right: 2px; }
+.tb-brand { padding: 2px 0; }
+.tb-logo { display: block; height: 48px; width: auto; filter: drop-shadow(0 2px 8px rgba(255, 46, 126, .3)); }
+@media (min-width: 1200px) and (max-height: 860px) { .sb-head { padding-bottom: 10px; } .sb-logo { height: clamp(88px, 17vh, 150px); } }
+@media (min-width: 1200px) and (max-height: 740px) { .sb-logo { height: clamp(76px, 13vh, 110px); } }
+@media (min-width: 1200px) and (max-height: 600px) { .sb-logo { height: 64px; } }
+.sb-logo { height: clamp(90px, 15vh, 165px); }
+@media (min-width: 1200px) and (max-height: 860px) { .sb-logo { height: clamp(80px, 13vh, 120px); } }
+@media (min-width: 1200px) and (max-height: 740px) { .sb-logo { height: clamp(70px, 11.5vh, 96px); } }
+@media (min-width: 1200px) and (max-height: 600px) { .sb-logo { height: 60px; } }

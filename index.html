@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kervie H. Haja · CS 412 Operating Systems Portfolio</title>
   <meta name="claude:search" content="A web-based academic portfolio for a CS 412 Operating Systems course. Visitors browse five course modules, open each progress assessment and the assignment to read the original submitted answers, and see skills and a learning reflection. Bold personal-site layout with a dark hero, signal waveform illustration and pink accent; also called a student e-portfolio or course portfolio.">
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <meta name="description" content="Academic portfolio of Kervie H. Haja (BSCS 4-1) for CS 412 – Operating Systems.">
 
   <!-- Bootstrap 5 + Bootstrap Icons + fonts (bundled locally in assets/vendor, so the site also works offline) -->
@@ -29,36 +30,22 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Logo: KH monogram (also saved as assets/images/logo.svg) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="kh-mark" viewBox="0 0 48 48">
-    <rect width="48" height="48" rx="12" fill="#ff2e7e"/>
-    <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 13v22"/><path d="M25 13 13.5 24 25 35"/><path d="M25 13v22M36 13v22M25 24h11"/>
-    </g>
-  </symbol>
-</svg>
-
 
 <!-- ================= NAVIGATION =================
      One sidebar: fixed on the left from 1200px up, slide-in (offcanvas) below that. -->
 <header class="topbar d-xl-none">
-  <a class="tb-brand" href="#home"><svg class="logo" aria-hidden="true"><use href="#kh-mark"/></svg>Kervie H. Haja</a>
+  <a class="tb-brand" href="#home" aria-label="Kervie H. Haja – Home"><img class="tb-logo" src="assets/images/logo-badge.webp" alt="" width="520" height="532"></a>
   <div class="d-flex align-items-center gap-2">
     <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"><i class="bi bi-moon-stars"></i></button>
     <button type="button" class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation"><i class="bi bi-list"></i></button>
   </div>
 </header>
 
-<aside class="offcanvas-xl offcanvas-end sidebar" tabindex="-1" id="sidebar" aria-labelledby="sbName">
+<aside class="offcanvas-xl offcanvas-end sidebar" tabindex="-1" id="sidebar" aria-label="Site navigation">
   <div class="sb-inner">
     <div class="sb-head">
-      <a href="#home" class="sb-id">
-        <svg class="logo logo-lg" aria-hidden="true"><use href="#kh-mark"/></svg>
-        <span>
-          <span class="sb-name" id="sbName">Kervie H. Haja</span>
-          <span class="sb-meta">BSCS 4-1 · CS 412</span>
-        </span>
+      <a href="#home" class="sb-id" aria-label="Kervie H. Haja – Home">
+        <img class="sb-logo" src="assets/images/logo-badge.webp" alt="" width="520" height="532">
       </a>
       <button type="button" class="btn-close btn-close-white d-xl-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close navigation"></button>
     </div>
@@ -84,7 +71,6 @@
         <button type="button" data-set-theme="light" aria-pressed="false"><i class="bi bi-sun"></i>Light</button>
         <button type="button" data-set-theme="dark" aria-pressed="false"><i class="bi bi-moon-stars"></i>Dark</button>
       </div>
-      <p class="sb-copy">Academic Portfolio · CS 412 – Operating Systems</p>
     </div>
   </div>
 </aside>

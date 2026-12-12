@@ -7,6 +7,8 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 ## Features
 
 - Sidebar navigation: fixed on the left on wide screens (≥1200px), slides in from a menu button on smaller screens. The current section is highlighted as you scroll.
+- Pages: every sidebar item opens its own page (no long scrolling page), with Previous / Next buttons at the bottom. Links like `…/#skills` open that page directly.
+- Logo: `assets/images/logo-badge.webp` (transparent background) in the sidebar and phone top bar; `logo-badge.png` is the full-size original.
 - Light / dark mode: use the switch at the bottom of the sidebar, or the sun/moon button in the top bar on small screens. The choice is remembered in the browser. If nothing is saved, the site follows the device setting.
 
 ## Project structure

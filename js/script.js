@@ -240,47 +240,81 @@
     if (el) bootstrap.Collapse.getOrCreateInstance(el, { toggle: false }).show();
   });
 
-  /* ---------- In-page links: scroll by script ----------
-     Handles every "#section" link (sidebar, buttons, footer) in JavaScript
-     instead of relying on the browser's hash jump. This works the same on a
-     normal host, from a local file, and inside embedded/sandboxed viewers. */
+  /* ---------- Page views: one section per menu item ----------
+     Each sidebar item opens its own page instead of scrolling a long document.
+     Links to anything inside a page (e.g. #mod-m3) open that page first. */
   const sidebar = $('#sidebar');
   const smallScreen = () => window.matchMedia('(max-width: 1199.98px)').matches;
-  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const navLinks = [...document.querySelectorAll('#sideNav .nav-link')];
+  const views = navLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+  views.forEach(v => v.classList.add('view'));
 
-  const scrollToSection = id => {
+  // Previous / Next pager at the bottom of each page
+  views.forEach((v, i) => {
+    const prev = views[i - 1], next = views[i + 1];
+    const label = el => navLinks.find(l => l.getAttribute('href') === '#' + el.id).textContent.trim();
+    const pager = document.createElement('nav');
+    pager.className = 'pager container-xl';
+    pager.setAttribute('aria-label', 'Page navigation');
+    pager.innerHTML = `
+      ${prev ? `<a class="pager-link" href="#${prev.id}"><span class="pager-dir"><i class="bi bi-arrow-left"></i>Previous</span><span class="pager-name">${esc(label(prev))}</span></a>` : '<span></span>'}
+      ${next ? `<a class="pager-link next" href="#${next.id}"><span class="pager-dir">Next<i class="bi bi-arrow-right"></i></span><span class="pager-name">${esc(label(next))}</span></a>` : '<span></span>'}`;
+    v.appendChild(pager);
+  });
+
+  const viewOf = id => {
+    const el = document.getElementById(id);
+    return el ? (el.classList.contains('view') ? el : el.closest('.view')) : null;
+  };
+
+  let currentView = null;
+  const showView = (id, focusTarget) => {
+    const view = viewOf(id) || views[0];
+    if (view !== currentView) {
+      views.forEach(v => { v.hidden = v !== view; });
+      currentView = view;
+      navLinks.forEach(l => {
+        const on = l.getAttribute('href') === '#' + view.id;
+        l.classList.toggle('active', on);
+        if (on) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+      });
+      document.title = `${navLinks.find(l => l.classList.contains('active')).textContent.trim()} · Kervie H. Haja · CS 412`;
+    }
     const target = document.getElementById(id);
-    if (!target) return;
-    const offset = smallScreen() ? 68 : 0;                 // height of the top bar on small screens
-    const top = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? 'auto' : 'smooth' });
-    // move keyboard focus to the destination once scrolling has finished (for screen readers)
-    let done = false;
-    const settle = () => {
-      if (done) return; done = true;
-      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-    };
-    window.addEventListener('scrollend', settle, { once: true });
-    setTimeout(settle, 1200);                              // fallback for browsers without scrollend
-    // highlight right away; scrollspy keeps it in sync afterwards
-    document.querySelectorAll('#sideNav .nav-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    if (target && target !== view) {
+      // a spot inside the page (e.g. a module): bring it into view
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+    if (focusTarget) {
+      const f = target || view;
+      if (!f.hasAttribute('tabindex')) f.setAttribute('tabindex', '-1');
+      f.focus({ preventScroll: true });
+    }
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* sandboxed viewer */ }
   };
 
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#"]');
     if (!link || link.getAttribute('href').length < 2) return;
     const id = link.getAttribute('href').slice(1);
-    if (!document.getElementById(id)) return;
+    if (id === 'main') { e.preventDefault(); const h = currentView.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } return; }
+    if (!viewOf(id)) return;
     e.preventDefault();
     const oc = bootstrap.Offcanvas.getInstance(sidebar);
     if (smallScreen() && oc && sidebar.classList.contains('show')) {
-      sidebar.addEventListener('hidden.bs.offcanvas', () => scrollToSection(id), { once: true });
+      sidebar.addEventListener('hidden.bs.offcanvas', () => showView(id, true), { once: true });
       oc.hide();
     } else {
-      scrollToSection(id);
+      showView(id, true);
     }
   });
+
+  // open the page named in the address (e.g. …/#skills), otherwise Home
+  const startId = (location.hash || '').slice(1);
+  showView(viewOf(startId) ? startId : views[0].id, false);
+  window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (viewOf(id)) showView(id, false); });
 
   /* ---------- Light / dark theme ---------- */
   const root = document.documentElement;
@@ -309,25 +343,4 @@
     ($('.sb-id') || document.body).focus({ preventScroll: true });
   });
 
-  /* ---------- Active section highlight ----------
-     The section whose top has passed 35% of the window height is "current".
-     At the very bottom of the page, the last section wins. */
-  const navLinks = [...document.querySelectorAll('#sideNav .nav-link')];
-  const sections = navLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
-  let ticking = false;
-  const updateActive = () => {
-    ticking = false;
-    const line = window.innerHeight * 0.35;
-    let current = sections[0];
-    for (const sec of sections) if (sec.getBoundingClientRect().top <= line) current = sec;
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
-    navLinks.forEach(l => {
-      const on = l.getAttribute('href') === '#' + current.id;
-      l.classList.toggle('active', on);
-      if (on) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
-    });
-  };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateActive); } }, { passive: true });
-  window.addEventListener('resize', updateActive);
-  updateActive();
 }
