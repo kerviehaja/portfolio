@@ -99,7 +99,7 @@
 <header id="home" class="hero">
   <div class="container-xl">
     <div class="row align-items-center g-4 g-lg-5">
-      <div class="col-lg-7">
+      <div class="col-lg-9 col-xl-8">
         <p class="hero-kicker">CS 412 – Operating Systems · BSCS 4-1</p>
         <h1 class="hero-name">Kervie<br>H. Haja</h1>
         <p class="hero-lead">This portfolio documents my learning journey in Operating Systems: from how an OS manages the CPU, through servers and their installation, to the protocols and services that keep a network running. Every answer shown here is my own submitted work.</p>
@@ -113,34 +113,7 @@
           <div><dt id="statAsg">–</dt><dd>assignment</dd></div>
         </dl>
       </div>
-      <div class="col-lg-5">
-        <!-- Hero picture: the course as a signal passing through five modules -->
-        <figure class="hero-art" aria-label="Illustration: a signal passing through the five course modules">
-          <svg viewBox="0 0 560 460" role="img" aria-hidden="true">
-            <defs>
-              <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff2e7e"/><stop offset="1" stop-color="#7fd6f0"/></linearGradient>
-            </defs>
-            <!-- terminal card -->
-            <rect x="40" y="20" width="480" height="150" rx="14" fill="#0b2f3e" stroke="#1d4a5c"/>
-            <circle cx="66" cy="44" r="6" fill="#ff2e7e"/><circle cx="86" cy="44" r="6" fill="#7fd6f0"/><circle cx="106" cy="44" r="6" fill="#dff1f7" opacity=".5"/>
-            <text x="64" y="84" fill="#7fd6f0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17">$ whoami</text>
-            <text x="64" y="110" fill="#dff1f7" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17">kervie · bscs 4-1</text>
-            <text x="64" y="136" fill="#7fd6f0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17">$ ls cs412/</text>
-            <text x="64" y="160" fill="#dff1f7" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15">os  servers  install  net-a  net-b</text>
-            <!-- waveform -->
-            <g id="wave" fill="url(#g1)"></g>
-            <!-- module nodes -->
-            <g font-family="Space Grotesk, system-ui, sans-serif" font-size="13" fill="#dff1f7" text-anchor="middle">
-              <circle cx="70"  cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="70"  y="335" font-weight="700">1</text><text x="70"  y="378">OS</text>
-              <circle cx="175" cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="175" y="335" font-weight="700">2</text><text x="175" y="378">Servers</text>
-              <circle cx="280" cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="280" y="335" font-weight="700">3</text><text x="280" y="378">Install</text>
-              <circle cx="385" cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="385" y="335" font-weight="700">4</text><text x="385" y="378">TCP / UDP</text>
-              <circle cx="490" cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="490" y="335" font-weight="700">5</text><text x="490" y="378">DNS / DHCP</text>
-            </g>
-            <text x="280" y="430" text-anchor="middle" fill="#7fd6f0" font-family="Inter, system-ui, sans-serif" font-size="13">the course, one module at a time</text>
-          </svg>
-        </figure>
-      </div>
+
     </div>
   </div>
 </header>
@@ -154,6 +127,11 @@
         <figure class="profile-photo">
           <img src="assets/images/profile.webp" alt="Portrait of Kervie H. Haja" width="760" height="911" loading="lazy" decoding="async">
         </figure>
+        <!-- Phones: name and program under the photo -->
+        <div class="profile-caption d-md-none">
+          <p class="pc-name">Kervie H. Haja</p>
+          <p class="pc-role"><i class="bi bi-mortarboard" aria-hidden="true"></i>BS Computer Science · BSCS 4-1</p>
+        </div>
       </div>
       <div class="col-md-8">
         <h2 class="sec-title">About me</h2>
@@ -162,10 +140,10 @@
         <p>CS 412 – Operating Systems asked me to look underneath the applications I use every day: how the operating system shares one CPU among many programs, what a server needs in order to serve, and how devices find and talk to each other on a network.</p>
         <p>I built this portfolio to keep a clear record of that work. It collects my progress assessments and assignment for the course, organized by module, so my instructor and anyone else can see what I studied and how I explained it.</p>
         <div class="row g-3 mt-2 facts-row">
-          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k">Program</p><p class="fact-v">BS Computer Science</p></div></div></div>
-          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k">Year &amp; section</p><p class="fact-v">4th year · BSCS 4-1</p></div></div></div>
-          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k">Course</p><p class="fact-v">CS 412 – Operating Systems</p></div></div></div>
-          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k">Portfolio type</p><p class="fact-v">Web-based academic portfolio</p></div></div></div>
+          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-mortarboard" aria-hidden="true"></i>Program</p><p class="fact-v">BS Computer Science</p></div></div></div>
+          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-calendar3" aria-hidden="true"></i>Year &amp; section</p><p class="fact-v">4th year · BSCS 4-1</p></div></div></div>
+          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-cpu" aria-hidden="true"></i>Course</p><p class="fact-v">CS 412 – Operating Systems</p></div></div></div>
+          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-globe2" aria-hidden="true"></i>Portfolio type</p><p class="fact-v">Web-based academic portfolio</p></div></div></div>
         </div>
       </div>
     </div>
@@ -302,7 +280,7 @@
   <div class="container-xl text-center">
     <div class="d-flex justify-content-center gap-2 mb-3" id="footSocial" role="navigation" aria-label="Social media"></div>
     <nav class="foot-links justify-content-center" aria-label="Footer">
-      <a href="#modules">Modules</a><a href="#assessments">Assessments</a><a href="#reflection">Reflection</a><a href="#home">Back to top</a>
+      <a href="#home">Back to top</a>
     </nav>
     <p class="small mb-0 foot-copy">© <span id="year">2026</span> Kervie H. Haja. All rights reserved.</p>
   </div>

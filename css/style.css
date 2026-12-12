@@ -1117,3 +1117,37 @@ body[data-bg="white"] { background: var(--white); }
 @media (max-width: 1199.98px) {
   .hero-stats > div { flex-direction: column; justify-content: flex-start; }
 }
+
+/* =========================================================================
+   ABOUT ME — phones: profile card, left-aligned bio, details as one list
+   ========================================================================= */
+.fact-k i { margin-right: 6px; color: var(--pink-ink); }
+@media (max-width: 767.98px) {
+  #about .row { --bs-gutter-y: 1.25rem; }
+  #about .profile-photo { max-width: 210px; border-radius: 18px; box-shadow: 0 14px 30px rgba(6,34,46,.22); }
+  .profile-caption { text-align: center; margin-top: 16px; }
+  .pc-name { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; margin: 0; text-align: center !important; }
+  .pc-role { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0; padding: 5px 12px; border-radius: 999px;
+             background: var(--white); border: 1px solid var(--line); font-size: .82rem; font-weight: 600; color: var(--muted); }
+  .pc-role i { color: var(--pink-ink); }
+  #about .sec-title { font-size: 1.6rem; margin-bottom: 10px; }
+  #about p { text-align: left !important; hyphens: manual !important; }
+  #about .lead-ink { font-size: 1.05rem; line-height: 1.6; }
+
+  /* details: one bordered list, label left · value right */
+  #about .facts-row {
+    --bs-gutter-x: 0; --bs-gutter-y: 0; margin: 22px 0 0;
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--white); box-shadow: var(--shadow-sm);
+  }
+  #about .facts-row > .col-6 { width: 100%; }
+  #about .facts-row > .col-6 + .col-6 .fact { border-top: 1px solid var(--line); }
+  #about .fact { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+  #about .fact .card-body { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; }
+  #about .fact-k { margin: 0; font-size: .84rem; white-space: nowrap; }
+  #about .fact-v { font-size: .9rem; text-align: right !important; }
+}
+@media (max-width: 767.98px) {
+  #about .profile-caption, #about .profile-caption p { text-align: center !important; }
+  #about .profile-caption .pc-role { display: inline-flex; }
+  #about .col-md-8 { margin-top: 8px; }
+}
