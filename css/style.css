@@ -1191,3 +1191,10 @@ p { margin-bottom: var(--p-gap); }
   .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "lead" "cta" "stats"; }
   .hero-lead { text-align: left; max-width: 62ch; }
 }
+
+/* Justified text on every screen size (desktop, tablet and phone).
+   Hyphenation keeps the spacing even in narrow phone columns. */
+main p, main li, main blockquote, .modal p, .modal li {
+  text-align: justify !important; text-justify: inter-word;
+  hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
+}
