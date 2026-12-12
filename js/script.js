@@ -325,19 +325,6 @@
   const views = navLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
   views.forEach(v => v.classList.add('view'));
 
-  // Previous / Next pager at the bottom of each page
-  views.forEach((v, i) => {
-    const prev = views[i - 1], next = views[i + 1];
-    const label = el => navLinks.find(l => l.getAttribute('href') === '#' + el.id).textContent.trim();
-    const pager = document.createElement('nav');
-    pager.className = 'pager container-xl';
-    pager.setAttribute('aria-label', 'Page navigation');
-    pager.innerHTML = `
-      ${prev ? `<a class="pager-link" href="#${prev.id}"><span class="pager-dir"><i class="bi bi-arrow-left"></i>Previous</span><span class="pager-name">${esc(label(prev))}</span></a>` : '<span></span>'}
-      ${next ? `<a class="pager-link next" href="#${next.id}"><span class="pager-dir">Next<i class="bi bi-arrow-right"></i></span><span class="pager-name">${esc(label(next))}</span></a>` : '<span></span>'}`;
-    v.appendChild(pager);
-  });
-
   const viewOf = id => {
     const el = document.getElementById(id);
     return el ? (el.classList.contains('view') ? el : el.closest('.view')) : null;
