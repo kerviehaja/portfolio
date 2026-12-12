@@ -17,6 +17,10 @@
   <link rel="stylesheet" href="css/style.css">
   <script>
     /* Apply the saved / system colour theme before the page paints */
+    /* Keep "#section" out of the address while the page loads, so the browser
+       doesn't jump past the header; script.js opens that page itself. */
+    window.__startHash = location.hash;
+    if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     (function () {
       var t = null;
       try { t = localStorage.getItem('cs412-theme'); } catch (e) {}
@@ -190,9 +194,11 @@
 <!-- ================= PROGRESS ASSESSMENTS ================= -->
 <section id="assessments" class="band band-white">
   <div class="container-xl">
-    <h2 class="sec-title">Progress assessments &amp; module outputs</h2>
-    <p class="sec-sub">Each card opens my original submitted answer, with a short note on the task and approach.</p>
-    <div class="filter-row" role="group" aria-label="Filter by module" id="paFilters"><!-- filled by script.js --></div>
+    <h2 class="visually-hidden">Progress assessments</h2>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+      <div class="filter-row mb-0" role="group" aria-label="Filter by module" id="paFilters"><!-- filled by script.js --></div>
+      <p class="pa-count mb-0" id="paCount" aria-live="polite"></p>
+    </div>
     <div class="row g-3" id="paGrid"><!-- filled by script.js --></div>
   </div>
 </section>
@@ -247,21 +253,13 @@
 
 <!-- ================= FOOTER ================= -->
 <footer class="site-footer">
-  <div class="container-xl">
-    <div class="row g-4 align-items-end">
-      <div class="col-md-7">
-        <p class="foot-name">Kervie H. Haja</p>
-        <p class="mb-0">BSCS 4-1 · CS 412 – Operating Systems · Academic Portfolio</p>
-      </div>
-      <div class="col-md-5 text-md-end">
-        <div class="d-flex gap-2 justify-content-md-end mb-3 foot-social" id="footSocial" role="navigation" aria-label="Social media"></div>
-        <nav class="foot-links" aria-label="Footer">
-          <a href="#modules">Modules</a><a href="#assessments">Assessments</a><a href="#reflection">Reflection</a><a href="#home">Back to top</a>
-        </nav>
-        <!-- Contact details intentionally left out. Add your school email here if you want it public. -->
-        <p class="small mb-0">© <span id="year">2026</span> Kervie H. Haja. All rights reserved.</p>
-      </div>
-    </div>
+  <!-- Shown on phones and tablets only (hidden on desktop). Everything centred. -->
+  <div class="container-xl text-center">
+    <div class="d-flex justify-content-center gap-2 mb-3" id="footSocial" role="navigation" aria-label="Social media"></div>
+    <nav class="foot-links justify-content-center" aria-label="Footer">
+      <a href="#modules">Modules</a><a href="#assessments">Assessments</a><a href="#reflection">Reflection</a><a href="#home">Back to top</a>
+    </nav>
+    <p class="small mb-0 foot-copy">© <span id="year">2026</span> Kervie H. Haja. All rights reserved.</p>
   </div>
 </footer>
 

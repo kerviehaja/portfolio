@@ -104,17 +104,31 @@
 
   const renderPA = f => {
     const list = assessments.filter(o => f === 'all' || String(o.module) === f);
-    $('#paGrid').innerHTML = list.map(o => `
-      <div class="col-sm-6 col-lg-4 col-xl-3">
-        <button type="button" class="card pa-card h-100 w-100 text-start" data-output="${o.id}">
-          <div class="card-body d-flex flex-column">
-            <span class="pa-meta"><span class="badge text-bg-dark pa-badge">Module ${o.module}</span>${esc(o.label)}</span>
-            <h3 class="card-title">${esc(o.title)}</h3>
-            <p class="card-text">${esc(o.summary)}</p>
-            <span class="go mt-auto">Read submission <i class="bi bi-arrow-right"></i></span>
+    $('#paGrid').innerHTML = list.map(o => {
+      const m = MODULES.find(x => x.n === o.module);
+      const num = o.label.replace('Progress Assessment ', '');
+      return `
+      <div class="col-md-6 col-xl-4 col-wide-4">
+        <article class="card pa-card h-100">
+          <div class="card-header pa-head d-flex align-items-center gap-3">
+            <span class="pa-icon"><i class="bi ${m.icon}" aria-hidden="true"></i></span>
+            <div class="flex-grow-1 min-w-0">
+              <p class="pa-mod mb-0">Module ${o.module}</p>
+              <p class="pa-modname mb-0">${esc(m.title)}</p>
+            </div>
+            <span class="badge rounded-pill pa-num" title="${esc(o.label)}">PA ${esc(num)}</span>
           </div>
-        </button>
-      </div>`).join('');
+          <div class="card-body">
+            <h3 class="card-title pa-title">${esc(o.title)}</h3>
+            <p class="card-text pa-sum">${esc(o.summary)}</p>
+          </div>
+          <div class="card-footer pa-foot">
+            <button type="button" class="btn btn-outline-primary w-100 stretched-link" data-output="${o.id}" aria-label="Read submission: ${esc(o.title)}">Read submission<i class="bi bi-arrow-right"></i></button>
+          </div>
+        </article>
+      </div>`;
+    }).join('');
+    $('#paCount').textContent = `Showing ${list.length} of ${assessments.length} progress assessments`;
   };
   renderPA('all');
   $('#paFilters').addEventListener('click', e => {
@@ -327,8 +341,13 @@
   });
 
   // open the page named in the address (e.g. …/#skills), otherwise Home
-  const startId = (location.hash || '').slice(1);
+  const startId = (window.__startHash || location.hash || '').slice(1);
   showView(viewOf(startId) ? startId : views[0].id, false);
+  // Start every page at the top: cancel the browser's own jump to the "#section" target
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  const toTopNow = () => { if (!viewOf(startId) || document.getElementById(startId) === viewOf(startId)) window.scrollTo(0, 0); };
+  requestAnimationFrame(toTopNow);
+  window.addEventListener('load', () => { toTopNow(); setTimeout(toTopNow, 60); }, { once: true });
   window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (viewOf(id)) showView(id, false); });
 
   /* ---------- Light / dark theme ---------- */
