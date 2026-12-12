@@ -46,7 +46,7 @@ All spacing comes from tokens at the top of `css/style.css`: an 8-point scale (`
 
 | Token | Phone | Tablet | Desktop |
 |---|---|---|---|
-| `--gutter` (side padding, and page top) | 20px | 28px | 40px |
+| `--gutter` (all four sides of the main content and the sidebar) | 20px | 28px | 40px |
 | `--section-y` (major section spacing) | 56px | 72px | 88px |
 | `--desc-gap` (description → content) | 24px | 28px | 32px |
 | `--p-gap` (paragraph spacing) | 14px | 16px | 16px |
