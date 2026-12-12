@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kervie H. Haja · CS 412 Operating Systems Portfolio</title>
-  <meta name="claude:search" content="A web-based academic portfolio for a CS 412 Operating Systems course. Visitors browse five course modules, open each progress assessment and the assignment to read the original submitted answers, and see skills and a learning reflection. Bold personal-site layout with a dark hero, signal waveform illustration and pink accent; also called a student e-portfolio or course portfolio.">
+  <meta name="claude:search" content="A web-based academic portfolio for a CS 412 Operating Systems course. Visitors browse five course modules, open each progress assessment and the assignment to read the original submitted answers, and see skills and a learning reflection. Clean blue, black and white design with light and dark modes, a sidebar menu and an interactive network background; also called a student e-portfolio or course portfolio.">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
   <meta name="description" content="Academic portfolio of Kervie H. Haja (BSCS 4-1) for CS 412 – Operating Systems.">
@@ -45,19 +45,23 @@
   <a class="navbar-brand app-brand" href="#home" aria-label="Kervie H. Haja – Home">
     <img src="assets/images/logo-badge.webp" alt="" width="520" height="532">
   </a>
-  <div class="ms-auto d-flex align-items-center gap-2" id="socialLinks" role="navigation" aria-label="Social media"></div>
+  <div class="ms-auto head-actions">
+    <div class="d-flex align-items-center gap-2" id="socialLinks" role="navigation" aria-label="Social media"></div>
+    <span class="head-divider" aria-hidden="true"></span>
+    <button type="button" class="btn btn-chrome btn-icon theme-toggle" data-theme-toggle aria-label="Switch colour theme" title="Switch light / dark mode"><i class="bi bi-moon-stars"></i></button>
+  </div>
 </nav>
 
 <!-- Phone / tablet top bar -->
 <nav class="navbar topbar fixed-top d-xl-none" aria-label="Site header">
   <a class="navbar-brand tb-brand" href="#home" aria-label="Kervie H. Haja – Home"><img class="tb-logo" src="assets/images/logo-badge.webp" alt="" width="520" height="532"></a>
   <div class="d-flex align-items-center gap-2">
-    <button type="button" class="btn btn-outline-light btn-icon" data-theme-toggle aria-label="Switch colour theme"><i class="bi bi-moon-stars"></i></button>
-    <button type="button" class="btn btn-outline-light btn-icon" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+    <button type="button" class="btn btn-chrome btn-icon theme-toggle" data-theme-toggle aria-label="Switch colour theme" title="Switch light / dark mode"><i class="bi bi-moon-stars"></i></button>
+    <button type="button" class="btn btn-chrome btn-icon" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation"><i class="bi bi-list"></i></button>
   </div>
 </nav>
 
-<aside class="offcanvas-xl offcanvas-end sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel" data-bs-theme="dark">
+<aside class="offcanvas-xl offcanvas-end sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel">
   <div class="offcanvas-header sb-head d-xl-none">
     <h2 class="offcanvas-title sb-title" id="sidebarLabel">Menu</h2>
     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close navigation"></button>
@@ -81,9 +85,9 @@
       <p class="sb-group mb-2">Appearance</p>
       <div class="btn-group w-100 theme-switch" role="group" aria-label="Colour theme">
         <input type="radio" class="btn-check" name="theme" id="themeLight" value="light" autocomplete="off">
-        <label class="btn btn-outline-light" for="themeLight"><i class="bi bi-sun"></i>Light</label>
+        <label class="btn" for="themeLight"><i class="bi bi-sun"></i>Light</label>
         <input type="radio" class="btn-check" name="theme" id="themeDark" value="dark" autocomplete="off">
-        <label class="btn btn-outline-light" for="themeDark"><i class="bi bi-moon-stars"></i>Dark</label>
+        <label class="btn" for="themeDark"><i class="bi bi-moon-stars"></i>Dark</label>
       </div>
     </div>
   </div>
@@ -104,7 +108,7 @@
         <p class="hero-lead">This portfolio documents my learning journey in Operating Systems: from how an OS manages the CPU, through servers and their installation, to the protocols and services that keep a network running. Every answer shown here is my own submitted work.</p>
         <div class="d-flex flex-wrap gap-3">
           <a href="#modules" class="btn btn-primary btn-lg">Explore My Portfolio<i class="bi bi-arrow-right"></i></a>
-          <a href="#reflection" class="btn btn-outline-light btn-lg"><i class="bi bi-journal-richtext"></i>View My Academic Journey</a>
+          <a href="#reflection" class="btn btn-outline-secondary btn-lg"><i class="bi bi-journal-richtext"></i>View My Academic Journey</a>
         </div>
         <dl class="hero-stats">
           <div><dt id="statModules">5</dt><dd>modules</dd></div>
@@ -120,19 +124,8 @@
 <!-- ================= ABOUT ================= -->
 <section id="about" class="band band-ice">
   <div class="container-xl">
-    <div class="row g-4 g-lg-5 align-items-center">
-      <div class="col-md-4">
-        <!-- Profile photo (transparent cut-out on a colour panel). Replace assets/images/profile.webp to change it. -->
-        <figure class="profile-photo">
-          <img src="assets/images/profile.webp" alt="Portrait of Kervie H. Haja" width="760" height="911" loading="lazy" decoding="async">
-        </figure>
-        <!-- Phones: name and program under the photo -->
-        <div class="profile-caption d-md-none">
-          <p class="pc-name">Kervie H. Haja</p>
-          <p class="pc-role"><i class="bi bi-mortarboard" aria-hidden="true"></i>BS Computer Science · BSCS 4-1</p>
-        </div>
-      </div>
-      <div class="col-md-8">
+    <div class="row">
+      <div class="col-12 about-wrap">
         <h2 class="sec-title">About me</h2>
         <p class="lead-ink">I'm <strong>Kervie H. Haja</strong>, a fourth-year student in the Bachelor of Science in Computer Science program, section BSCS 4-1.</p>
         <!-- EDIT: add a sentence or two in your own words about what draws you to computing. -->

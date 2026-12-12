@@ -14,7 +14,24 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 - Built with standard Bootstrap 5 components (navbar, nav-pills, offcanvas, cards, list-group, badges, btn-group, accordion, modal), re-coloured through Bootstrap's CSS variables.
 - Learning modules: module list on the left (swipeable on phones) with a detail panel for the selected module.
 - Background: one interactive network animation behind every page (follows the pointer, adapts its colours to light and dark pages, pauses when the tab is hidden and respects "reduce motion").
-- Light / dark mode: use the switch at the bottom of the sidebar, or the sun/moon button in the top bar on small screens. The choice is remembered in the browser. If nothing is saved, the site follows the device setting.
+
+## Theme (blue, black, white · light and dark modes)
+
+All colours live at the top of `css/style.css`:
+
+| Token | Colour | Used for |
+|---|---|---|
+| `--blue` | #2563EB | primary buttons, highlights, active navigation, icons |
+| `--blue-deep` | #1D4ED8 | hover states, blue text on light backgrounds |
+| `--black` | #111827 | body text (light mode), cards (dark mode) |
+| `--navy` | #0B1220 | headings (light mode), page background (dark mode) |
+| `--white` | #FFFFFF | page and card backgrounds (light mode) |
+| `--gray-50` | #F8FAFC | alternate page background, insets |
+| `--gray-500` | #64748B | secondary text, borders |
+
+Below the palette, two sets of **semantic tokens** (`--bg`, `--surface`, `--text`, `--muted`, `--border`, `--accent`, …) define what each colour is for in Light mode and in Dark mode. Every component, and Bootstrap itself (cards, list groups, modal, offcanvas, buttons), reads only these tokens. To restyle the site, change the palette or the tokens; components never need editing.
+
+**Switching themes:** the sun/moon button in the desktop header and the phone top bar, or the Light / Dark switch at the bottom of the sidebar. The choice is saved in the browser (`localStorage`, key `cs412-theme`) and kept across pages and reloads. On a first visit the site follows the device's light/dark setting. The background animation reads its colours from the same tokens.
 
 ## Project structure
 
@@ -63,8 +80,6 @@ All text lives in `js/data.js`:
 - `SKILLS`: skill cards and the outputs that serve as evidence for each.
 
 Spots in `index.html` you may want to personalise are marked with `<!-- EDIT -->`: the About paragraph, the reflection (drafted from your submissions, so rewrite it in your own voice), the profile photo, and optional contact details in the footer.
-
-**Profile photo:** stored as `assets/images/profile.webp` (a transparent cut-out shown on a colour panel in About Me). To change it, replace that file with another image of the same name, ideally a PNG/WebP with a transparent background, about 760px wide.
 
 ## Original PDFs
 

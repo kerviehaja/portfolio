@@ -12,26 +12,14 @@
   const assessments = OUTPUTS.filter(o => o.type === 'assessment');
   const assignments = OUTPUTS.filter(o => o.type === 'assignment');
 
-  /* ---------- Hero stats + waveform ---------- */
+  /* ---------- Hero stats ---------- */
   $('#statPA').textContent = assessments.length;
   $('#statAsg').textContent = assignments.length;
   $('#year').textContent = new Date().getFullYear();
 
-  const wave = $('#wave');
-  if (wave) {
-    const bars = [];
-    for (let i = 0; i < 62; i++) {
-      const x = 40 + i * 7.8;
-      const env = Math.sin((i / 61) * Math.PI);            // swell in the middle
-      const h = 10 + env * (26 + 22 * Math.abs(Math.sin(i * 1.7)) + 10 * Math.abs(Math.cos(i * .63)));
-      bars.push(`<rect x="${x.toFixed(1)}" y="${(260 - h / 2).toFixed(1)}" width="4.2" height="${h.toFixed(1)}" rx="2.1"/>`);
-    }
-    wave.innerHTML = bars.join('');
-  }
-
   /* ---------- Social links (desktop header) ---------- */
   const socialHTML = SOCIAL.map(x => `
-    <a class="btn btn-outline-light btn-icon social-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.name)}" title="${esc(x.name)}">
+    <a class="btn btn-chrome btn-icon social-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.name)}" title="${esc(x.name)}">
       <i class="bi ${esc(x.icon)}" aria-hidden="true"></i>
     </a>`).join('');
   $('#socialLinks').innerHTML = socialHTML;   // desktop header
@@ -306,8 +294,7 @@
       views.forEach(v => { v.hidden = v !== view; });
       currentView = view;
       // the page colour lives on <body> so the network canvas can sit between it and the content
-      document.body.dataset.bg = view.classList.contains('hero') || view.classList.contains('band-ink') ? 'ink'
-        : view.classList.contains('band-ice') ? 'ice' : 'white';
+      document.body.dataset.bg = view.classList.contains('band-ice') ? 'alt' : 'base';
       navLinks.forEach(l => {
         const on = l.getAttribute('href') === '#' + view.id;
         l.classList.toggle('active', on);
@@ -362,12 +349,22 @@
     if (e.target.matches('input[name="theme"]')) applyTheme(e.target.value, true);
   });
   const root = document.documentElement;
+  let switchTimer = 0;
   const applyTheme = (t, save) => {
+    if (save) {                                   // user switched: animate colours briefly
+      root.classList.add('theme-switching');
+      clearTimeout(switchTimer);
+      switchTimer = setTimeout(() => root.classList.remove('theme-switching'), 350);
+    }
     root.setAttribute('data-theme', t);
     root.setAttribute('data-bs-theme', t);
     document.querySelectorAll('input[name="theme"]').forEach(r => { r.checked = r.value === t; });
     document.querySelectorAll('[data-theme-toggle] i').forEach(i => { i.className = t === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars'; });
-    document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'));
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => {
+      b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+      b.setAttribute('aria-pressed', t === 'dark');
+      b.title = t === 'dark' ? 'Light mode' : 'Dark mode';
+    });
     if (save) { try { localStorage.setItem('cs412-theme', t); } catch (e) { /* storage unavailable */ } }
   };
   applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
@@ -379,7 +376,7 @@
   /* ---------- Site-wide background: interactive network ----------
      One canvas behind every page. Nodes drift and link up when close, like hosts
      on a network; moving the pointer pulls nearby nodes in and links them to it.
-     Colours follow the page: light lines on dark pages, ink lines on light pages.
+     Colours follow the theme: dark lines in light mode, light lines in dark mode.
      Pauses when the tab is hidden; static under "reduce motion". */
   const net = $('#bgNet');
   if (net && net.getContext) {
@@ -402,16 +399,15 @@
       }));
     };
 
-    const palette = () => {
-      const v = currentView;
-      const dark = root.getAttribute('data-theme') === 'dark' || (v && (v.classList.contains('hero') || v.classList.contains('band-ink')));
-      return dark
-        ? { line: '96,165,250', lineA: .22, node: 'rgba(214,218,227,.55)' }
-        : { line: '11,13,18',     lineA: .14, node: 'rgba(11,13,18,.32)' };
+    // colours come from the theme tokens in style.css (--net-line, --net-line-a, --net-node)
+    const readPalette = () => {
+      const cs = getComputedStyle(root);
+      return { line: cs.getPropertyValue('--net-line').trim(), lineA: parseFloat(cs.getPropertyValue('--net-line-a')) || .12, node: cs.getPropertyValue('--net-node').trim() };
     };
+    let pal = readPalette();
+    new MutationObserver(() => { pal = readPalette(); if (still) draw(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
     const draw = () => {
-      const pal = palette();
       ctx.clearRect(0, 0, W, H);
       if (!still) {
         for (const n of nodes) {
@@ -459,7 +455,5 @@
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true; if (still) draw(); }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => { pointer.on = false; if (still) draw(); });
-    // redraw the static version when the page or theme changes
-    if (still) new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 }
