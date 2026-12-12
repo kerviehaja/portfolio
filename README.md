@@ -13,7 +13,7 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 - Logo: `assets/images/logo-badge.webp` (transparent background); `logo-badge.png` is the full-size original.
 - Built with standard Bootstrap 5 components (navbar, nav-pills, offcanvas, cards, list-group, badges, btn-group, accordion, modal), re-coloured through Bootstrap's CSS variables.
 - Learning modules: module list on the left (swipeable on phones) with a detail panel for the selected module.
-- Background: interactive network animation on Home (follows the pointer; pauses when you leave Home and respects "reduce motion"); soft dot grid with a slow colour drift on the other pages.
+- Background: one interactive network animation behind every page (follows the pointer, adapts its colours to light and dark pages, pauses when the tab is hidden and respects "reduce motion").
 - Light / dark mode: use the switch at the bottom of the sidebar, or the sun/moon button in the top bar on small screens. The choice is remembered in the browser. If nothing is saved, the site follows the device setting.
 
 ## Project structure

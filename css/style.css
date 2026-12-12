@@ -1069,3 +1069,23 @@ html, body { overflow-anchor: none; }
   100% { transform: translate(-4vmax, 22vmax) scale(.95); }
 }
 @media (prefers-reduced-motion: reduce) { .band.view::after { animation: none; } }
+
+/* =========================================================================
+   SITE-WIDE NETWORK BACKGROUND (replaces the Home-only canvas and dot grid)
+   Layering: page background → glow → network canvas → page content
+   ========================================================================= */
+.bg-net { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 1; pointer-events: none; }
+.hero, .band.view { isolation: auto; }
+.band.view::before { display: none; }                    /* dot grid replaced by the network */
+.band.view::after { z-index: 0; }                        /* colour glow stays under the network */
+.view > .container-xl, .view > .pager { position: relative; z-index: 2; }
+.site-footer { position: relative; z-index: 2; }
+
+/* Layering fix: page colour (body) → network canvas → page content (views) */
+.bg-net { z-index: 0; }
+main .view { position: relative; z-index: 1; background: transparent !important; }
+body { transition: background-color .3s ease; }
+body[data-bg="ink"]   { background: var(--ink); }
+body[data-bg="ice"]   { background: var(--ice); }
+body[data-bg="white"] { background: var(--white); }
+:root[data-theme="dark"] body[data-bg="white"] { background: #06222e; }

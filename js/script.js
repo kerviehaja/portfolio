@@ -349,6 +349,9 @@
     if (view !== currentView) {
       views.forEach(v => { v.hidden = v !== view; });
       currentView = view;
+      // the page colour lives on <body> so the network canvas can sit between it and the content
+      document.body.dataset.bg = view.classList.contains('hero') || view.classList.contains('band-ink') ? 'ink'
+        : view.classList.contains('band-ice') ? 'ice' : 'white';
       navLinks.forEach(l => {
         const on = l.getAttribute('href') === '#' + view.id;
         l.classList.toggle('active', on);
@@ -417,26 +420,25 @@
   });
 
 
-  /* ---------- Home background: interactive network ----------
-     Nodes drift slowly and link up when close, like hosts on a network.
-     Moving the pointer pulls nearby nodes in and draws links to it.
-     Runs only while Home is visible; static under "reduce motion". */
-  const net = $('#heroNet');
+  /* ---------- Site-wide background: interactive network ----------
+     One canvas behind every page. Nodes drift and link up when close, like hosts
+     on a network; moving the pointer pulls nearby nodes in and links them to it.
+     Colours follow the page: light lines on dark pages, ink lines on light pages.
+     Pauses when the tab is hidden; static under "reduce motion". */
+  const net = $('#bgNet');
   if (net && net.getContext) {
     const ctx = net.getContext('2d');
-    const hero = $('#home');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let W = 0, H = 0, dpr = 1, nodes = [], raf = 0;
+    let W = 0, H = 0, nodes = [], raf = 0;
     const pointer = { x: -9999, y: -9999, on: false };
-    const LINK = 130;
+    const LINK = 130, REACH = 170;
 
     const build = () => {
-      const r = hero.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
       net.width = Math.round(W * dpr); net.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(80, Math.max(28, Math.round((W * H) / 16000)));
+      const count = Math.min(90, Math.max(30, Math.round((W * H) / 17000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * W, y: Math.random() * H,
         vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
@@ -444,13 +446,22 @@
       }));
     };
 
+    const palette = () => {
+      const v = currentView;
+      const dark = root.getAttribute('data-theme') === 'dark' || (v && (v.classList.contains('hero') || v.classList.contains('band-ink')));
+      return dark
+        ? { line: '127,214,240', lineA: .22, node: 'rgba(201,230,239,.55)' }
+        : { line: '6,34,46',     lineA: .14, node: 'rgba(6,34,46,.32)' };
+    };
+
     const draw = () => {
+      const pal = palette();
       ctx.clearRect(0, 0, W, H);
-      for (const n of nodes) {
-        if (!still) {
-          if (pointer.on) {                       // gentle pull toward the pointer
-            const dx = pointer.x - n.x, dy = pointer.y - n.y, d2 = dx * dx + dy * dy;
-            if (d2 < 200 * 200) { n.vx += dx * 0.00002 * 4; n.vy += dy * 0.00002 * 4; }
+      if (!still) {
+        for (const n of nodes) {
+          if (pointer.on) {
+            const dx = pointer.x - n.x, dy = pointer.y - n.y;
+            if (dx * dx + dy * dy < 200 * 200) { n.vx += dx * 0.00008; n.vy += dy * 0.00008; }
           }
           n.vx = Math.max(-.6, Math.min(.6, n.vx)); n.vy = Math.max(-.6, Math.min(.6, n.vy));
           n.x += n.vx; n.y += n.vy;
@@ -458,47 +469,41 @@
           if (n.y < 0 || n.y > H) n.vy *= -1;
         }
       }
-      // links between nearby nodes
       for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
         for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+          const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < LINK) {
-            ctx.strokeStyle = `rgba(127,214,240,${(1 - d / LINK) * .22})`;
+            ctx.strokeStyle = `rgba(${pal.line},${(1 - d / LINK) * pal.lineA})`;
             ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
-        // links to the pointer
         if (pointer.on) {
-          const a = nodes[i], d = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-          if (d < 170) {
-            ctx.strokeStyle = `rgba(255,46,126,${(1 - d / 170) * .55})`;
+          const d = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+          if (d < REACH) {
+            ctx.strokeStyle = `rgba(255,46,126,${(1 - d / REACH) * .5})`;
             ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
           }
         }
       }
       for (const n of nodes) {
-        ctx.fillStyle = n.hot ? 'rgba(255,46,126,.9)' : 'rgba(201,230,239,.55)';
+        ctx.fillStyle = n.hot ? 'rgba(255,46,126,.85)' : pal.node;
         ctx.beginPath(); ctx.arc(n.x, n.y, n.hot ? n.r + .8 : n.r, 0, Math.PI * 2); ctx.fill();
       }
     };
 
     const loop = () => { draw(); raf = requestAnimationFrame(loop); };
-    const running = () => !hero.hidden && document.visibilityState === 'visible';
     const sync = () => {
       cancelAnimationFrame(raf); raf = 0;
-      if (!running()) return;
+      if (document.visibilityState !== 'visible') return;
       if (still) draw(); else loop();
     };
-
-    const ro = new ResizeObserver(() => { build(); sync(); });
-    ro.observe(hero);
-    new MutationObserver(sync).observe(hero, { attributes: true, attributeFilter: ['hidden'] });
+    build(); sync();
+    window.addEventListener('resize', () => { build(); sync(); });
     document.addEventListener('visibilitychange', sync);
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.on = true;
-      if (still) draw();
-    });
-    hero.addEventListener('pointerleave', () => { pointer.on = false; if (still) draw(); });
+    window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true; if (still) draw(); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { pointer.on = false; if (still) draw(); });
+    // redraw the static version when the page or theme changes
+    if (still) new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   }
 }
