@@ -294,7 +294,6 @@
       });
       const pageName = navLinks.find(l => l.classList.contains('active')).textContent.trim();
       document.title = `${pageName} · Kervie H. Haja · CS 412`;
-      $('#dbTitle').textContent = pageName;
     }
     const target = document.getElementById(id);
     if (target && target !== view) {

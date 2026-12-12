@@ -8,10 +8,10 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 
 - Sidebar navigation: fixed on the left on wide screens (≥1200px), slides in from a menu button on smaller screens. The current section is highlighted as you scroll.
 - Pages: every sidebar item opens its own page (no long scrolling page), with Previous / Next buttons at the bottom. Links like `…/#skills` open that page directly.
-- Header (desktop): full-width Bootstrap navbar with the logo above the sidebar, the current page as a breadcrumb, and Facebook / GitHub / Instagram links at the right end. On phones and tablets the social links sit in the footer.
+- Header (desktop): full-width Bootstrap navbar with the logo at the left end and Facebook / GitHub / Instagram links at the right end, all the same size. On phones and tablets the social links sit in the footer.
 - Social links: edit `SOCIAL` at the top of `js/data.js` (replace the Facebook and Instagram placeholders with your profile URLs).
 - Logo: `assets/images/logo-badge.webp` (transparent background); `logo-badge.png` is the full-size original.
-- Built with standard Bootstrap 5 components (navbar, breadcrumb, nav-pills, offcanvas, cards, list-group, badges, btn-group, accordion, modal), re-coloured through Bootstrap's CSS variables.
+- Built with standard Bootstrap 5 components (navbar, nav-pills, offcanvas, cards, list-group, badges, btn-group, accordion, modal), re-coloured through Bootstrap's CSS variables.
 - Light / dark mode: use the switch at the bottom of the sidebar, or the sun/moon button in the top bar on small screens. The choice is remembered in the browser. If nothing is saved, the site follows the device setting.
 
 ## Project structure

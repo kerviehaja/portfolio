@@ -804,3 +804,9 @@ html { scroll-padding-top: 0; }
 .sb-head .btn-close { position: static; margin: 0; }
 :root { --head-h: 80px; }
 .app-brand img { height: 68px; }
+
+/* Header: logo at the far left, same size as the social icons; no page title */
+:root { --head-h: 66px; }
+.app-header { padding: 0 24px; }
+.app-brand { width: auto; height: auto; padding: 0; border-right: 0; justify-content: flex-start; }
+.app-brand img { height: 42px; width: auto; filter: drop-shadow(0 2px 8px rgba(255,46,126,.3)); }
