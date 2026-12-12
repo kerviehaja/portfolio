@@ -186,18 +186,38 @@
       </ul>
     </div></article>`).join('');
 
-  /* ---------- Skills ---------- */
-  $('#skillGrid').innerHTML = SKILLS.map(s => `
-    <div class="col-sm-6 col-lg-3">
-      <article class="card skill h-100"><div class="card-body d-flex flex-column">
-        <i class="bi ${s.icon}" aria-hidden="true"></i>
-        <h3 class="card-title">${esc(s.name)}</h3>
-        <p class="card-text">${esc(s.text)}</p>
-        <div class="ev mt-auto" aria-label="Evidence">
-          ${s.evidence.map(id => { const o = byId(id); return o ? `<button type="button" class="btn btn-sm btn-light" data-output="${o.id}"><i class="bi bi-file-earmark-text"></i>${o.type === 'assignment' ? 'Assignment' : `M${o.module} ${esc(o.label.replace('Progress Assessment', 'PA'))}`}</button>` : ''; }).join('')}
+  /* ---------- Skills: one row per skill, with the outputs that show it ---------- */
+  const evLabel = o => o.type === 'assignment' ? 'Assignment' : `M${o.module} · PA ${o.label.replace('Progress Assessment ', '')}`;
+  $('#skillGrid').innerHTML = SKILLS.map((s, i) => {
+    const ev = s.evidence.map(byId).filter(Boolean);
+    return `
+    <div class="list-group-item skill-row">
+      <div class="row g-3 align-items-center">
+        <div class="col-lg-5">
+          <div class="d-flex gap-3 align-items-start">
+            <span class="skill-icon"><i class="bi ${s.icon}" aria-hidden="true"></i></span>
+            <div class="min-w-0">
+              <p class="skill-no mb-1">Skill ${String(i + 1).padStart(2, '0')}</p>
+              <h3 class="skill-name">${esc(s.name)}</h3>
+              <p class="skill-text mb-0">${esc(s.text)}</p>
+            </div>
+          </div>
         </div>
-      </div></article>
-    </div>`).join('');
+        <div class="col-lg-5">
+          <p class="ev-label mb-2">Demonstrated in</p>
+          <div class="ev d-flex flex-wrap gap-2">
+            ${ev.map(o => `<button type="button" class="btn btn-sm btn-light" data-output="${o.id}" title="${esc(o.title)}"><i class="bi bi-file-earmark-text"></i>${esc(evLabel(o))}</button>`).join('')}
+          </div>
+        </div>
+        <div class="col-lg-2">
+          <div class="skill-count"><span class="n">${ev.length}</span><span class="l">${ev.length === 1 ? 'output' : 'outputs'}</span></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  $('#skillStats').innerHTML = [
+    [SKILLS.length, 'skill areas'], [assessments.length, 'progress assessments'], [assignments.length, assignments.length === 1 ? 'assignment' : 'assignments']
+  ].map(([n, l]) => `<div class="stat-pill"><span class="n">${n}</span><span class="l">${l}</span></div>`).join('');
 
   /* ---------- Output viewer (modal) ---------- */
   const modalEl = $('#outputModal');

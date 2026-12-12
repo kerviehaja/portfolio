@@ -223,27 +223,70 @@
 <!-- ================= SKILLS ================= -->
 <section id="skills" class="band band-ice">
   <div class="container-xl">
-    <h2 class="sec-title">Skills and knowledge acquired</h2>
-    <p class="sec-sub">Each skill links to the outputs that show it. No ratings, just evidence.</p>
-    <div class="row g-3 justify-content-center" id="skillGrid"><!-- filled by script.js --></div>
+    <h2 class="visually-hidden">Skills and knowledge acquired</h2>
+    <div class="skill-stats d-flex flex-wrap gap-2 mb-4" id="skillStats"><!-- filled by script.js --></div>
+    <div class="card skill-panel">
+      <div class="list-group list-group-flush skill-list" id="skillGrid"><!-- filled by script.js --></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= REFLECTION ================= -->
 <section id="reflection" class="band band-white">
   <div class="container-xl">
-    <div class="row g-4 g-lg-5">
-      <div class="col-lg-4">
-        <h2 class="sec-title">Learning reflection</h2>
-        <p class="sec-sub mb-0">My journey through CS 412, module by module.</p>
-        <!-- EDIT: this reflection was drafted from the submitted work. Rewrite any part in your own voice. -->
+    <h2 class="visually-hidden">Learning reflection</h2>
+    <!-- EDIT: this reflection was drafted from the submitted work. Rewrite any part in your own voice. -->
+    <div class="row g-4 g-xl-5">
+      <div class="col-xl-8">
+        <ol class="journey list-unstyled mb-0">
+          <li class="journey-step">
+            <span class="journey-node"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+            <div class="card journey-card"><div class="card-body">
+              <p class="journey-tag">Assignment &amp; Module 1 · Operating Systems</p>
+              <h3 class="journey-title">Understanding what the OS does</h3>
+              <p class="mb-0">The first assignment set the direction for the whole course. Explaining how one CPU can make a browser, a music player and a word processor all seem to run at once meant understanding that the OS is constantly switching between programs, fast enough that we never notice. From there, Module 1 gave me the history behind it: why operating systems were needed at all, how hardware moved through the generations, and how the CPU fetches, decodes and executes every instruction.</p>
+            </div></div>
+          </li>
+          <li class="journey-step">
+            <span class="journey-node"><i class="bi bi-hdd-rack" aria-hidden="true"></i></span>
+            <div class="card journey-card"><div class="card-body">
+              <p class="journey-tag">Modules 2–3 · Server Overview &amp; System Installation</p>
+              <h3 class="journey-title">From one computer to servers</h3>
+              <p class="mb-0">Modules 2 and 3 moved the focus from a single computer to servers. I learned to weigh what each server role gives an organization against what it costs when that server goes down. I also learned that small details like coloured memory slots and expansion slots decide how far a server can grow. Choosing hardware and an operating system for a server, then installing it step by step, showed me that a reliable system is planned before it is built.</p>
+            </div></div>
+          </li>
+          <li class="journey-step">
+            <span class="journey-node"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+            <div class="card journey-card"><div class="card-body">
+              <p class="journey-tag">Modules 4–5 · Network Protocols and Services</p>
+              <h3 class="journey-title">Onto the network</h3>
+              <p class="mb-0">Modules 4 and 5 took me onto the network. TCP's acknowledgments, retransmission and three-way handshake explained why a web page or a file arrives complete. UDP explained why a video call would rather drop a packet than wait for it. DNS and DHCP showed me two services that work out of sight, turning names into addresses and giving every device its address automatically.</p>
+            </div></div>
+          </li>
+          <li class="journey-step">
+            <span class="journey-node"><i class="bi bi-compass" aria-hidden="true"></i></span>
+            <div class="card journey-card"><div class="card-body">
+              <p class="journey-tag">Looking ahead</p>
+              <h3 class="journey-title">What I'm taking with me</h3>
+              <p class="mb-0">One habit I kept throughout was answering from the material. When a question asked about six generations of computers but the module covered four, I wrote about the four and said so. I want to carry that into my work: explain clearly, stay accurate, and be honest about the limits of what I know. Server setup, network troubleshooting and documenting technical work are all places where this course will be directly useful.</p>
+              <!-- EDIT (optional): add a paragraph about a challenge you faced in the course, in your own words. -->
+            </div></div>
+          </li>
+        </ol>
       </div>
-      <div class="col-lg-8 reflection">
-        <p>The first assignment set the direction for the whole course. Explaining how one CPU can make a browser, a music player and a word processor all seem to run at once meant understanding that the OS is constantly switching between programs, fast enough that we never notice. From there, Module 1 gave me the history behind it: why operating systems were needed at all, how hardware moved through the generations, and how the CPU fetches, decodes and executes every instruction.</p>
-        <p>Modules 2 and 3 moved the focus from a single computer to servers. I learned to weigh what each server role gives an organization against what it costs when that server goes down. I also learned that small details like coloured memory slots and expansion slots decide how far a server can grow. Choosing hardware and an operating system for a server, then installing it step by step, showed me that a reliable system is planned before it is built.</p>
-        <p>Modules 4 and 5 took me onto the network. TCP's acknowledgments, retransmission and three-way handshake explained why a web page or a file arrives complete. UDP explained why a video call would rather drop a packet than wait for it. DNS and DHCP showed me two services that work out of sight, turning names into addresses and giving every device its address automatically.</p>
-        <p>One habit I kept throughout was answering from the material. When a question asked about six generations of computers but the module covered four, I wrote about the four and said so. I want to carry that into my work: explain clearly, stay accurate, and be honest about the limits of what I know. Server setup, network troubleshooting and documenting technical work are all places where this course will be directly useful.</p>
-        <!-- EDIT (optional): add a paragraph about a challenge you faced in the course, in your own words. -->
+      <div class="col-xl-4">
+        <aside class="card takeaways">
+          <div class="card-body">
+            <h3 class="takeaways-title"><i class="bi bi-lightbulb" aria-hidden="true"></i>Key takeaways</h3>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item"><span class="tk-n">1</span><span>The OS creates the illusion of programs running at once by switching the CPU between them very quickly.</span></li>
+              <li class="list-group-item"><span class="tk-n">2</span><span>A reliable server is planned before it is built: hardware, operating system, then installation.</span></li>
+              <li class="list-group-item"><span class="tk-n">3</span><span>TCP favours complete, ordered data; UDP favours speed. The application decides which matters more.</span></li>
+              <li class="list-group-item"><span class="tk-n">4</span><span>DNS and DHCP quietly make networks usable by handling names and addresses automatically.</span></li>
+              <li class="list-group-item"><span class="tk-n">5</span><span>Answer from the source material, and say clearly where it ends.</span></li>
+            </ul>
+          </div>
+        </aside>
       </div>
     </div>
   </div>

@@ -902,3 +902,76 @@ html, body { overflow-anchor: none; }
 .pa-foot { padding: 14px 24px 20px; }
 .pa-title { font-size: 1.3rem; }
 .pa-sum { font-size: .97rem; }
+
+/* =========================================================================
+   SKILLS — one professional list: skill · evidence · count
+   ========================================================================= */
+.skill-panel { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); background: var(--bs-body-bg); }
+.skill-list { --bs-list-group-bg: var(--bs-body-bg); --bs-list-group-border-color: var(--line); --bs-list-group-color: var(--bs-body-color); }
+.skill-row { padding: 22px 28px; transition: background-color .18s ease; }
+.skill-row:hover { background: color-mix(in srgb, var(--ice) 45%, var(--bs-body-bg)); }
+.skill-icon {
+  flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: #06222e; color: #fff; font-size: 1.3rem;
+}
+[data-bs-theme="dark"] .skill-icon { background: #ff2e7e; }
+.skill-no { font-size: .72rem; font-weight: 700; color: var(--pink-ink); letter-spacing: .02em; text-align: left !important; }
+.skill-name { font-size: 1.15rem; font-weight: 700; margin: 0 0 4px; line-height: 1.25; }
+.skill-text { font-size: .93rem; color: var(--muted); text-align: left !important; hyphens: manual !important; line-height: 1.55; }
+.ev-label { font-size: .74rem; font-weight: 700; color: var(--muted); text-align: left !important; }
+.skill-row .ev .btn { white-space: nowrap; }
+.skill-count { display: flex; flex-direction: column; align-items: flex-start; }
+.skill-count .n { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1; color: var(--bs-body-color); }
+.skill-count .l { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+@media (min-width: 992px) {
+  .skill-count { align-items: flex-end; text-align: right; }
+}
+@media (max-width: 991.98px) {
+  .skill-count { flex-direction: row; align-items: baseline; gap: 6px; }
+  .skill-count .n { font-size: 1.2rem; }
+  .skill-row { padding: 20px; }
+}
+/* summary pills next to the heading */
+.stat-pill { display: flex; align-items: baseline; gap: 6px; padding: 8px 14px; border-radius: 10px; background: var(--bs-body-bg); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.stat-pill .n { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--pink-ink); }
+.stat-pill .l { font-size: .82rem; color: var(--muted); white-space: nowrap; }
+#skills.band.view > .container-xl:first-child { justify-content: flex-start; }
+
+/* =========================================================================
+   LEARNING REFLECTION — timeline + key takeaways
+   ========================================================================= */
+#reflection.band.view > .container-xl:first-child { justify-content: flex-start; }
+.journey { position: relative; padding-left: 64px; }
+.journey::before { content: ""; position: absolute; left: 23px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.journey-step { position: relative; }
+.journey-step + .journey-step { margin-top: 18px; }
+.journey-node {
+  position: absolute; left: -64px; top: 18px; width: 48px; height: 48px; border-radius: 12px;
+  display: grid; place-items: center; background: #06222e; color: #fff; font-size: 1.25rem;
+  box-shadow: 0 0 0 6px var(--bs-body-bg);
+}
+.journey-step:last-child .journey-node { background: #ff2e7e; }
+[data-bs-theme="dark"] .journey-node { background: #0f3a4b; border: 1px solid var(--line); }
+[data-bs-theme="dark"] .journey-step:last-child .journey-node { background: #ff2e7e; border-color: #ff2e7e; }
+.journey-card { border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); background: var(--bs-body-bg); transition: box-shadow .2s ease, border-color .2s ease; }
+.journey-card:hover { box-shadow: var(--shadow-md); border-color: rgba(255,46,126,.45); }
+.journey-card .card-body { padding: 22px 26px; }
+.journey-tag { font-size: .76rem; font-weight: 700; color: var(--pink-ink); margin: 0 0 4px; text-align: left !important; }
+.journey-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 10px; }
+.journey-card p:last-child, .journey-card p.mb-0 { font-size: .98rem; line-height: 1.7; text-align: left !important; hyphens: manual !important; color: var(--bs-body-color); }
+
+.takeaways { border: 1px solid var(--line); border-radius: 14px; background: var(--ice); box-shadow: var(--shadow-sm); position: sticky; top: calc(var(--head-h, 0px) + 24px); }
+.takeaways .card-body { padding: 24px; }
+.takeaways-title { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.takeaways-title i { color: var(--pink-ink); }
+.takeaways .list-group { --bs-list-group-bg: transparent; --bs-list-group-border-color: var(--line-strong); --bs-list-group-color: var(--bs-body-color); }
+.takeaways .list-group-item { display: flex; gap: 12px; padding: 12px 0; font-size: .93rem; line-height: 1.55; text-align: left; }
+.takeaways .list-group-item span:last-child { text-align: left; }
+.tk-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: #ff2e7e; color: #fff; font-size: .78rem; font-weight: 700; margin-top: 1px; }
+@media (max-width: 1199.98px) { .takeaways { position: static; } }
+@media (max-width: 575.98px) {
+  .journey { padding-left: 0; }
+  .journey::before { display: none; }
+  .journey-node { position: static; margin-bottom: 10px; width: 42px; height: 42px; box-shadow: none; }
+  .journey-card .card-body { padding: 18px; }
+}
