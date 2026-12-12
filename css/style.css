@@ -1112,8 +1112,8 @@ p { margin-bottom: var(--p-gap); }
 .tb-brand { min-width: 44px; min-height: 44px; justify-content: center; }
 
 /* Phones and tablets: tighter, still equal spacing on all four sides (content + menu) */
-@media (max-width: 767.98px) { :root { --gutter: 8px; } }
-@media (min-width: 768px) and (max-width: 1199.98px) { :root { --gutter: 12px; } }
+@media (max-width: 767.98px) { :root { --gutter: 12px; } }
+@media (min-width: 768px) and (max-width: 1199.98px) { :root { --gutter: 16px; } }
 
 /* Phone/tablet menu: smaller gap above the first group */
 @media (max-width: 1199.98px) {

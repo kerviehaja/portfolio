@@ -518,17 +518,20 @@
   const net = $('#bgNet');
   if (net && net.getContext) {
     const ctx = net.getContext('2d');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Static (drawn once) under "reduce motion" and on phones, where it would only cost battery behind long text
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)'), phone = matchMedia('(max-width: 767.98px)');
+    let still = reduce.matches || phone.matches;
     let W = 0, H = 0, nodes = [], raf = 0;
     const pointer = { x: -9999, y: -9999, on: false };
     const LINK = 130, REACH = 170;
 
     const build = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      still = reduce.matches || phone.matches;
+      const dpr = Math.min(window.devicePixelRatio || 1, phone.matches ? 1.5 : 2);
       W = window.innerWidth; H = window.innerHeight;
       net.width = Math.round(W * dpr); net.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(90, Math.max(30, Math.round((W * H) / 17000)));
+      const count = phone.matches ? 22 : Math.min(90, Math.max(30, Math.round((W * H) / 17000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * W, y: Math.random() * H,
         vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
@@ -582,13 +585,21 @@
     };
 
     const loop = () => { draw(); raf = requestAnimationFrame(loop); };
+    let paused = false;   // while the full-screen viewer covers the page
     const sync = () => {
       cancelAnimationFrame(raf); raf = 0;
-      if (document.visibilityState !== 'visible') return;
+      if (document.visibilityState !== 'visible' || paused) return;
       if (still) draw(); else loop();
     };
     build(); sync();
-    window.addEventListener('resize', () => { build(); sync(); });
+    let lastW = window.innerWidth;
+    window.addEventListener('resize', () => {
+      // phones fire resize when the address bar slides; only rebuild when the width really changes
+      if (phone.matches && window.innerWidth === lastW) { H = window.innerHeight; return; }
+      lastW = window.innerWidth; build(); sync();
+    });
+    document.addEventListener('shown.bs.modal', () => { paused = true; sync(); });
+    document.addEventListener('hidden.bs.modal', () => { paused = false; sync(); });
     document.addEventListener('visibilitychange', sync);
     window.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true; if (still) draw(); }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => { pointer.on = false; if (still) draw(); });

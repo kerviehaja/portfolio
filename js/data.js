@@ -27,12 +27,11 @@ const STUDENT = {
   course: 'CS 412 – Operating Systems'
 };
 
-/* Social media links shown at the right end of the desktop header.
-   EDIT: replace the Facebook and Instagram links with your own profile URLs. */
+/* Social media links shown in the desktop header and the phone footer.
+   Only real profiles belong here. To add Facebook or Instagram, add a line like:
+   { name: 'Facebook', icon: 'bi-facebook', url: 'https://www.facebook.com/your.profile' }, */
 const SOCIAL = [
-  { name: 'Facebook',  icon: 'bi-facebook',  url: 'https://www.facebook.com/' },   // EDIT: your Facebook profile
-  { name: 'GitHub',    icon: 'bi-github',    url: 'https://github.com/kerviehaja' },
-  { name: 'Instagram', icon: 'bi-instagram', url: 'https://www.instagram.com/' }   // EDIT: your Instagram profile
+  { name: 'GitHub', icon: 'bi-github', url: 'https://github.com/kerviehaja' }
 ];
 
 const MODULES = [
