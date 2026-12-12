@@ -1098,3 +1098,22 @@ body[data-bg="white"] { background: var(--white); }
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
 }
+
+/* Home stats on phones / tablets: one row, three equal cells in a single panel */
+@media (max-width: 1199.98px) {
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+    margin: 32px 0 0; border: 1px solid var(--ink-line); border-radius: 14px; overflow: hidden;
+    background: rgba(255, 255, 255, .04); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+  .hero-stats > div {
+    display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-end;
+    padding: 16px 8px 14px; text-align: center; min-width: 0;
+  }
+  .hero-stats > div + div { border-left: 1px solid var(--ink-line); }
+  .hero-stats dt { font-size: clamp(1.6rem, 7vw, 2.2rem); line-height: 1; }
+  .hero-stats dd { margin: 8px 0 0; font-size: .74rem; line-height: 1.3; color: #a9c9d4; text-align: center !important; hyphens: manual !important; text-wrap: balance; }
+}
+@media (max-width: 1199.98px) {
+  .hero-stats > div { flex-direction: column; justify-content: flex-start; }
+}
