@@ -9,7 +9,7 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 - Sidebar navigation: fixed on the left on wide screens (≥1200px), slides in from a menu button on smaller screens. The current section is highlighted as you scroll.
 - Pages: every sidebar item opens its own page (no long scrolling page). Links like `…/#skills` open that page directly.
 - Header (desktop): full-width Bootstrap navbar with the logo at the left end and Facebook / GitHub / Instagram links at the right end, all the same size. On phones and tablets the social links sit in the footer.
-- Social links: edit `SOCIAL` in `js/data.js`. Only GitHub is listed; add Facebook or Instagram there with your real profile URL.
+- Social links: edit `SOCIAL` in `js/data.js` (replace the Facebook and Instagram placeholder addresses with your profile URLs).
 - Logo: `assets/images/logo-badge.webp` (transparent background); `logo-badge.png` is the full-size original. Small copies used on the page: `logo-96.webp`, `logo-160.webp`; `logo-512.png` is the link-preview image.
 - Portrait: `profile.webp` (desktop) and `profile-360.webp` (phones). Replace both if you change the photo.
 - Built with standard Bootstrap 5 components (navbar, nav-pills, offcanvas, cards, list-group, badges, btn-group, accordion, modal), re-coloured through Bootstrap's CSS variables.

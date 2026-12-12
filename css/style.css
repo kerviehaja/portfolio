@@ -1215,3 +1215,22 @@ main :is(.pa-meta, .journey-tag, .doc-kind, .feat-kind, .module-kicker, .stage-n
   .skill-no, .ev-label, .guide-h, .mindset-h, .steps-cap, .portrait-cap, .pm-name, .pm-h, .pm-text, .pa-count, .gained-h),
 .modal :is(.paper-kicker, .paper-by, .paper-file, .pdf-note, .tag, .modal-kicker, .paper-label) { text-align: left !important; hyphens: manual; -webkit-hyphens: manual; }
 #about .fact-v { text-align: right !important; }
+
+/* =========================================================================
+   ONE BUTTON STANDARD
+   Size: 44px tall, 0.95rem / 600, 10px corners, 8px icon gap — everywhere.
+   Colour: filled blue = the one main call to action (Home);
+           blue outline = open something (View Document, View Module, Module N, evidence);
+           grey outline = files and stepping (Original PDF, Download, Previous / Next).
+   Icons: "open" actions end with an arrow; file actions start with their icon.
+   ========================================================================= */
+:is(main, .modal) .btn:not(.btn-close):not(.filter-btn):not(.btn-chrome):not(.link-more) {
+  min-height: 44px; padding: 0 18px; font-size: .95rem; font-weight: 600; line-height: 1.2;
+  border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+:is(main, .modal) .btn.btn-icon-sq { width: 44px; height: 44px; padding: 0; }
+.ev .btn { min-height: 44px !important; padding: 0 14px !important; font-size: .95rem !important; }
+.reader-actions .btn { min-height: 44px; }
+@media (max-width: 575.98px) { .reader-actions .btn { width: 44px; padding: 0 !important; } }
+.pa-foot.btn-row { padding-top: var(--sp-16); }
+.feat-card .btn.w-100, .moment .btn.w-100 { margin-top: auto; }

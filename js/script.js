@@ -159,7 +159,7 @@
             <div class="file-line">
               <div class="thumb-box thumb-sm">${pageThumb(pageImg(f.file, 1), `First page of ${f.name}`)}<div class="thumb-fallback"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></div></div>
               <p class="file-name"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(f.name)}</p>
-              <div class="btn-row">${fileActions(f.file, 'btn-sm')}</div>
+              <div class="btn-row">${fileActions(f.file)}</div>
             </div>` : ''}
           </div>
         </div>
@@ -215,9 +215,9 @@
             <h3 class="card-title pa-title">${esc(o.title)}</h3>
             <p class="card-text pa-sum">${esc(o.summary)}</p>
           </div>
-          <div class="card-footer pa-foot d-flex gap-2">
-            <button type="button" class="btn btn-outline-primary flex-grow-1" data-output="${o.id}" aria-label="View document: ${esc(o.title)}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-            <a class="btn btn-outline-secondary btn-icon-sq" href="${esc(docHref(o.file))}" target="_blank" rel="noopener" aria-label="Original PDF for ${esc(o.title)} (new tab)" title="Original PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></a>
+          <div class="card-footer pa-foot btn-row">
+            <button type="button" class="btn btn-outline-primary" data-output="${o.id}" aria-label="View document: ${esc(o.title)}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="btn btn-outline-secondary" href="${esc(docHref(o.file))}" target="_blank" rel="noopener" aria-label="Original PDF for ${esc(o.title)} (new tab)"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Original PDF</a>
           </div>
         </article>
       </div>`;
@@ -246,7 +246,7 @@
           <li class="list-group-item"><strong>Resource competition.</strong> Two print jobs, one printer: who goes first, and by what criteria.</li>
         </ul>
         <div class="btn-row btn-row-3 mt-4">
-          <button type="button" class="btn btn-primary" data-output="${o.id}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-outline-primary" data-output="${o.id}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
           ${fileActions(o.file)}
         </div>
       </div>
@@ -266,7 +266,7 @@
           </div>
           <h3 class="feat-title">${esc(o.title)}</h3>
           <p class="feat-sum">${esc(o.summary)}</p>
-          <button type="button" class="btn btn-link feat-go mt-auto stretched-link" data-output="${o.id}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-outline-primary w-100 mt-auto stretched-link" data-output="${o.id}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
         </div>
       </article>
     </div>`;
@@ -311,7 +311,7 @@
         <div class="col-lg-5">
           <p class="ev-label mb-2">Evidence</p>
           <div class="ev d-flex flex-wrap gap-2">
-            ${ev.map(o => `<button type="button" class="btn btn-sm btn-light" data-output="${o.id}" title="${esc(o.title)}"><i class="bi bi-file-earmark-text"></i>${esc(evLabel(o))}</button>`).join('')}
+            ${ev.map(o => `<button type="button" class="btn btn-outline-primary" data-output="${o.id}" title="${esc(o.title)}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>${esc(evLabel(o))}</button>`).join('')}
           </div>
         </div>
         <div class="col-lg-2">
