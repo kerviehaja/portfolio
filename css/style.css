@@ -879,3 +879,17 @@ html, body { overflow-anchor: none; }
 .btn:hover { border-color: var(--bs-btn-hover-border-color); }
 .btn:active, .btn.active { border-color: var(--bs-btn-active-border-color); }
 .theme-switch .btn { border: 0 !important; }
+
+/* Module filters: always ONE row; swipe sideways when the screen is narrow */
+#paFilters {
+  display: flex; flex-wrap: nowrap; gap: 8px; width: 100%;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 4px; margin: -2px -2px 0;
+}
+#paFilters::-webkit-scrollbar { display: none; }
+#paFilters .filter-btn { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: start; }
+@media (max-width: 575.98px) {
+  #paFilters .filter-btn { min-height: 38px; padding: 5px 6px 5px 12px; font-size: .85rem; }
+  #paFilters .filter-btn .badge { margin-left: .4rem !important; min-width: 22px; }
+}
