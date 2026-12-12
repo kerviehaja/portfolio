@@ -1109,3 +1109,4 @@ p { margin-bottom: var(--p-gap); }
 .sidebar .sb-inner { padding: var(--chrome-pad); }
 .sb-head { padding: var(--chrome-pad); }
 @media (min-width: 1200px) and (max-height: 860px) { .sidebar .sb-inner { padding: var(--chrome-pad); } }
+.tb-brand { min-width: 44px; min-height: 44px; justify-content: center; }
