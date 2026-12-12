@@ -65,31 +65,19 @@
   $('#socialLinks').innerHTML = socialHTML;
   $('#footSocial').innerHTML = socialHTML;
 
-  /* ---------- Course overview: three stages, each with its modules ---------- */
+  /* ---------- Course overview: scope in three stages (concepts, not the module pages) ---------- */
   $('#courseStages').innerHTML = STAGES.map(st => `
     <section class="col-lg-4 stage" aria-labelledby="stage-${st.n}">
-      <div class="stage-head">
+      <div class="card stage-card h-100"><div class="card-body d-flex flex-column">
         <p class="stage-no">Stage ${st.n}</p>
         <h3 class="stage-title" id="stage-${st.n}">${esc(st.title)}</h3>
         <p class="stage-text">${esc(st.text)}</p>
-      </div>
-      <div class="d-grid gap-3">
-        ${st.modules.map(n => { const m = modOf(n); const pa = pasOf(n).length; const asg = assignments.filter(o => o.module === n).length; return `
-        <a class="card course-card text-decoration-none" href="#mod-${m.id}" data-open-module="${m.id}">
-          <div class="card-body">
-            <span class="num" aria-hidden="true">${m.n}</span>
-            <span class="cc-text">
-              <span class="cc-mod">Module ${m.n}</span>
-              <span class="card-title d-block">${esc(m.title)}</span>
-              <span class="cc-meta">${plural(pa, 'progress assessment', 'progress assessments')}${asg ? ` · ${plural(asg, 'related assignment', 'related assignments')}` : ''}</span>
-            </span>
-            <i class="bi bi-arrow-right cc-go" aria-hidden="true"></i>
-          </div>
-        </a>`; }).join('')}
-      </div>
+        <ul class="stage-ideas list-unstyled">${st.ideas.map(t => `<li><i class="bi bi-dot" aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
+        <div class="stage-mods mt-auto">${st.modules.map(n => `<a class="btn btn-outline-primary" href="#mod-${modOf(n).id}">Module ${n}<i class="bi bi-arrow-right" aria-hidden="true"></i></a>`).join('')}</div>
+      </div></div>
     </section>`).join('');
 
-  /* ---------- Learning modules ---------- */
+  /* ---------- Learning modules: sequence, cards, and one detail panel at a time ---------- */
   const stepsHTML = s => s ? `
     <ol class="steps">${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>
     <p class="steps-cap">${esc(s.label)}</p>` : '';
@@ -99,77 +87,97 @@
       <i class="bi bi-chevron-right" aria-hidden="true"></i>
     </button>`;
 
-  $('#moduleExplorer').innerHTML = `
-    <div class="col-lg-4 col-xl-3">
-      <div class="nav nav-pills flex-lg-column module-nav" role="tablist" aria-label="Modules" aria-orientation="vertical">
-        ${MODULES.map((m, i) => `
-        <button class="nav-link${i ? '' : ' active'}" id="tab-${m.id}" data-bs-toggle="pill" data-bs-target="#mod-${m.id}" type="button" role="tab" aria-controls="mod-${m.id}" aria-selected="${i ? 'false' : 'true'}">
-          <span class="mn-num">${String(m.n).padStart(2, '0')}</span>
-          <span class="mn-text"><small>Module ${m.n}</small>${esc(m.title)}</span>
-          <span class="badge rounded-pill mn-count" title="${plural(pasOf(m.n).length, 'progress assessment', 'progress assessments')}">${pasOf(m.n).length}</span>
-        </button>`).join('')}
-      </div>
-    </div>
-    <div class="col-lg-8 col-xl-9">
-      <div class="tab-content">
-        ${MODULES.map((m, i) => {
-          const pas = pasOf(m.n);
-          const asg = assignments.filter(o => o.module === m.n);
-          const f = pas[0] ? fileOf(pas[0]) : null;
-          return `
-        <div class="tab-pane fade${i ? '' : ' show active'}" id="mod-${m.id}" role="tabpanel" aria-labelledby="tab-${m.id}" tabindex="0">
-          <article class="card module-card">
-            <header class="module-hero">
-              <div class="d-flex align-items-start gap-3">
-                <span class="module-icon"><i class="bi ${m.icon}" aria-hidden="true"></i></span>
-                <div class="min-w-0">
-                  <p class="module-kicker mb-1">Module ${m.n} of ${MODULES.length}</p>
-                  <h3 class="module-title">${esc(m.title)}</h3>
-                </div>
-              </div>
-              <p class="module-intro">${esc(m.intro)}</p>
-              <div class="module-stats">
-                <div><span class="n">${pas.length}</span><span class="l">${pas.length === 1 ? 'progress assessment' : 'progress assessments'}</span></div>
-                <div><span class="n">${m.topics.length}</span><span class="l">topics</span></div>
-              </div>
-            </header>
-            <div class="card-body module-body">
-              <div class="row g-4">
-                <div class="col-xl-7">
-                  <h4 class="mod-h">Topics covered</h4>
-                  <ul class="topic-check list-unstyled">
-                    ${m.topics.map(t => `<li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>${esc(t)}</span></li>`).join('')}
-                  </ul>
-                  ${m.steps ? `<h4 class="mod-h">At a glance</h4>${stepsHTML(m.steps)}` : ''}
-                  <div class="gained-box">
-                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
-                    <div><p class="gained-h mb-1">What I can now explain</p><p class="mb-0">${esc(m.gained)}</p></div>
-                  </div>
-                  ${m.insight ? `<figure class="insight mb-0">
-                    <i class="bi bi-quote" aria-hidden="true"></i>
-                    <blockquote class="mb-0"><p>${esc(m.insight)}</p></blockquote>
-                    <figcaption>My learning insight</figcaption>
-                  </figure>` : ''}
-                </div>
-                <div class="col-xl-5">
-                  <h4 class="mod-h">Progress assessments</h4>
-                  <div class="list-group out-list">${pas.map(subRow).join('')}</div>
-                  ${asg.length ? `<h4 class="mod-h mt-4">Related assignment</h4><div class="list-group out-list">${asg.map(subRow).join('')}</div>` : ''}
-                  ${f ? `
-                  <h4 class="mod-h mt-4">Original file</h4>
-                  <div class="file-line">
-                    <p class="file-name"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(f.name)}</p>
-                    <p class="file-note">Holds ${plural(f.items.length, 'submission', 'submissions')} from this module.</p>
-                    <div class="d-flex flex-wrap gap-2">${fileActions(f.file, 'btn-sm')}</div>
-                  </div>` : ''}
-                </div>
-              </div>
+  $('#moduleSteps').innerHTML = MODULES.map(m => `
+    <li><a class="prog-step" href="#mod-${m.id}" data-module="${m.id}"><span class="prog-n">${m.n}</span><span class="prog-t">${esc(m.title)}</span></a></li>`).join('');
+
+  $('#moduleCards').innerHTML = MODULES.map(m => `
+    <div class="col-md-6 col-xl-4">
+      <article class="card mod-card h-100">
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <span class="module-icon mod-card-icon"><i class="bi ${m.icon}" aria-hidden="true"></i></span>
+            <div class="min-w-0">
+              <p class="module-kicker mb-0">Module ${m.n}</p>
+              <h3 class="mod-card-title">${esc(m.title)}</h3>
             </div>
-          </article>
-        </div>`;
-        }).join('')}
+          </div>
+          <p class="mod-card-desc">${esc(m.intro)}</p>
+          <ul class="mod-card-topics list-unstyled">${m.topics.map(t => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
+          <a class="btn btn-outline-primary mt-auto align-self-start" href="#mod-${m.id}" data-module="${m.id}">View Module<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+      </article>
+    </div>`).join('');
+
+  $('#moduleDetail').innerHTML = MODULES.map(m => {
+    const pas = pasOf(m.n);
+    const asg = assignments.filter(o => o.module === m.n);
+    const f = pas[0] ? fileOf(pas[0]) : null;
+    return `
+    <article class="card module-card module-pane" id="mod-${m.id}" aria-labelledby="mt-${m.id}" hidden>
+      <header class="module-hero">
+        <div class="d-flex align-items-start gap-3">
+          <span class="module-icon"><i class="bi ${m.icon}" aria-hidden="true"></i></span>
+          <div class="min-w-0 flex-grow-1">
+            <p class="module-kicker mb-1">Module ${m.n} of ${MODULES.length}</p>
+            <h3 class="module-title" id="mt-${m.id}">${esc(m.title)}</h3>
+          </div>
+          <div class="d-flex gap-2 flex-none">
+            <button type="button" class="btn btn-outline-secondary btn-icon-sq" data-module="${MODULES[m.n - 2] ? MODULES[m.n - 2].id : ''}" ${m.n === 1 ? 'disabled' : ''} aria-label="Previous module"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-outline-secondary btn-icon-sq" data-module="${MODULES[m.n] ? MODULES[m.n].id : ''}" ${m.n === MODULES.length ? 'disabled' : ''} aria-label="Next module"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </header>
+      <div class="card-body module-body">
+        <div class="row g-4">
+          <div class="col-xl-7">
+            ${m.steps ? `<h4 class="mod-h">At a glance</h4>${stepsHTML(m.steps)}` : ''}
+            <div class="gained-box">
+              <i class="bi bi-mortarboard" aria-hidden="true"></i>
+              <div><p class="gained-h mb-1">What I can now explain</p><p class="mb-0">${esc(m.gained)}</p></div>
+            </div>
+            ${m.insight ? `<figure class="insight mb-0">
+              <i class="bi bi-quote" aria-hidden="true"></i>
+              <blockquote class="mb-0"><p>${esc(m.insight)}</p></blockquote>
+              <figcaption>My learning insight</figcaption>
+            </figure>` : ''}
+          </div>
+          <div class="col-xl-5">
+            <h4 class="mod-h">Progress assessments</h4>
+            <div class="list-group out-list">${pas.map(subRow).join('')}</div>
+            ${asg.length ? `<h4 class="mod-h mt-4">Related assignment</h4><div class="list-group out-list">${asg.map(subRow).join('')}</div>` : ''}
+            ${f ? `
+            <h4 class="mod-h mt-4">Learning material</h4>
+            <div class="file-line">
+              <p class="file-name"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(f.name)}</p>
+              <div class="d-flex flex-wrap gap-2">${fileActions(f.file, 'btn-sm')}</div>
+            </div>` : ''}
+          </div>
+        </div>
       </div>
-    </div>`;
+    </article>`;
+  }).join('');
+
+  // Show one module's detail panel and mark it in the sequence and the cards
+  const showModule = (id, scroll = true) => {
+    const pane = document.getElementById('mod-' + id);
+    if (!pane) return;
+    document.querySelectorAll('.module-pane').forEach(p => { p.hidden = p !== pane; });
+    document.querySelectorAll('[data-module]').forEach(el => {
+      const on = el.dataset.module === id && (el.classList.contains('prog-step') || el.closest('.mod-card'));
+      el.classList.toggle('active', !!on);
+      if (el.classList.contains('prog-step')) { if (el.dataset.module === id) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); }
+    });
+    document.querySelectorAll('.mod-card').forEach(c => c.classList.toggle('is-open', !!c.querySelector(`[data-module="${id}"]`)));
+    if (scroll) requestAnimationFrame(() => pane.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-module]');
+    if (!t || !t.dataset.module || t.tagName === 'A') return;   // links go through the page router below
+    e.preventDefault();
+    if (currentView && currentView.id !== 'modules') showView('modules', false);
+    showModule(t.dataset.module);
+    try { history.replaceState(null, '', '#mod-' + t.dataset.module); } catch (err) {}
+  });
 
   /* ---------- Progress assessments: one card per submission ---------- */
   const filters = [{ v: 'all', t: 'All modules', c: assessments.length },
@@ -198,7 +206,7 @@
             <p class="card-text pa-sum">${esc(o.summary)}</p>
           </div>
           <div class="card-footer pa-foot d-flex gap-2">
-            <button type="button" class="btn btn-outline-primary flex-grow-1" data-output="${o.id}" aria-label="Read submission: ${esc(o.title)}">Read submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-outline-primary flex-grow-1" data-output="${o.id}" aria-label="View document: ${esc(o.title)}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
             <a class="btn btn-outline-secondary btn-icon-sq" href="${esc(docHref(o.file))}" target="_blank" rel="noopener" aria-label="Original PDF for ${esc(o.title)} (new tab)" title="Original PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></a>
           </div>
         </article>
@@ -228,7 +236,7 @@
           <li class="list-group-item"><strong>Resource competition.</strong> Two print jobs, one printer: who goes first, and by what criteria.</li>
         </ul>
         <div class="d-flex flex-wrap gap-2 mt-4">
-          <button type="button" class="btn btn-primary" data-output="${o.id}">Read submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-primary" data-output="${o.id}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
           ${fileActions(o.file)}
         </div>
       </div>
@@ -248,39 +256,29 @@
           </div>
           <h3 class="feat-title">${esc(o.title)}</h3>
           <p class="feat-sum">${esc(o.summary)}</p>
-          <button type="button" class="btn btn-link feat-go mt-auto stretched-link" data-output="${o.id}">Read submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-link feat-go mt-auto stretched-link" data-output="${o.id}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
         </div>
       </article>
     </div>`;
   }).join('');
 
-  /* ---------- Documents: the original files, each submission listed on its own ---------- */
-  $('#docGrid').innerHTML = FILES.map(f => {
-    const where = f.kind === 'assignment' ? 'Assignment' : `Module ${f.module} – ${modTitle(f.module)}`;
-    return `
-    <div class="col-lg-6">
+  /* ---------- Academic Works · supporting documents: the module PDFs (the assignment file is on its own card above) ---------- */
+  $('#docGrid').innerHTML = FILES.filter(f => f.kind !== 'assignment').map(f => `
+    <div class="col-md-6 col-xl-4">
       <article class="card doc-card h-100">
         <div class="card-body d-flex flex-column">
           <div class="d-flex align-items-start gap-3 mb-3">
             <span class="doc-glyph" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
             <div class="min-w-0">
-              <h3 class="doc-title mb-1">${esc(f.name)}</h3>
-              <p class="doc-kind mb-0">${esc(where)} · ${plural(f.items.length, 'submission', 'submissions')}</p>
+              <h4 class="doc-title mb-1">${esc(f.name)}</h4>
+              <p class="doc-kind mb-0">Module ${f.module} – ${esc(modTitle(f.module))}</p>
             </div>
           </div>
-          <ul class="list-group doc-items mb-4">
-            ${f.items.map(o => `
-            <li class="list-group-item d-flex align-items-center gap-3">
-              <span class="doc-item-label">${esc(shortLabel(o))}</span>
-              <span class="flex-grow-1 min-w-0 doc-item-title">${esc(o.title)}</span>
-              <button type="button" class="btn btn-sm btn-outline-primary" data-output="${o.id}" aria-label="Read ${esc(o.label)}: ${esc(o.title)}">Read</button>
-            </li>`).join('')}
-          </ul>
+          <p class="doc-contains">Contains ${f.items.length === 1 ? esc(f.items[0].label) : `Progress Assessments 1–${f.items.length}`}: ${f.items.map(o => esc(o.title)).join(', ')}.</p>
           <div class="doc-actions mt-auto">${fileActions(f.file)}</div>
         </div>
       </article>
-    </div>`;
-  }).join('');
+    </div>`).join('');
 
   /* ---------- Skills ---------- */
   const evLabel = o => o.type === 'assignment' ? 'Assignment' : `M${o.module} · ${shortLabel(o)}`;
@@ -300,7 +298,7 @@
           </div>
         </div>
         <div class="col-lg-5">
-          <p class="ev-label mb-2">Shown in</p>
+          <p class="ev-label mb-2">Evidence</p>
           <div class="ev d-flex flex-wrap gap-2">
             ${ev.map(o => `<button type="button" class="btn btn-sm btn-light" data-output="${o.id}" title="${esc(o.title)}"><i class="bi bi-file-earmark-text"></i>${esc(evLabel(o))}</button>`).join('')}
           </div>
@@ -311,9 +309,7 @@
       </div>
     </div>`;
   }).join('');
-  $('#skillStats').innerHTML = [
-    [SKILLS.length, 'skill areas'], [MODULES.length, 'modules covered'], [assessments.length + assignments.length, 'submissions as evidence']
-  ].map(([n, l]) => `<div class="stat-pill"><span class="n">${n}</span><span class="l">${l}</span></div>`).join('');
+
 
   /* ---------- Submission viewer (one full-screen viewer for every submission) ---------- */
   const viewerEl = $('#viewer');
@@ -399,14 +395,6 @@
     if (e.key === 'ArrowRight' && cur < ORDER.length - 1) show(cur + 1);
   });
 
-  /* ---------- Course card → open matching module ---------- */
-  document.addEventListener('click', e => {
-    const a = e.target.closest('[data-open-module]');
-    if (!a) return;
-    const tab = document.getElementById('tab-' + a.dataset.openModule);
-    if (tab) bootstrap.Tab.getOrCreateInstance(tab).show();
-  });
-
   /* ---------- Page views: one section per menu item ----------
      Each sidebar item opens its own page instead of scrolling a long document.
      Links to anything inside a page (e.g. #mod-m3) open that page first. */
@@ -439,10 +427,7 @@
     }
     const target = document.getElementById(id);
     // a module link (#mod-m3) also selects that module's tab
-    if (target && target.classList.contains('tab-pane')) {
-      const tab = document.getElementById('tab-' + id.replace('mod-', ''));
-      if (tab) bootstrap.Tab.getOrCreateInstance(tab).show();
-    }
+    if (target && target.classList.contains('module-pane')) showModule(id.replace('mod-', ''), false);
     if (target && target !== view) {
       // a spot inside the page (e.g. a module): bring it into view
       requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));

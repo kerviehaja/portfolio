@@ -502,9 +502,9 @@ const OUTPUTS = [
 
 /* Course structure: how the five modules group into three stages (Course overview page). */
 const STAGES = [
-  { n: 1, title: 'The operating system', text: 'What the OS is, why it was needed, and how it shares the CPU.', modules: [1] },
-  { n: 2, title: 'Servers', text: 'What a server provides, the hardware behind it, and how to install one.', modules: [2, 3] },
-  { n: 3, title: 'Networks', text: 'The protocols that move data and the services that keep a network usable.', modules: [4, 5] }
+  { n: 1, title: 'The operating system', text: 'What an OS is, why it was needed, and how it manages the CPU.', ideas: ['History and generations of computers', 'CPU parts: CU and ALU', 'The instruction cycle', 'Sharing the CPU between programs'], modules: [1] },
+  { n: 2, title: 'Servers', text: 'What a server provides, the hardware behind it, and how to install one.', ideas: ['Server roles and their trade-offs', 'Expansion slots, memory and storage', 'Choosing hardware and a server OS', 'The installation process'], modules: [2, 3] },
+  { n: 3, title: 'Networks', text: 'The protocols that move data and the services that keep a network usable.', ideas: ['TCP reliability and the three-way handshake', 'TCP vs UDP', 'DNS name resolution', 'DHCP address leasing'], modules: [4, 5] }
 ];
 
 /* Featured on the Home page (ids from OUTPUTS). */
@@ -514,11 +514,10 @@ const FEATURED = ['a1', 'm4-pa4', 'm5-pa1'];
    Skills — every skill points to the outputs that demonstrate it.
    ------------------------------------------------------------------------- */
 const SKILLS = [
-  { icon: 'bi-cpu', name: 'Operating system fundamentals', text: 'CPU time-sharing, the OS as intermediary between programs and hardware, CU/ALU roles, and the instruction cycle.', evidence: ['a1', 'm1-pa1', 'm1-pa2'] },
-  { icon: 'bi-hdd-rack', name: 'Server concepts', text: 'Server roles and their trade-offs, and the hardware that makes a server upgradeable: expansion slots, memory slots, storage interfaces.', evidence: ['m2-pa1', 'm2-pa2', 'm2-pa3', 'm2-pa4', 'm2-pa5'] },
-  { icon: 'bi-motherboard', name: 'System installation', text: 'Selecting server hardware and a server OS for a workload, and the full installation procedure through to monitoring and security.', evidence: ['m3-pa1', 'm3-pa2', 'm3-pa3'] },
-  { icon: 'bi-arrow-left-right', name: 'Network protocols', text: 'TCP reliability, acknowledgment and retransmission, the three-way handshake, and when UDP is the better choice.', evidence: ['m4-pa1', 'm4-pa2', 'm4-pa3', 'm4-pa4'] },
-  { icon: 'bi-globe2', name: 'Network services', text: 'DNS resolution through recursive, root, TLD and authoritative servers; DHCP leasing, pools, reservations and security.', evidence: ['m5-pa1', 'm5-pa2'] },
-  { icon: 'bi-journal-text', name: 'Technical documentation', text: 'Clear written explanations of technical topics across 16 progress assessments and one assignment, sticking to the source material where a question went beyond it.', evidence: ['m1-pa1', 'a1'] },
-  { icon: 'bi-signpost-split', name: 'Problem-solving', text: 'Proposing and justifying a scheduling rule for competing print jobs, and matching OS and protocol choices to scenarios.', evidence: ['a1', 'm3-pa2', 'm4-pa3'] }
+  { icon: 'bi-cpu', name: 'Operating System Fundamentals', text: 'I can explain how an OS shares one CPU between programs, why it sits between software and hardware, and how the CPU carries out an instruction.', evidence: ['a1', 'm1-pa1', 'm1-pa2'] },
+  { icon: 'bi-hdd-rack', name: 'Server Concepts', text: 'I can weigh the benefits and risks of common server roles and explain how expansion slots, memory layout and storage choices affect a server.', evidence: ['m2-pa1', 'm2-pa2', 'm2-pa3', 'm2-pa4', 'm2-pa5'] },
+  { icon: 'bi-motherboard', name: 'System Installation', text: 'I can choose server hardware and an operating system for a workload and lay out an installation from assembly through testing, monitoring and security.', evidence: ['m3-pa1', 'm3-pa2', 'm3-pa3'] },
+  { icon: 'bi-diagram-3', name: 'Network Protocols and Services', text: 'I can explain how TCP delivers data reliably, compare TCP with UDP for real applications, and describe how DNS resolves names and DHCP leases addresses.', evidence: ['m4-pa1', 'm4-pa2', 'm4-pa3', 'm4-pa4', 'm5-pa1', 'm5-pa2'] },
+  { icon: 'bi-journal-text', name: 'Technical Documentation', text: 'I can write structured explanations of technical topics, use everyday examples, and state plainly where the source material ends.', evidence: ['m1-pa1', 'm3-pa3', 'm5-pa1'] },
+  { icon: 'bi-signpost-split', name: 'Problem-Solving', text: 'I can propose a rule for a resource conflict, justify the order of my criteria, and match OS and protocol choices to the situation.', evidence: ['a1', 'm3-pa2', 'm4-pa3'] }
 ];

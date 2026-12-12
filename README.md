@@ -18,17 +18,18 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 
 ## Pages and what each is for
 
-| Page | Purpose |
-|---|---|
-| Home | What this portfolio is, at a glance; featured submissions |
-| About me | Who I am, how I answered, and how to read the portfolio (original submissions vs. portfolio notes vs. original files) |
-| Course overview | How the course is structured: five modules in three stages |
-| Learning modules | What each module taught: topics, steps, what I can now explain, my insight, its progress assessments and original file |
-| Progress assessments | Each of the 16 progress assessments on its own card, with a page preview |
-| Assignments | The assignment, what it asked, and a page preview |
-| Documents | The 6 original PDF files, with every submission inside each file listed separately |
-| Skills acquired | Each skill with the submissions that show it |
-| Learning reflection | My journey through the three stages, two moments that shaped my work, what I'm taking forward, key takeaways |
+Navigation follows: who I am → what I studied → what I accomplished → what I learned → how I developed.
+
+| Group | Page | Purpose |
+|---|---|---|
+| Overview | Home | Name, BSCS 4-1, CS 412, one-line introduction, portrait and logo, counts, featured works |
+| Overview | About Me | Academic background and how I learn (no course description) |
+| Overview | Course Overview | What the course covers: scope in three stages with key concepts |
+| Coursework | Learning Modules | Module 1→5 sequence, one card per module (number, title, description, topics, View Module) and a detail panel |
+| Coursework | Academic Works | The assignment (preview, View Document, PDF, Download) and the module PDFs as supporting documents |
+| Coursework | Progress Assessments | Each of the 16 progress assessments on its own card |
+| Growth | Skills Acquired | Six demonstrated skills, each with evidence links |
+| Growth | Learning Reflection | What I Learned · Challenges and Experiences · Personal Development |
 
 Every submission opens in one full-screen **submission viewer**: portfolio note (labelled), original text, original file, Previous/Next, and a list of all 17 submissions (a picker on phones).
 
@@ -45,8 +46,10 @@ All spacing comes from tokens at the top of `css/style.css`: an 8-point scale (`
 
 | Token | Phone | Tablet | Desktop |
 |---|---|---|---|
-| `--gutter` (side padding) | 12px | 16px | 16px |
-| `--section-top` / `--section-y` (top / bottom) | 12px | 16px | 16px |
+| `--gutter` (side padding, and page top) | 20px | 28px | 40px |
+| `--section-y` (major section spacing) | 56px | 72px | 88px |
+| `--desc-gap` (description → content) | 24px | 28px | 32px |
+| `--p-gap` (paragraph spacing) | 14px | 16px | 16px |
 | `--card-pad` | 20px | 24px | 24px |
 | `--card-gap` | 16px | 24px | 24px |
 | `--read-w` (long-form text) | | | 720px |

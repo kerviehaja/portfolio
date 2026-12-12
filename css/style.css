@@ -23,7 +23,7 @@
   --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --side-w: 280px;
-  --head-h: calc(42px + 2 * var(--gutter));   /* desktop header: control + equal top/bottom spacing */
+  --head-h: 66px;          /* desktop header height */
   --radius: 12px;
   --radius-lg: 16px;
 
@@ -34,19 +34,23 @@
   /* Layout tokens: phone values; tablet and desktop values below */
   --content-max: 1200px;   /* widest content line */
   --read-w: 720px;         /* long-form reading width */
-  --gutter: 12px;          /* page side padding */
-  --bar-h: calc(44px + 2 * var(--gutter));   /* phone/tablet top bar: control + equal top/bottom spacing */
+  --gutter: 20px;          /* page side padding */
+  --chrome-pad: 20px;      /* sidebar / menu inner padding */
+  --desc-gap: 24px;        /* section description -> content */
+  --p-gap: 14px;           /* paragraph spacing */
+  --block-gap: 40px;       /* between sub-sections inside a page */
+  --bar-h: 64px;           /* phone/tablet top bar height */
   --top-offset: var(--bar-h);
-  --section-top: var(--sp-12);
-  --section-y: var(--sp-12);
-  --hero-y: var(--sp-12);
+  --section-top: var(--gutter);
+  --section-y: 56px;       /* major section spacing */
+  --hero-y: var(--gutter);
   --card-pad: 20px;
   --card-pad-lg: 20px;
   --card-gap: 16px;
 }
 @media (min-width: 576px) { :root { --card-pad: 24px; --card-pad-lg: 24px; } }
-@media (min-width: 768px) { :root { --gutter: 16px; --section-top: var(--sp-16); --section-y: var(--sp-16); --hero-y: var(--sp-16); --card-gap: 24px; --card-pad-lg: 28px; } }
-@media (min-width: 1200px) { :root { --gutter: 16px; --top-offset: 0px; --section-top: var(--sp-16); --section-y: var(--sp-16); --hero-y: var(--sp-16); --card-pad-lg: 32px; } }
+@media (min-width: 768px) { :root { --gutter: 28px; --section-y: 72px; --desc-gap: 28px; --p-gap: 16px; --block-gap: 48px; --card-gap: 24px; --card-pad-lg: 28px; } }
+@media (min-width: 1200px) { :root { --gutter: 40px; --top-offset: 0px; --section-y: 88px; --desc-gap: 32px; --chrome-pad: 16px; --block-gap: 48px; --card-pad-lg: 32px; } }
 
 /* ---------- 2. Semantic tokens: LIGHT ---------- */
 :root, :root[data-theme="light"] {
@@ -1006,11 +1010,89 @@ main .container-xl { max-width: calc(var(--content-max) + 2 * var(--gutter)); pa
    ========================================================================= */
 .app-header { height: var(--head-h); padding: 0 var(--gutter); }
 .topbar { height: var(--bar-h); padding: 0 max(var(--gutter), env(safe-area-inset-right)) 0 max(var(--gutter), env(safe-area-inset-left)); }
-.sidebar .sb-inner { padding: var(--gutter); }
-.sb-head { padding: var(--gutter); }
-.sb-foot { padding-top: var(--gutter); }
-.sb-nav .nav-link.active::before { left: calc(-1 * var(--gutter)); }
+.sidebar .sb-inner { padding: var(--chrome-pad); }
+.sb-head { padding: var(--sp-12) var(--chrome-pad); }
+.sb-foot { padding-top: var(--chrome-pad); }
+.sb-nav .nav-link.active::before { left: calc(-1 * var(--chrome-pad)); }
 .site-footer { padding: var(--gutter) 0; }
 .site-footer .container-xl { padding-left: var(--gutter); padding-right: var(--gutter); }
 .site-footer #footSocial { margin-bottom: var(--gutter) !important; }
-@media (min-width: 1200px) and (max-height: 860px) { .sidebar .sb-inner { padding: var(--gutter); } }
+@media (min-width: 1200px) and (max-height: 860px) { .sidebar .sb-inner { padding: var(--chrome-pad); } }
+
+/* =========================================================================
+   STRUCTURE PASS 2 — typography rhythm, works, modules, course, reflection
+   ========================================================================= */
+p { margin-bottom: var(--p-gap); }
+.sec-title { margin-bottom: var(--sp-12); }
+.sec-title:has(+ .row), .sec-title:has(+ #asgList) { margin-bottom: var(--desc-gap); }
+.sec-head { margin-bottom: var(--desc-gap); max-width: var(--read-w); }
+.sec-desc { color: var(--muted); margin: 0; text-align: left; hyphens: manual; }
+.sub-title { margin: var(--block-gap) 0 var(--sp-16); }
+.featured { padding-top: 0; }
+.hero { padding-bottom: var(--section-y); }
+.featured-head { margin-bottom: var(--desc-gap); }
+.pa-toolbar { margin-bottom: var(--desc-gap); }
+.group-title { font-size: 1.15rem; font-weight: 700; margin: 0 0 var(--sp-16); }
+.group-gap { margin-top: var(--section-y); }
+.read-guide { margin-top: var(--section-y); }
+
+/* About: how I learn */
+.mindset li { display: flex; gap: var(--sp-16); padding: var(--sp-16) 0; border-top: 1px solid var(--border); }
+.mindset li:last-child { border-bottom: 1px solid var(--border); }
+.mindset li > i { font-size: 1.2rem; color: var(--accent-text); flex: none; margin-top: 2px; }
+.mindset-h { font-weight: 700; color: var(--heading); margin: 0 0 var(--sp-4); }
+.mindset p:not(.mindset-h) { margin: 0; color: var(--text); }
+
+/* Course overview: stage cards with key concepts */
+.stage-card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); box-shadow: var(--shadow-sm); }
+.stage-card .card-body { padding: var(--card-pad); }
+.stage-head { border: 0; padding: 0; }
+.stage-ideas { margin: var(--sp-16) 0; }
+.stage-ideas li { display: flex; align-items: baseline; gap: 2px; color: var(--text); padding: 2px 0; }
+.stage-ideas li i { color: var(--accent-text); margin-left: -6px; }
+.stage-mods { font-weight: 600; font-size: .9rem; }
+.stage-mods a { text-decoration: none; }
+.stage-mods a:hover { text-decoration: underline; }
+.stage-text { min-height: 0; }
+
+/* Learning modules: progression + cards + detail */
+.progression { display: flex; gap: 0; margin: 0 0 var(--desc-gap); counter-reset: none; overflow-x: auto; scrollbar-width: none; }
+.progression::-webkit-scrollbar { display: none; }
+.progression li { flex: 1 1 0; min-width: 120px; position: relative; }
+.progression li + li::before { content: ""; position: absolute; top: 21px; left: calc(-50% + 24px); right: calc(50% + 24px); height: 2px; background: var(--border-strong); }
+.prog-step { display: flex; flex-direction: column; align-items: center; gap: var(--sp-8); text-align: center; text-decoration: none; color: var(--muted); padding: 0 var(--sp-4); }
+.prog-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700;
+  background: var(--surface); border: 2px solid var(--accent); color: var(--accent-text); transition: background .15s ease, color .15s ease; }
+.prog-t { font-size: .82rem; font-weight: 600; line-height: 1.3; }
+.prog-step.active .prog-n, .prog-step:hover .prog-n { background: var(--accent); color: var(--on-accent); }
+.prog-step.active .prog-t { color: var(--heading); }
+.mod-card { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.mod-card .card-body { padding: var(--card-pad); }
+.mod-card.is-open { border-color: var(--accent); box-shadow: var(--shadow-md); }
+.mod-card-icon { width: 44px; height: 44px; font-size: 1.2rem; }
+.mod-card-title { font-size: 1.15rem; line-height: 1.25; margin: 0; }
+.mod-card-desc { color: var(--muted); font-size: .95rem; text-align: left; hyphens: manual; }
+.mod-card-topics { margin: 0 0 var(--sp-24); font-size: .92rem; }
+.mod-card-topics li { display: flex; gap: var(--sp-8); padding: 3px 0; }
+.mod-card-topics li i { color: var(--accent-text); flex: none; }
+.mod-card .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.module-detail { margin-top: var(--section-y); scroll-margin-top: calc(var(--top-offset) + var(--sp-16)); }
+.module-detail:empty, .module-detail:not(:has(.module-pane:not([hidden]))) { margin-top: 0; }
+.module-pane { scroll-margin-top: calc(var(--top-offset) + var(--head-h) * 0 + var(--sp-16)); }
+@media (min-width: 1200px) { .module-pane { scroll-margin-top: calc(var(--head-h) + var(--sp-16)); } }
+.flex-none { flex: none; }
+
+/* Academic works: supporting documents */
+.doc-contains { font-size: .92rem; color: var(--muted); text-align: left; hyphens: manual; }
+
+/* Reflection */
+.refl { max-width: 900px; }
+.carry li { display: flex; gap: var(--sp-8); padding: 4px 0; }
+.carry li i { color: var(--accent-text); }
+@media (max-width: 575.98px) { .progression li { min-width: 96px; } .prog-t { font-size: .74rem; } }
+
+.stage-mods { display: flex; flex-wrap: wrap; gap: var(--sp-8); }
+.stage-mods .btn { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; text-decoration: none; }
+.doc-actions .btn, .file-line .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding-left: 12px; padding-right: 12px; }
+.prog-t { text-wrap: balance; max-width: 16ch; }
+.module-body .col-xl-7 > .gained-box:first-child { margin-top: 0; }

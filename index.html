@@ -85,16 +85,15 @@
     <nav id="sideNav" class="nav nav-pills flex-column sb-nav" aria-label="Sections">
       <p class="sb-group">Overview</p>
       <a class="nav-link" href="#home"><i class="bi bi-house"></i>Home</a>
-      <a class="nav-link" href="#about"><i class="bi bi-person"></i>About me</a>
-      <a class="nav-link" href="#course"><i class="bi bi-book"></i>Course overview</a>
+      <a class="nav-link" href="#about"><i class="bi bi-person"></i>About Me</a>
+      <a class="nav-link" href="#course"><i class="bi bi-book"></i>Course Overview</a>
       <p class="sb-group">Coursework</p>
-      <a class="nav-link" href="#modules"><i class="bi bi-collection"></i>Learning modules</a>
-      <a class="nav-link" href="#assessments"><i class="bi bi-clipboard-check"></i>Progress assessments</a>
-      <a class="nav-link" href="#assignments"><i class="bi bi-journal-text"></i>Assignments</a>
-      <a class="nav-link" href="#documents"><i class="bi bi-file-earmark-richtext"></i>Documents</a>
+      <a class="nav-link" href="#modules"><i class="bi bi-collection"></i>Learning Modules</a>
+      <a class="nav-link" href="#works"><i class="bi bi-folder2-open"></i>Academic Works</a>
+      <a class="nav-link" href="#assessments"><i class="bi bi-clipboard-check"></i>Progress Assessments</a>
       <p class="sb-group">Growth</p>
-      <a class="nav-link" href="#skills"><i class="bi bi-award"></i>Skills acquired</a>
-      <a class="nav-link" href="#reflection"><i class="bi bi-chat-quote"></i>Learning reflection</a>
+      <a class="nav-link" href="#skills"><i class="bi bi-award"></i>Skills Acquired</a>
+      <a class="nav-link" href="#reflection"><i class="bi bi-chat-quote"></i>Learning Reflection</a>
     </nav>
 
     <div class="sb-foot">
@@ -114,7 +113,7 @@
 
 <main id="main">
 
-<!-- ================= HOME: hero + featured works ================= -->
+<!-- ================= HOME — who I am ================= -->
 <section id="home" class="home" aria-labelledby="heroName">
   <div class="hero">
     <div class="container-xl">
@@ -131,15 +130,15 @@
           </div>
           <figcaption class="portrait-cap"><span>Kervie H. Haja</span><span>BS Computer Science</span></figcaption>
         </figure>
-        <p class="hero-lead">This is my academic portfolio for Operating Systems: every progress assessment and assignment I submitted, kept in its original wording, organised by module and paired with what I learned from it.</p>
+        <p class="hero-lead">An academic portfolio documenting my learning journey, technical exploration, academic work, and personal development throughout the study of Operating Systems.</p>
         <div class="hero-cta">
-          <a href="#modules" class="btn btn-primary btn-lg">Explore Portfolio<i class="bi bi-arrow-right"></i></a>
-          <a href="#reflection" class="btn btn-outline-secondary btn-lg"><i class="bi bi-signpost-2"></i>View Academic Journey</a>
+          <a href="#about" class="btn btn-primary btn-lg">Explore My Portfolio<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <a href="#works" class="btn btn-outline-secondary btn-lg"><i class="bi bi-folder2-open" aria-hidden="true"></i>View Academic Works</a>
         </div>
         <dl class="hero-stats">
           <div><dt id="statModules">5</dt><dd>modules</dd></div>
-          <div><dt id="statPA">–</dt><dd>progress assessments</dd></div>
-          <div><dt id="statAsg">–</dt><dd>assignment</dd></div>
+          <div><dt id="statPA">16</dt><dd>progress assessments</dd></div>
+          <div><dt id="statAsg">1</dt><dd>assignment</dd></div>
         </dl>
       </div>
     </div>
@@ -147,50 +146,46 @@
 
   <div class="featured">
     <div class="container-xl">
-      <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
-        <h2 class="sec-title sec-title-sm mb-0">Featured submissions</h2>
-        <a class="link-more btn btn-link" href="#assessments">All progress assessments<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 featured-head">
+        <h2 class="sec-title sec-title-sm mb-0">Featured works</h2>
+        <a class="link-more btn btn-link" href="#works">All academic works<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="row grid-cards snap-row" id="featuredGrid"><!-- filled by script.js --></div>
     </div>
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
+<!-- ================= ABOUT ME — background and learning mindset ================= -->
 <section id="about" class="band band-ice">
   <div class="container-xl">
-    <div class="row">
-      <div class="col-12 about-wrap">
-        <h2 class="sec-title">About me</h2>
-        <p class="lead-ink">I'm <strong>Kervie H. Haja</strong>, a fourth-year student in the Bachelor of Science in Computer Science program, section BSCS 4-1.</p>
-        <!-- EDIT: add a sentence or two in your own words about what draws you to computing. -->
-        <p>I built this portfolio as my record of CS 412, so that my instructor, and anyone else who is interested, can see what I studied and how I explained it.</p>
-        <p>One rule guided how I answered: stay with the source material. When a question went further than the module did, I wrote about what the module covered and said so plainly, instead of filling the gap with something I could not support.</p>
-        <div class="row g-3 mt-2 facts-row">
-          <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-mortarboard" aria-hidden="true"></i>Program</p><p class="fact-v">BS Computer Science</p></div></div></div>
-          <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-calendar3" aria-hidden="true"></i>Year &amp; section</p><p class="fact-v">4th year · BSCS 4-1</p></div></div></div>
-          <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-cpu" aria-hidden="true"></i>Course</p><p class="fact-v">CS 412 – Operating Systems</p></div></div></div>
-        </div>
+    <div class="about-wrap">
+      <h2 class="sec-title">About Me</h2>
+      <p class="lead-ink">I'm <strong>Kervie H. Haja</strong>, a fourth-year Computer Science student in section BSCS 4-1.</p>
+      <!-- EDIT: add a sentence or two in your own words about your interests in computing. -->
 
-        <h3 class="sub-title">How to read this portfolio</h3>
-        <div class="row g-3 read-guide">
-          <div class="col-md-4"><div class="guide"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><p class="guide-h">Original submissions</p><p class="guide-t">My answers exactly as submitted. Only line breaks and list numbering lost in the PDF were restored.</p></div></div>
-          <div class="col-md-4"><div class="guide"><i class="bi bi-pencil-square" aria-hidden="true"></i><p class="guide-h">Portfolio notes</p><p class="guide-t">Short notes on each task, my approach and the result, written for this website and labelled as such.</p></div></div>
-          <div class="col-md-4"><div class="guide"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><p class="guide-h">Original files</p><p class="guide-t">The PDFs the submissions come from, listed on the Documents page.</p></div></div>
-        </div>
+      <h3 class="sub-title">Academic background</h3>
+      <div class="row g-3 facts-row">
+        <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-mortarboard" aria-hidden="true"></i>Program</p><p class="fact-v">BS Computer Science</p></div></div></div>
+        <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-calendar3" aria-hidden="true"></i>Year &amp; section</p><p class="fact-v">4th year · BSCS 4-1</p></div></div></div>
+        <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-cpu" aria-hidden="true"></i>Course</p><p class="fact-v">CS 412 – Operating Systems</p></div></div></div>
       </div>
+
+      <h3 class="sub-title">How I learn</h3>
+      <ul class="mindset list-unstyled">
+        <li><i class="bi bi-book" aria-hidden="true"></i><div><p class="mindset-h">Stay with the source</p><p>When a question goes further than the material, I answer from what the material covers and say plainly where it ends, instead of filling the gap with something I cannot support.</p></div></li>
+        <li><i class="bi bi-chat-square-text" aria-hidden="true"></i><div><p class="mindset-h">Explain it plainly</p><p>I try to explain technical ideas in simple terms, with an everyday example where one helps, so the explanation makes sense to someone new to the topic.</p></div></li>
+        <li><i class="bi bi-signpost-split" aria-hidden="true"></i><div><p class="mindset-h">Justify my choices</p><p>When a question asks me to decide, I state the criteria I used and the order I put them in, so the reasoning can be checked.</p></div></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ================= COURSE OVERVIEW ================= -->
+<!-- ================= COURSE OVERVIEW — what the course covers ================= -->
 <section id="course" class="band band-white">
   <div class="container-xl">
-    <div class="row g-3 g-lg-4 align-items-end sec-head">
-      <div class="col-lg-5"><h2 class="sec-title">Course overview</h2></div>
-      <div class="col-lg-7">
-        <p>Five modules in three stages, from the operating system on one machine, to servers, to the network between them. Each module opens its own page.</p>
-      </div>
+    <div class="sec-head">
+      <h2 class="sec-title">Course Overview</h2>
+      <p class="sec-desc">CS 412 – Operating Systems covers how an operating system manages a computer's resources, the servers that run on top of it, and the network protocols and services that connect them. Its scope runs in three stages across five modules.</p>
     </div>
     <div class="row grid-cards stages" id="courseStages"><!-- filled by script.js --></div>
   </div>
@@ -199,16 +194,37 @@
 <!-- ================= LEARNING MODULES ================= -->
 <section id="modules" class="band band-ice">
   <div class="container-xl">
-    <h2 class="visually-hidden">Learning modules</h2>
-    <div class="row g-4" id="moduleExplorer"><!-- filled by script.js --></div>
+    <h2 class="visually-hidden">Learning Modules</h2>
+    <ol class="progression list-unstyled" id="moduleSteps" aria-label="Module sequence"><!-- filled by script.js --></ol>
+    <div class="row grid-cards" id="moduleCards"><!-- filled by script.js --></div>
+    <div class="module-detail" id="moduleDetail" tabindex="-1"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= ACADEMIC WORKS — assignment + supporting documents ================= -->
+<section id="works" class="band band-white">
+  <div class="container-xl">
+    <div class="sec-head">
+      <h2 class="sec-title">Academic Works</h2>
+      <p class="sec-desc">My assignment and the original files behind every submission.</p>
+    </div>
+    <h3 class="group-title">Assignment</h3>
+    <div id="asgList"><!-- filled by script.js --></div>
+    <h3 class="group-title group-gap">Supporting documents</h3>
+    <div class="row grid-cards" id="docGrid"><!-- filled by script.js --></div>
+    <div class="row g-3 read-guide">
+      <div class="col-md-4"><div class="guide"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><p class="guide-h">Original submissions</p><p class="guide-t">My answers exactly as submitted. Only line breaks and list numbering lost in the PDF were restored.</p></div></div>
+      <div class="col-md-4"><div class="guide"><i class="bi bi-pencil-square" aria-hidden="true"></i><p class="guide-h">Portfolio notes</p><p class="guide-t">Short notes on each task, my approach and the result, written for this website and labelled as such.</p></div></div>
+      <div class="col-md-4"><div class="guide"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><p class="guide-h">Original files</p><p class="guide-t">The PDFs the submissions come from. One module file can hold several progress assessments.</p></div></div>
+    </div>
   </div>
 </section>
 
 <!-- ================= PROGRESS ASSESSMENTS ================= -->
-<section id="assessments" class="band band-white">
+<section id="assessments" class="band band-ice">
   <div class="container-xl">
-    <h2 class="visually-hidden">Progress assessments</h2>
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h2 class="visually-hidden">Progress Assessments</h2>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pa-toolbar">
       <div class="filter-row mb-0" role="group" aria-label="Filter by module" id="paFilters"><!-- filled by script.js --></div>
       <p class="pa-count mb-0" id="paCount" aria-live="polite"></p>
     </div>
@@ -216,108 +232,78 @@
   </div>
 </section>
 
-<!-- ================= ASSIGNMENTS ================= -->
-<section id="assignments" class="band band-white">
+<!-- ================= SKILLS ACQUIRED ================= -->
+<section id="skills" class="band band-white">
   <div class="container-xl">
-    <h2 class="sec-title">Assignments</h2>
-    <div id="asgList"><!-- filled by script.js --></div>
-  </div>
-</section>
-
-<!-- ================= DOCUMENTS ================= -->
-<section id="documents" class="band band-ice">
-  <div class="container-xl">
-    <h2 class="sec-title">Documents</h2>
-    <div class="row grid-cards" id="docGrid"><!-- filled by script.js --></div>
-  </div>
-</section>
-
-<!-- ================= SKILLS ================= -->
-<section id="skills" class="band band-ice">
-  <div class="container-xl">
-    <h2 class="visually-hidden">Skills and knowledge acquired</h2>
-    <div class="skill-stats d-flex flex-wrap gap-2" id="skillStats"><!-- filled by script.js --></div>
+    <h2 class="visually-hidden">Skills Acquired</h2>
     <div class="card skill-panel">
       <div class="list-group list-group-flush skill-list" id="skillGrid"><!-- filled by script.js --></div>
     </div>
   </div>
 </section>
 
-<!-- ================= REFLECTION ================= -->
-<section id="reflection" class="band band-white">
+<!-- ================= LEARNING REFLECTION ================= -->
+<section id="reflection" class="band band-ice">
   <div class="container-xl">
-    <h2 class="visually-hidden">Learning reflection</h2>
+    <h2 class="visually-hidden">Learning Reflection</h2>
     <!-- EDIT: this reflection was drafted from your submitted work. Rewrite any part in your own voice. -->
-    <div class="row g-4">
-      <div class="col-xl-8">
-        <p class="lead-ink refl-intro">Looking back over my submissions, CS 412 moved me from a single computer, to the servers that run on it, to the network that connects them. This is how that went, the two moments that shaped how I answered, and what I am taking forward.</p>
+    <div class="refl">
+      <h3 class="sub-title mt-0">What I Learned</h3>
+      <ol class="journey list-unstyled mb-0">
+        <li class="journey-step">
+          <span class="journey-node"><i class="bi bi-cpu" aria-hidden="true"></i></span>
+          <div class="card journey-card"><div class="card-body">
+            <p class="journey-tag">Module 1 and the assignment</p>
+            <h4 class="journey-title">What the operating system does</h4>
+            <p class="mb-0">The OS makes a browser, a music player and a word processor seem to run at once by switching the CPU between them, fast enough that we never notice. It sits between programs and hardware so that programs do not have to know every device. Underneath, the CPU repeats one cycle: fetch, decode, execute, store.</p>
+          </div></div>
+        </li>
+        <li class="journey-step">
+          <span class="journey-node"><i class="bi bi-hdd-rack" aria-hidden="true"></i></span>
+          <div class="card journey-card"><div class="card-body">
+            <p class="journey-tag">Modules 2–3</p>
+            <h4 class="journey-title">How servers are chosen and built</h4>
+            <p class="mb-0">Every server role brings a benefit and a risk: centralising a service also means it stops for everyone when that server goes down. Small hardware details such as colour-coded memory slots and expansion slots decide how far a server can grow, and a reliable server is planned (hardware, then operating system, then installation) before it is built.</p>
+          </div></div>
+        </li>
+        <li class="journey-step">
+          <span class="journey-node"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+          <div class="card journey-card"><div class="card-body">
+            <p class="journey-tag">Modules 4–5</p>
+            <h4 class="journey-title">How data moves across a network</h4>
+            <p class="mb-0">TCP's acknowledgments, retransmission and three-way handshake are why a web page or a file arrives complete; UDP trades that guarantee for speed, which suits video calls and games. DNS turns names into addresses and DHCP hands every device its address automatically.</p>
+          </div></div>
+        </li>
+      </ol>
 
-        <h3 class="sub-title">My journey through the course</h3>
-        <ol class="journey list-unstyled mb-0">
-          <li class="journey-step">
-            <span class="journey-node"><i class="bi bi-cpu" aria-hidden="true"></i></span>
-            <div class="card journey-card"><div class="card-body">
-              <p class="journey-tag">Stage 1 · Module 1 and the assignment</p>
-              <h4 class="journey-title">Understanding what the OS does</h4>
-              <p class="mb-0">The assignment and Module 1 started with the operating system itself. Explaining how one CPU can make a browser, a music player and a word processor all seem to run at once meant understanding that the OS is constantly switching between programs, fast enough that we never notice. Module 1 then gave me the history behind it: why operating systems were needed at all, how hardware moved through the generations, and how the CPU fetches, decodes and executes every instruction.</p>
-            </div></div>
-          </li>
-          <li class="journey-step">
-            <span class="journey-node"><i class="bi bi-hdd-rack" aria-hidden="true"></i></span>
-            <div class="card journey-card"><div class="card-body">
-              <p class="journey-tag">Stage 2 · Modules 2–3</p>
-              <h4 class="journey-title">From one computer to servers</h4>
-              <p class="mb-0">Modules 2 and 3 moved the focus from a single computer to servers. I learned to weigh what each server role gives an organization against what it costs when that server goes down, and that small details like coloured memory slots and expansion slots decide how far a server can grow. Choosing hardware and an operating system for a server, then installing it step by step, showed me that a reliable system is planned before it is built.</p>
-            </div></div>
-          </li>
-          <li class="journey-step">
-            <span class="journey-node"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
-            <div class="card journey-card"><div class="card-body">
-              <p class="journey-tag">Stage 3 · Modules 4–5</p>
-              <h4 class="journey-title">Onto the network</h4>
-              <p class="mb-0">Modules 4 and 5 took me onto the network. TCP's acknowledgments, retransmission and three-way handshake explained why a web page or a file arrives complete. UDP explained why a video call would rather drop a packet than wait for it. DNS and DHCP showed me two services that work out of sight, turning names into addresses and giving every device its address automatically.</p>
-            </div></div>
-          </li>
-        </ol>
-
-        <h3 class="sub-title">Two moments that shaped my work</h3>
-        <div class="row g-3 moments">
-          <div class="col-md-6">
-            <article class="card moment h-100"><div class="card-body d-flex flex-column">
-              <p class="journey-tag">Module 1 · Progress Assessment 1</p>
-              <h4 class="journey-title">When the question went past the module</h4>
-              <p>The question asked for six generations of computers, but the module covered four. I wrote about those four and added a note saying so, rather than adding generations I could not support from the material. I kept that habit for the rest of the course.</p>
-              <button type="button" class="btn btn-link feat-go mt-auto" data-output="m1-pa1">See the submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-            </div></article>
-          </div>
-          <div class="col-md-6">
-            <article class="card moment h-100"><div class="card-body d-flex flex-column">
-              <p class="journey-tag">Assignment · Resource competition</p>
-              <h4 class="journey-title">Defending my own rule</h4>
-              <p>Two print jobs, one printer: I had to choose an order and justify it. I put urgency first, then fairness by arrival, then file size. It was the one question where I had to defend a rule of my own instead of describing how something works.</p>
-              <button type="button" class="btn btn-link feat-go mt-auto" data-output="a1">See the submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
-            </div></article>
-          </div>
+      <h3 class="sub-title">Challenges and Experiences</h3>
+      <div class="row g-3 moments">
+        <div class="col-md-6">
+          <article class="card moment h-100"><div class="card-body d-flex flex-column">
+            <p class="journey-tag">Module 1 · Progress Assessment 1</p>
+            <h4 class="journey-title">When the question went past the module</h4>
+            <p>The question asked for six generations of computers, but the module covered four. I wrote about those four and added a note saying so, rather than adding generations I could not support from the material.</p>
+            <button type="button" class="btn btn-link feat-go mt-auto" data-output="m1-pa1">See the submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div></article>
         </div>
+        <div class="col-md-6">
+          <article class="card moment h-100"><div class="card-body d-flex flex-column">
+            <p class="journey-tag">Assignment · Resource competition</p>
+            <h4 class="journey-title">Defending my own rule</h4>
+            <p>Two print jobs, one printer: I had to choose an order and justify it. I put urgency first, then fairness by arrival, then file size. It was the one question where I had to defend a rule of my own instead of describing how something works.</p>
+            <button type="button" class="btn btn-link feat-go mt-auto" data-output="a1">See the submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </div></article>
+        </div>
+      </div>
 
-        <h3 class="sub-title">What I'm taking with me</h3>
-        <p class="refl-ahead">I want to keep answering the way I did here: explain clearly, stay accurate, and be honest about the limits of what I know. Server setup, network troubleshooting and documenting technical work are the places where this course will be most directly useful to me.</p>
-        <!-- EDIT (optional): add a paragraph about a challenge you faced in the course, in your own words. -->
-      </div>
-      <div class="col-xl-4">
-        <aside class="card takeaways" aria-labelledby="tkTitle">
-          <div class="card-body">
-            <h3 class="takeaways-title" id="tkTitle"><i class="bi bi-lightbulb" aria-hidden="true"></i>Key takeaways</h3>
-            <ul class="list-group list-group-flush">
-              <li class="list-group-item"><span class="tk-n">1</span><span>The OS creates the illusion of programs running at once by switching the CPU between them very quickly.</span></li>
-              <li class="list-group-item"><span class="tk-n">2</span><span>A reliable server is planned before it is built: hardware, operating system, then installation.</span></li>
-              <li class="list-group-item"><span class="tk-n">3</span><span>TCP favours complete, ordered data; UDP favours speed. The application decides which matters more.</span></li>
-              <li class="list-group-item"><span class="tk-n">4</span><span>DNS and DHCP quietly make networks usable by handling names and addresses automatically.</span></li>
-              <li class="list-group-item"><span class="tk-n">5</span><span>Answer from the source material, and say clearly where it ends.</span></li>
-            </ul>
-          </div>
-        </aside>
-      </div>
+      <h3 class="sub-title">Personal Development</h3>
+      <p>The course moved my understanding from a single computer, to the servers that run on it, to the network that connects them. Writing sixteen progress assessments and an assignment also built a habit I want to keep: explain clearly, stay accurate, and be honest about the limits of what I know.</p>
+      <ul class="carry list-unstyled">
+        <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Plan a system before building it.</li>
+        <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Match the tool to the need, as with TCP for completeness and UDP for speed.</li>
+        <li><i class="bi bi-check2-circle" aria-hidden="true"></i>Answer from the source material, and say clearly where it ends.</li>
+      </ul>
+      <!-- EDIT (optional): add a paragraph about a challenge you faced in the course, in your own words. -->
     </div>
   </div>
 </section>
