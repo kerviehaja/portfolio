@@ -34,19 +34,19 @@
   /* Layout tokens: phone values; tablet and desktop values below */
   --content-max: 1200px;   /* widest content line */
   --read-w: 720px;         /* long-form reading width */
-  --gutter: 20px;          /* page side padding */
+  --gutter: 12px;          /* page side padding */
   --bar-h: 60px;           /* fixed top bar on phones / tablets */
   --top-offset: var(--bar-h);
   --section-top: var(--sp-12);
-  --section-y: var(--sp-24);
-  --hero-y: var(--sp-16);
+  --section-y: var(--sp-12);
+  --hero-y: var(--sp-12);
   --card-pad: 20px;
   --card-pad-lg: 20px;
   --card-gap: 16px;
 }
-@media (min-width: 576px) { :root { --gutter: 24px; --card-pad: 24px; --card-pad-lg: 24px; } }
-@media (min-width: 768px) { :root { --gutter: 32px; --section-top: var(--sp-16); --section-y: var(--sp-24); --hero-y: 20px; --card-gap: 24px; --card-pad-lg: 28px; } }
-@media (min-width: 1200px) { :root { --gutter: 48px; --top-offset: 0px; --section-top: 20px; --section-y: var(--sp-32); --hero-y: var(--sp-24); --card-pad-lg: 32px; } }
+@media (min-width: 576px) { :root { --card-pad: 24px; --card-pad-lg: 24px; } }
+@media (min-width: 768px) { :root { --gutter: 16px; --section-top: var(--sp-16); --section-y: var(--sp-16); --hero-y: var(--sp-16); --card-gap: 24px; --card-pad-lg: 28px; } }
+@media (min-width: 1200px) { :root { --gutter: 16px; --top-offset: 0px; --section-top: var(--sp-16); --section-y: var(--sp-16); --hero-y: var(--sp-16); --card-pad-lg: 32px; } }
 
 /* ---------- 2. Semantic tokens: LIGHT ---------- */
 :root, :root[data-theme="light"] {
@@ -829,7 +829,7 @@ main .container-xl { max-width: calc(var(--content-max) + 2 * var(--gutter)); pa
 
 /* Page / section rhythm (top bar height added on phones and tablets) */
 .band { padding: calc(var(--top-offset) + var(--section-top)) 0 var(--section-y); }
-.hero { padding: calc(var(--top-offset) + var(--hero-y)) 0 var(--sp-24); }
+.hero { padding: calc(var(--top-offset) + var(--hero-y)) 0 var(--section-y); }
 .featured { padding: 0 0 var(--section-y); }
 
 /* Headings → text → content */
@@ -850,7 +850,7 @@ main .container-xl { max-width: calc(var(--content-max) + 2 * var(--gutter)); pa
 .hero-lead { margin-bottom: var(--sp-24); }
 .hero-stats { margin-top: var(--sp-40); }
 @media (max-width: 767.98px) {
-  .hero { padding-bottom: 20px; }
+  .hero { padding-bottom: var(--section-y); }
   .hero-chips { margin-bottom: 0; }
   .hero-name { margin: var(--sp-24) 0 var(--sp-12); }
   .hero-stats { margin-top: var(--sp-32); }
