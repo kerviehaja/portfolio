@@ -18,7 +18,7 @@ const DRIVE = id => `https://drive.google.com/file/d/${id}/view`;
 
 /* Set to true after copying the original PDFs into assets/documents/
    (file names listed in `local` below). Links will then open the local copy. */
-const USE_LOCAL_DOCS = false;
+const USE_LOCAL_DOCS = true;
 
 const STUDENT = {
   name: 'Kervie H. Haja',
@@ -498,6 +498,12 @@ const OUTPUTS = [
     ]
   }
 ];
+
+/* Page images of the original PDFs (assets/pages/), rendered from the files themselves.
+   PAGE_FILES: file name -> image prefix and page count.  PAGE_RANGES: submission -> [first page, last page]. */
+const PAGE_FILES = {"Assignment, Haja.pdf": {"key": "asg", "pages": 2}, "Module 1, Haja.pdf": {"key": "m1", "pages": 3}, "Module 2, Haja.pdf": {"key": "m2", "pages": 5}, "Module 3, Haja.pdf": {"key": "m3", "pages": 3}, "Module 4, Haja.pdf": {"key": "m4", "pages": 3}, "Module 5, Haja.pdf": {"key": "m5", "pages": 3}};
+const PAGE_STARTS = {"a1": 0.0, "m1-pa1": 0.2408, "m1-pa2": 0.5478, "m2-pa1": 0.2408, "m2-pa2": 0.1315, "m2-pa3": 0.6256, "m2-pa4": 0.1466, "m2-pa5": 0.4502, "m3-pa1": 0.2408, "m3-pa2": 0.0914, "m3-pa3": 0.0914, "m4-pa1": 0.2079, "m4-pa2": 0.6443, "m4-pa3": 0.262, "m4-pa4": 0.7384, "m5-pa1": 0.2079, "m5-pa2": 0.2268};   /* where each submission's heading sits on its first page (0 = top) */
+const PAGE_RANGES = {"a1": [1, 2], "m1-pa1": [1, 2], "m1-pa2": [2, 3], "m2-pa1": [1, 2], "m2-pa2": [3, 3], "m2-pa3": [3, 4], "m2-pa4": [4, 4], "m2-pa5": [4, 5], "m3-pa1": [1, 1], "m3-pa2": [2, 2], "m3-pa3": [3, 3], "m4-pa1": [1, 1], "m4-pa2": [1, 2], "m4-pa3": [2, 2], "m4-pa4": [2, 3], "m5-pa1": [1, 2], "m5-pa2": [2, 3]};
 
 /* Course structure: how the five modules group into three stages (Course overview page). */
 const STAGES = [

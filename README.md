@@ -38,7 +38,7 @@ Terms: *submission* = one progress assessment or the assignment; *original file*
 - **Featured submissions:** edit `FEATURED` in `js/data.js`.
 - **Course stages:** edit `STAGES` in `js/data.js`.
 - **Learning insights** (`insight` in `js/data.js`) and the **reflection** (in `index.html`, marked `EDIT`) were drafted from your submissions; rewrite them in your own words if you like.
-- **Original PDFs:** stored in Google Drive and shared as "Anyone with the link". The site shows each file's first page (Drive thumbnail), embeds the PDF in the viewer (Text / Original PDF switch), and links to View and Download. If a file is ever made private again, the previews fall back to the text preview automatically.
+- **Original PDFs:** bundled in `assets/documents/` (`USE_LOCAL_DOCS = true`), so View and Download work without Google Drive. Page images rendered from the PDFs are in `assets/pages/`: `<file>-p<n>.webp` for full pages and `<submission-id>.webp` for the card previews, which start at each submission's heading. `PAGE_RANGES` and `PAGE_STARTS` in `js/data.js` say which pages belong to each submission. If you replace a PDF, re-render its pages.
 
 ## Spacing and layout
 
@@ -129,12 +129,7 @@ Spots in `index.html` you may want to personalise are marked with `<!-- EDIT -->
 
 ## Original PDFs
 
-The "Open original PDF" buttons link to the files in Google Drive (folder **KERVIE HAJA**). Visitors can only open them if the files are shared with them. In Drive, set each file to **"Anyone with the link → Viewer"** or share it with your instructor.
-
-To bundle the PDFs with the site instead:
-1. Download them from Drive into `assets/documents/` with these names:
-   `Assignment-Haja.pdf`, `Module-1-Haja.pdf`, `Module-2-Haja.pdf`, `Module-3-Haja.pdf`, `Module-4-Haja.pdf`, `Module-5-Haja.pdf`
-2. In `js/data.js`, set `const USE_LOCAL_DOCS = true;`
+The six PDFs are bundled with the site in `assets/documents/` and their pages are rendered as images in `assets/pages/`. The submission viewer's **Original PDF** mode shows the exact pages of each submission and scrolls to its heading; **Full PDF** and **Download** open the whole file.
 
 ## Content inventory (from Google Drive)
 

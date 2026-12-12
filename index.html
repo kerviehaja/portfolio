@@ -332,7 +332,7 @@
           <h3 class="modal-title text-truncate" id="vTitle"></h3>
         </div>
         <div class="reader-actions">
-          <a class="btn btn-sm btn-outline-secondary" id="vPdf" href="#" target="_blank" rel="noopener" aria-label="Open the original PDF (new tab)"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Original PDF</span></a>
+          <a class="btn btn-sm btn-outline-secondary" id="vPdf" href="#" target="_blank" rel="noopener" aria-label="Open the full original PDF (new tab)"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Full PDF</span></a>
           <a class="btn btn-sm btn-outline-secondary" id="vDl" href="#" rel="noopener" aria-label="Download the original PDF"><i class="bi bi-download" aria-hidden="true"></i><span>Download</span></a>
         </div>
         <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -354,7 +354,7 @@
             <article class="paper" id="vPaper" aria-live="polite"></article>
             <div class="pdf-wrap" id="vPdfWrap" hidden>
               <p class="pdf-note" id="vPdfNote"></p>
-              <iframe id="vFrame" title="Original PDF" loading="lazy" allow="autoplay"></iframe>
+              <div class="pdf-pages" id="vPages"></div>
             </div>
           </div>
         </div>

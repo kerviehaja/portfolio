@@ -19,12 +19,15 @@
     const m = /\/d\/([^/]+)/.exec(f.drive);
     return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : f.drive;
   };
-  // Google Drive file id -> first-page image and embeddable viewer (the files are shared "anyone with the link")
-  const driveId = f => { const m = /\/d\/([^/]+)/.exec(f.drive); return m ? m[1] : ''; };
-  const thumbSrc = (f, w = 800) => `https://drive.google.com/thumbnail?id=${driveId(f)}&sz=w${w}`;
-  const embedSrc = f => `https://drive.google.com/file/d/${driveId(f)}/preview`;
-  // A real page image of the PDF; if it cannot load, the text preview underneath stays visible
-  const pageThumb = (f, alt) => `<img class="page-thumb" src="${thumbSrc(f)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement.classList.add('has-thumb')" onerror="this.remove()">`;
+  // Page images rendered from the original PDFs (assets/pages/)
+  const pageKey = f => (PAGE_FILES[f.name] || {}).key;
+  const pageImg = (f, n) => `assets/pages/${pageKey(f)}-p${n}.webp`;          // full page n of a file
+  const cropImg = o => `assets/pages/${o.id}.webp`;                            // a submission, from its heading
+  const pageCount = f => (PAGE_FILES[f.name] || {}).pages || 0;
+  const pageRange = o => PAGE_RANGES[o.id] || [1, pageCount(o.file)];
+  const pagesLabel = o => { const [a, b] = pageRange(o); return a === b ? `Page ${a} of ${pageCount(o.file)}` : `Pages ${a}–${b} of ${pageCount(o.file)}`; };
+  // A real page image; if it cannot load, the text preview underneath stays visible
+  const pageThumb = (src, alt, w = 935, h = 1210) => `<img class="page-thumb" src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('has-thumb')" onerror="this.remove()">`;
   const dlAttrs = () => USE_LOCAL_DOCS ? 'download' : 'target="_blank" rel="noopener"';
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const plain = h => String(h).replace(/<[^>]+>/g, '');
@@ -154,7 +157,7 @@
             ${f ? `
             <h4 class="mod-h mt-4">Learning material</h4>
             <div class="file-line">
-              <div class="thumb-box thumb-sm">${pageThumb(f.file, `First page of ${f.name}`)}<div class="thumb-fallback"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></div></div>
+              <div class="thumb-box thumb-sm">${pageThumb(pageImg(f.file, 1), `First page of ${f.name}`)}<div class="thumb-fallback"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></div></div>
               <p class="file-name"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(f.name)}</p>
               <div class="d-flex flex-wrap gap-2">${fileActions(f.file, 'btn-sm')}</div>
             </div>` : ''}
@@ -207,7 +210,7 @@
             </div>
             <span class="badge rounded-pill pa-num" title="${esc(o.label)}">${esc(shortLabel(o))}</span>
           </div>
-          <button type="button" class="pa-cover" data-output="${o.id}" tabindex="-1" aria-hidden="true">${preview(o)}</button>
+          <button type="button" class="pa-cover thumb-box" data-output="${o.id}" tabindex="-1" aria-hidden="true">${pageThumb(cropImg(o), '', 720, 446)}${preview(o, 'thumb-fallback')}<span class="pa-pages">${esc(pagesLabel(o))}</span></button>
           <div class="card-body">
             <h3 class="card-title pa-title">${esc(o.title)}</h3>
             <p class="card-text pa-sum">${esc(o.summary)}</p>
@@ -247,7 +250,7 @@
           ${fileActions(o.file)}
         </div>
       </div>
-      <button type="button" class="asg-cover thumb-box" data-output="${o.id}" tabindex="-1" aria-hidden="true">${pageThumb(o.file, '')}${preview(o, 'paper-tall thumb-fallback')}</button>
+      <button type="button" class="asg-cover thumb-box" data-output="${o.id}" tabindex="-1" aria-hidden="true">${pageThumb(pageImg(o.file, 1), '')}${preview(o, 'paper-tall thumb-fallback')}</button>
     </div></article>`).join('');
 
   /* ---------- Featured submissions (Home) ---------- */
@@ -273,7 +276,7 @@
   $('#docGrid').innerHTML = FILES.filter(f => f.kind !== 'assignment').map(f => `
     <div class="col-md-6 col-xl-4">
       <article class="card doc-card h-100">
-        <a class="doc-cover thumb-box" href="${esc(docHref(f.file))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pageThumb(f.file, '')}${preview(f.items[0], 'thumb-fallback')}</a>
+        <a class="doc-cover thumb-box" href="${esc(docHref(f.file))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pageThumb(pageImg(f.file, 1), '')}${preview(f.items[0], 'thumb-fallback')}</a>
         <div class="card-body d-flex flex-column">
           <div class="d-flex align-items-start gap-3 mb-3">
             <span class="doc-glyph" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
@@ -346,9 +349,21 @@
     $('#vPaper').hidden = m !== 'text';
     $('#vPdfWrap').hidden = m !== 'pdf';
     if (m === 'pdf') {
-      const src = embedSrc(ORDER[cur].file);
-      const fr = $('#vFrame');
-      if (fr.getAttribute('src') !== src) fr.setAttribute('src', src);
+      const o = ORDER[cur], [a, b] = pageRange(o);
+      const key = o.id + ':' + a + '-' + b;
+      const box = $('#vPages');
+      if (box.dataset.key !== key) {
+        box.dataset.key = key;
+        box.innerHTML = Array.from({ length: b - a + 1 }, (_, k) => a + k).map(n => `
+          <figure class="pdf-page">
+            <img src="${pageImg(o.file, n)}" alt="Page ${n} of ${esc(o.file.name)}" width="935" height="1210" loading="${n === a ? 'eager' : 'lazy'}" decoding="async">
+            <figcaption>Page ${n} of ${pageCount(o.file)} · ${esc(o.file.name)}</figcaption>
+          </figure>`).join('');
+      }
+      // bring this submission's heading into view (another submission may sit above it on the same page)
+      const first = box.querySelector('img'), frac = PAGE_STARTS[o.id] || 0;
+      const toHeading = () => { const st = $('#vStage'); st.scrollTop = frac > .2 ? Math.max(0, first.getBoundingClientRect().top - st.getBoundingClientRect().top + st.scrollTop + first.offsetHeight * frac - 24) : 0; };
+      if (first.complete) requestAnimationFrame(toHeading); else first.addEventListener('load', toHeading, { once: true });
     }
   };
   document.addEventListener('click', e => { const b = e.target.closest('#vMode [data-mode]'); if (b) setMode(b.dataset.mode); });
@@ -394,7 +409,7 @@
     $('#vNext').disabled = i === ORDER.length - 1;
     $('#vStage').scrollTop = 0;
     const f2 = fileOf(o);
-    $('#vPdfNote').textContent = f2.items.length > 1 ? `${o.label} is one of ${f2.items.length} submissions in ${o.file.name}; scroll the PDF to find it.` : '';
+    $('#vPdfNote').textContent = `${o.file.name} · ${pagesLabel(o).toLowerCase()}, exactly as submitted.` + (f2.items.length > 1 ? ` The file also holds ${f2.items.length - 1} other submission${f2.items.length > 2 ? 's' : ''}.` : '');
     setMode(mode);
   };
   const openSubmission = id => {
