@@ -112,7 +112,7 @@
           </div>
           <p class="mod-card-desc">${esc(m.intro)}</p>
           <ul class="mod-card-topics list-unstyled">${m.topics.map(t => `<li><i class="bi bi-check2" aria-hidden="true"></i>${esc(t)}</li>`).join('')}</ul>
-          <a class="btn btn-outline-primary mt-auto align-self-start" href="#mod-${m.id}" data-module="${m.id}">View Module<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn btn-outline-primary mt-auto w-100" href="#mod-${m.id}" data-module="${m.id}">View Module<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
         </div>
       </article>
     </div>`).join('');
@@ -159,7 +159,7 @@
             <div class="file-line">
               <div class="thumb-box thumb-sm">${pageThumb(pageImg(f.file, 1), `First page of ${f.name}`)}<div class="thumb-fallback"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></div></div>
               <p class="file-name"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(f.name)}</p>
-              <div class="d-flex flex-wrap gap-2">${fileActions(f.file, 'btn-sm')}</div>
+              <div class="btn-row">${fileActions(f.file, 'btn-sm')}</div>
             </div>` : ''}
           </div>
         </div>
@@ -245,7 +245,7 @@
           <li class="list-group-item"><strong>Defining the boundary.</strong> Where hardware ends and the OS begins, and why programs need an OS to be portable.</li>
           <li class="list-group-item"><strong>Resource competition.</strong> Two print jobs, one printer: who goes first, and by what criteria.</li>
         </ul>
-        <div class="d-flex flex-wrap gap-2 mt-4">
+        <div class="btn-row btn-row-3 mt-4">
           <button type="button" class="btn btn-primary" data-output="${o.id}">View Document<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
           ${fileActions(o.file)}
         </div>

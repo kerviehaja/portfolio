@@ -1198,3 +1198,20 @@ main p, main li, main blockquote, .modal p, .modal li {
   text-align: justify !important; text-justify: inter-word;
   hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
 }
+
+/* Balanced buttons: every button in a group gets the same width and the group spans its column */
+.btn-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-8); }
+.btn-row .btn, .hero-cta .btn, .stage-mods .btn, .doc-actions .btn { justify-content: center; text-align: center; white-space: nowrap; }
+.hero-cta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); max-width: 62ch; }
+.stage-mods { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-8); }
+.mod-card .btn.w-100 { justify-content: center; }
+@media (max-width: 575.98px) {
+  .hero-cta { grid-template-columns: minmax(0, 1fr); }
+  .btn-row-3 { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .btn-row-3 > .btn:first-child { grid-column: 1 / -1; }
+}
+/* Short labels and metadata are not paragraphs: keep them left-aligned so they never stretch */
+main :is(.pa-meta, .journey-tag, .doc-kind, .feat-kind, .module-kicker, .stage-no, .pa-mod, .pa-modname, .fact-k, .fact-v,
+  .skill-no, .ev-label, .guide-h, .mindset-h, .steps-cap, .portrait-cap, .pm-name, .pm-h, .pm-text, .pa-count, .gained-h),
+.modal :is(.paper-kicker, .paper-by, .paper-file, .pdf-note, .tag, .modal-kicker, .paper-label) { text-align: left !important; hyphens: manual; -webkit-hyphens: manual; }
+#about .fact-v { text-align: right !important; }
