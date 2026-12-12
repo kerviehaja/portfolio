@@ -1114,3 +1114,9 @@ p { margin-bottom: var(--p-gap); }
 /* Phones and tablets: tighter, still equal spacing on all four sides (content + menu) */
 @media (max-width: 767.98px) { :root { --gutter: 8px; } }
 @media (min-width: 768px) and (max-width: 1199.98px) { :root { --gutter: 12px; } }
+
+/* Phone/tablet menu: smaller gap above the first group */
+@media (max-width: 1199.98px) {
+  #sideNav { padding-top: 0; }
+  #sideNav > .sb-group:first-child { margin-top: 0; }
+}
