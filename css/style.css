@@ -1139,8 +1139,8 @@ body[data-bg="white"] { background: var(--white); }
     --bs-gutter-x: 0; --bs-gutter-y: 0; margin: 22px 0 0;
     border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--white); box-shadow: var(--shadow-sm);
   }
-  #about .facts-row > .col-6 { width: 100%; }
-  #about .facts-row > .col-6 + .col-6 .fact { border-top: 1px solid var(--line); }
+  #about .facts-row > div { width: 100%; }
+  #about .facts-row > div + div .fact { border-top: 1px solid var(--line); }
   #about .fact { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
   #about .fact .card-body { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; }
   #about .fact-k { margin: 0; font-size: .84rem; white-space: nowrap; }
