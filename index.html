@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kervie H. Haja · CS 412 Operating Systems Portfolio</title>
+  <meta name="claude:search" content="A web-based academic portfolio for a CS 412 Operating Systems course. Visitors browse five course modules, open each progress assessment and the assignment to read the original submitted answers, and see skills and a learning reflection. Bold personal-site layout with a dark hero, signal waveform illustration and pink accent; also called a student e-portfolio or course portfolio.">
+  <meta name="description" content="Academic portfolio of Kervie H. Haja (BSCS 4-1) for CS 412 – Operating Systems.">
+
+  <!-- Bootstrap 5 + Bootstrap Icons + fonts (bundled locally in assets/vendor, so the site also works offline) -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Apply the saved / system colour theme before the page paints */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('cs412-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-bs-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= NAVIGATION =================
+     One sidebar: fixed on the left from 1200px up, slide-in (offcanvas) below that. -->
+<header class="topbar d-xl-none">
+  <a class="tb-brand" href="#home"><span class="mono">KH</span> Kervie H. Haja</a>
+  <div class="d-flex align-items-center gap-2">
+    <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"><i class="bi bi-moon-stars"></i></button>
+    <button type="button" class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+  </div>
+</header>
+
+<aside class="offcanvas-xl offcanvas-start sidebar" tabindex="-1" id="sidebar" aria-labelledby="sbName">
+  <div class="sb-inner">
+    <div class="sb-head">
+      <a href="#home" class="sb-id">
+        <span class="mono mono-lg">KH</span>
+        <span>
+          <span class="sb-name" id="sbName">Kervie H. Haja</span>
+          <span class="sb-meta">BSCS 4-1 · CS 412</span>
+        </span>
+      </a>
+      <button type="button" class="btn-close btn-close-white d-xl-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close navigation"></button>
+    </div>
+
+    <nav id="sideNav" class="sb-nav" aria-label="Sections">
+      <p class="sb-group">Overview</p>
+      <a class="nav-link" href="#home"><i class="bi bi-house"></i>Home</a>
+      <a class="nav-link" href="#about"><i class="bi bi-person"></i>About me</a>
+      <a class="nav-link" href="#course"><i class="bi bi-book"></i>Course overview</a>
+      <p class="sb-group">Coursework</p>
+      <a class="nav-link" href="#modules"><i class="bi bi-collection"></i>Learning modules</a>
+      <a class="nav-link" href="#assessments"><i class="bi bi-clipboard-check"></i>Progress assessments</a>
+      <a class="nav-link" href="#labs"><i class="bi bi-pc-display"></i>Laboratory activities</a>
+      <a class="nav-link" href="#assignments"><i class="bi bi-journal-text"></i>Assignments</a>
+      <p class="sb-group">Growth</p>
+      <a class="nav-link" href="#skills"><i class="bi bi-stars"></i>Skills acquired</a>
+      <a class="nav-link" href="#reflection"><i class="bi bi-chat-quote"></i>Learning reflection</a>
+    </nav>
+
+    <div class="sb-foot">
+      <p class="sb-group mb-2">Appearance</p>
+      <div class="theme-switch" role="group" aria-label="Colour theme">
+        <button type="button" data-set-theme="light" aria-pressed="false"><i class="bi bi-sun"></i>Light</button>
+        <button type="button" data-set-theme="dark" aria-pressed="false"><i class="bi bi-moon-stars"></i>Dark</button>
+      </div>
+      <p class="sb-copy">Academic Portfolio · CS 412 – Operating Systems</p>
+    </div>
+  </div>
+</aside>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<header id="home" class="hero">
+  <div class="container-xl">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6">
+        <p class="hero-kicker">CS 412 – Operating Systems · BSCS 4-1</p>
+        <h1 class="hero-name">Kervie<br>H. Haja</h1>
+        <p class="hero-lead">This portfolio documents my learning journey in Operating Systems: from how an OS manages the CPU, through servers and their installation, to the protocols and services that keep a network running. Every answer shown here is my own submitted work.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#modules" class="btn btn-accent btn-lg"><i class="bi bi-grid-3x3-gap me-2"></i>Explore My Portfolio</a>
+          <a href="#reflection" class="btn btn-ghost btn-lg"><i class="bi bi-signpost me-2"></i>View My Academic Journey</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt id="statModules">5</dt><dd>modules</dd></div>
+          <div><dt id="statPA">–</dt><dd>progress assessments</dd></div>
+          <div><dt id="statAsg">–</dt><dd>assignment</dd></div>
+        </dl>
+      </div>
+      <div class="col-lg-6">
+        <!-- Hero picture: the course as a signal passing through five modules -->
+        <figure class="hero-art" aria-label="Illustration: a signal passing through the five course modules">
+          <svg viewBox="0 0 560 460" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff2e7e"/><stop offset="1" stop-color="#7fd6f0"/></linearGradient>
+            </defs>
+            <!-- terminal card -->
+            <rect x="40" y="20" width="480" height="150" rx="14" fill="#0b2f3e" stroke="#1d4a5c"/>
+            <circle cx="66" cy="44" r="6" fill="#ff2e7e"/><circle cx="86" cy="44" r="6" fill="#7fd6f0"/><circle cx="106" cy="44" r="6" fill="#dff1f7" opacity=".5"/>
+            <text x="64" y="84" fill="#7fd6f0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17">$ whoami</text>
+            <text x="64" y="110" fill="#dff1f7" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17">kervie · bscs 4-1</text>
+            <text x="64" y="136" fill="#7fd6f0" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17">$ ls cs412/</text>
+            <text x="64" y="160" fill="#dff1f7" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="15">os  servers  install  net-a  net-b</text>
+            <!-- waveform -->
+            <g id="wave" fill="url(#g1)"></g>
+            <!-- module nodes -->
+            <g font-family="Space Grotesk, system-ui, sans-serif" font-size="13" fill="#dff1f7" text-anchor="middle">
+              <circle cx="70"  cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="70"  y="335" font-weight="700">1</text><text x="70"  y="378">OS</text>
+              <circle cx="175" cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="175" y="335" font-weight="700">2</text><text x="175" y="378">Servers</text>
+              <circle cx="280" cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="280" y="335" font-weight="700">3</text><text x="280" y="378">Install</text>
+              <circle cx="385" cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="385" y="335" font-weight="700">4</text><text x="385" y="378">TCP / UDP</text>
+              <circle cx="490" cy="330" r="20" fill="#06222e" stroke="#ff2e7e" stroke-width="3"/><text x="490" y="335" font-weight="700">5</text><text x="490" y="378">DNS / DHCP</text>
+            </g>
+            <text x="280" y="430" text-anchor="middle" fill="#7fd6f0" font-family="Inter, system-ui, sans-serif" font-size="13">the course, one module at a time</text>
+          </svg>
+        </figure>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="band band-ice">
+  <div class="container-xl">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-md-4">
+        <!-- Profile photo (transparent cut-out on a colour panel). Replace assets/images/profile.webp to change it. -->
+        <figure class="profile-photo">
+          <img src="assets/images/profile.webp" alt="Portrait of Kervie H. Haja" width="760" height="911" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="col-md-8">
+        <h2 class="sec-title">About me</h2>
+        <p class="lead-ink">I'm <strong>Kervie H. Haja</strong>, a fourth-year student in the Bachelor of Science in Computer Science program, section BSCS 4-1.</p>
+        <!-- EDIT: add a sentence or two in your own words about what draws you to computing. -->
+        <p>CS 412 – Operating Systems asked me to look underneath the applications I use every day: how the operating system shares one CPU among many programs, what a server needs in order to serve, and how devices find and talk to each other on a network.</p>
+        <p>I built this portfolio to keep a clear record of that work. It collects my progress assessments and assignment for the course, organized by module, so my instructor and anyone else can see what I studied and how I explained it.</p>
+        <dl class="facts">
+          <div><dt>Program</dt><dd>BS Computer Science</dd></div>
+          <div><dt>Year &amp; section</dt><dd>4th year · BSCS 4-1</dd></div>
+          <div><dt>Course</dt><dd>CS 412 – Operating Systems</dd></div>
+          <div><dt>Portfolio type</dt><dd>Web-based academic portfolio</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COURSE OVERVIEW ================= -->
+<section id="course" class="band band-white">
+  <div class="container-xl">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-5"><h2 class="sec-title">Course overview</h2></div>
+      <div class="col-lg-7">
+        <p>CS 412 moves from the operating system itself to the servers it runs on and the network services those servers provide. The course is organized into five modules. Here you can open each module, read my progress assessments in full, and see the skills each one demonstrates.</p>
+      </div>
+    </div>
+    <div class="row g-3" id="courseCards"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= LEARNING MODULES ================= -->
+<section id="modules" class="band band-ice">
+  <div class="container-xl">
+    <h2 class="sec-title">Learning modules</h2>
+    <p class="sec-sub">Open a module for its topics, outputs and what I took from it.</p>
+    <div class="accordion module-acc" id="moduleAccordion"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= PROGRESS ASSESSMENTS ================= -->
+<section id="assessments" class="band band-white">
+  <div class="container-xl">
+    <h2 class="sec-title">Progress assessments &amp; module outputs</h2>
+    <p class="sec-sub">Each card opens my original submitted answer, with a short note on the task and approach.</p>
+    <div class="filter-row" role="group" aria-label="Filter by module" id="paFilters"><!-- filled by script.js --></div>
+    <div class="row g-3" id="paGrid"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= LABORATORY ACTIVITIES ================= -->
+<section id="labs" class="band band-ink">
+  <div class="container-xl">
+    <h2 class="sec-title">Laboratory activities</h2>
+    <p class="sec-sub">Only activities found in the course records are listed.</p>
+    <div class="row g-3 align-items-stretch" id="labGrid"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= ASSIGNMENTS ================= -->
+<section id="assignments" class="band band-white">
+  <div class="container-xl">
+    <h2 class="sec-title">Assignments</h2>
+    <div id="asgList"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="band band-ice">
+  <div class="container-xl">
+    <h2 class="sec-title">Skills and knowledge acquired</h2>
+    <p class="sec-sub">Each skill links to the outputs that show it. No ratings, just evidence.</p>
+    <div class="row g-3 justify-content-center" id="skillGrid"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= REFLECTION ================= -->
+<section id="reflection" class="band band-white">
+  <div class="container-xl">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2 class="sec-title">Learning reflection</h2>
+        <p class="sec-sub mb-0">My journey through CS 412, module by module.</p>
+        <!-- EDIT: this reflection was drafted from the submitted work. Rewrite any part in your own voice. -->
+      </div>
+      <div class="col-lg-8 reflection">
+        <p>The first assignment set the direction for the whole course. Explaining how one CPU can make a browser, a music player and a word processor all seem to run at once meant understanding that the OS is constantly switching between programs, fast enough that we never notice. From there, Module 1 gave me the history behind it: why operating systems were needed at all, how hardware moved through the generations, and how the CPU fetches, decodes and executes every instruction.</p>
+        <p>Modules 2 and 3 moved the focus from a single computer to servers. I learned to weigh what each server role gives an organization against what it costs when that server goes down. I also learned that small details like coloured memory slots and expansion slots decide how far a server can grow. Choosing hardware and an operating system for a server, then installing it step by step, showed me that a reliable system is planned before it is built.</p>
+        <p>Modules 4 and 5 took me onto the network. TCP's acknowledgments, retransmission and three-way handshake explained why a web page or a file arrives complete. UDP explained why a video call would rather drop a packet than wait for it. DNS and DHCP showed me two services that work out of sight, turning names into addresses and giving every device its address automatically.</p>
+        <p>One habit I kept throughout was answering from the material. When a question asked about six generations of computers but the module covered four, I wrote about the four and said so. I want to carry that into my work: explain clearly, stay accurate, and be honest about the limits of what I know. Server setup, network troubleshooting and documenting technical work are all places where this course will be directly useful.</p>
+        <!-- EDIT (optional): add a paragraph about a challenge you faced in the course, in your own words. -->
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container-xl">
+    <div class="row g-4 align-items-end">
+      <div class="col-md-7">
+        <p class="foot-name">Kervie H. Haja</p>
+        <p class="mb-0">BSCS 4-1 · CS 412 – Operating Systems · Academic Portfolio</p>
+      </div>
+      <div class="col-md-5 text-md-end">
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#modules">Modules</a><a href="#assessments">Assessments</a><a href="#reflection">Reflection</a><a href="#home">Back to top</a>
+        </nav>
+        <!-- Contact details intentionally left out. Add your school email here if you want it public. -->
+        <p class="small mb-0">© <span id="year">2026</span> Kervie H. Haja. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="to-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- ================= OUTPUT VIEWER (modal) ================= -->
+<div class="modal fade" id="outputModal" tabindex="-1" aria-labelledby="outputTitle" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker" id="outputKicker"></p>
+          <h3 class="modal-title" id="outputTitle"></h3>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="outputBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost-ink" id="prevOutput"><i class="bi bi-chevron-left"></i> Previous</button>
+        <button type="button" class="btn btn-ghost-ink" id="nextOutput">Next <i class="bi bi-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

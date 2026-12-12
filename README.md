@@ -1,0 +1,87 @@
+# CS 412 – Operating Systems · Web-Based Academic Portfolio
+
+**Kervie H. Haja · BSCS 4-1**
+
+A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vanilla JavaScript). It has no build step and needs no server software. Bootstrap, the icons and the fonts are bundled in `assets/vendor/`, so the site also works offline.
+
+## Features
+
+- Sidebar navigation: fixed on the left on wide screens (≥1200px), slides in from a menu button on smaller screens. The current section is highlighted as you scroll.
+- Light / dark mode: use the switch at the bottom of the sidebar, or the sun/moon button in the top bar on small screens. The choice is remembered in the browser. If nothing is saved, the site follows the device setting.
+
+## Project structure
+
+```
+cs412-portfolio/
+├── index.html              ← page layout (all sections)
+├── css/style.css           ← custom styling (colours, type, components)
+├── js/data.js              ← ALL CONTENT: modules, submissions, labs, skills
+├── js/script.js            ← renders content + interactions
+├── assets/
+│   ├── images/             ← put profile.jpg and lab screenshots here
+│   ├── documents/          ← optional local copies of the original PDFs
+│   ├── icons/
+│   └── vendor/             ← Bootstrap 5.3.3, Bootstrap Icons 1.11.3, fonts
+└── README.md
+```
+
+## Run it locally
+
+- **Simplest:** double-click `index.html`. It opens in any modern browser.
+- **With a local server** (recommended while editing):
+  - VS Code: install the "Live Server" extension, right-click `index.html`, then choose **Open with Live Server**.
+  - Python: run `python -m http.server 8000` in this folder, then open http://localhost:8000
+
+## Deploy online (free options)
+
+**GitHub Pages**
+1. Create a repository (for example `cs412-portfolio`) and upload every file in this folder, keeping the folder structure.
+2. Open **Settings → Pages**, set *Source* to `Deploy from a branch`, and choose the `main` branch with the `/ (root)` folder.
+3. Your site appears at `https://<your-username>.github.io/cs412-portfolio/` within a minute or two.
+
+**Netlify:** go to app.netlify.com/drop and drag this whole folder onto the page.
+
+**Vercel:** run `npx vercel` in this folder, or import the GitHub repository at vercel.com/new. Choose the "Other" framework with no build command.
+
+**Hostinger:** upload the folder's contents into `public_html` with File Manager or FTP.
+
+## Editing content
+
+All text lives in `js/data.js`:
+
+- `MODULES`: the intro, topics, "knowledge gained" text and step strips for each module.
+- `OUTPUTS`: every progress assessment plus the assignment. Each has
+  - `submission`: **your original answers**. Keep these unchanged.
+  - `note`: the Challenge / Approach / Outcome notes written for the site. These are labelled on the page as portfolio notes.
+- `LABS`: laboratory activities. Copy the existing object to add one, and add screenshots like this: `screenshots: [{ src: 'assets/images/lab1-1.png', alt: 'BIOS main screen' }]`.
+- `SKILLS`: skill cards and the outputs that serve as evidence for each.
+
+Spots in `index.html` you may want to personalise are marked with `<!-- EDIT -->`: the About paragraph, the reflection (drafted from your submissions, so rewrite it in your own voice), the profile photo, and optional contact details in the footer.
+
+**Profile photo:** stored as `assets/images/profile.webp` (a transparent cut-out shown on a colour panel in About Me). To change it, replace that file with another image of the same name, ideally a PNG/WebP with a transparent background, about 760px wide.
+
+## Original PDFs
+
+The "Open original PDF" buttons link to the files in Google Drive (folder **KERVIE HAJA**). Visitors can only open them if the files are shared with them. In Drive, set each file to **"Anyone with the link → Viewer"** or share it with your instructor.
+
+To bundle the PDFs with the site instead:
+1. Download them from Drive into `assets/documents/` with these names:
+   `Assignment-Haja.pdf`, `Module-1-Haja.pdf`, `Module-2-Haja.pdf`, `Module-3-Haja.pdf`, `Module-4-Haja.pdf`, `Module-5-Haja.pdf`
+2. In `js/data.js`, set `const USE_LOCAL_DOCS = true;`
+
+## Content inventory (from Google Drive)
+
+| Source file | Used as |
+|---|---|
+| Assignment, Haja.pdf | Assignment: "The OS as Invisible Manager" (3 questions) |
+| Module 1, Haja.pdf | M1 PA1 Evolution of OS · PA2 Introduction to OS |
+| Module 2, Haja.pdf | M2 PA1 Server Roles · PA2 Expansion Slots · PA3 Memory Slot · PA4 eSATA · PA5 HDD |
+| Module 3, Haja.pdf | M3 PA1 Hardware Selection · PA2 OS Selection · PA3 Server Installation Process |
+| Module 4, Haja.pdf | M4 PA1 TCP · PA2 ACK & Retransmission · PA3 TCP vs UDP · PA4 Three-Way Handshake |
+| Module 5, Haja.pdf | M5 PA1 DNS · PA2 DHCP |
+| *Laboratory Activities BSCS 4-1* (class sheet) | Lab Activity 1 is recorded as "OPERATING SYSTEM.pdf" |
+
+**Not integrated:** the Lab Activity 1 file "OPERATING SYSTEM.pdf" is not in the connected Drive. Add its details to `LABS` in `js/data.js` and its screenshots to `assets/images/`.
+
+## Credits
+Bootstrap and Bootstrap Icons (MIT License). Space Grotesk and Inter fonts (SIL Open Font License) via @fontsource.

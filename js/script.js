@@ -1,0 +1,331 @@
+/* =========================================================================
+   CS 412 Portfolio · rendering + interactions
+   Reads content from js/data.js (STUDENT, MODULES, OUTPUTS, LABS, SKILLS).
+   ========================================================================= */
+{
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const byId = id => OUTPUTS.find(o => o.id === id);
+  const modTitle = n => (MODULES.find(m => m.n === n) || {}).title || '';
+  const docHref = f => (USE_LOCAL_DOCS ? f.local : f.drive);
+
+  const assessments = OUTPUTS.filter(o => o.type === 'assessment');
+  const assignments = OUTPUTS.filter(o => o.type === 'assignment');
+
+  /* ---------- Hero stats + waveform ---------- */
+  $('#statPA').textContent = assessments.length;
+  $('#statAsg').textContent = assignments.length;
+  $('#year').textContent = new Date().getFullYear();
+
+  const wave = $('#wave');
+  if (wave) {
+    const bars = [];
+    for (let i = 0; i < 62; i++) {
+      const x = 40 + i * 7.8;
+      const env = Math.sin((i / 61) * Math.PI);            // swell in the middle
+      const h = 10 + env * (26 + 22 * Math.abs(Math.sin(i * 1.7)) + 10 * Math.abs(Math.cos(i * .63)));
+      bars.push(`<rect x="${x.toFixed(1)}" y="${(260 - h / 2).toFixed(1)}" width="4.2" height="${h.toFixed(1)}" rx="2.1"/>`);
+    }
+    wave.innerHTML = bars.join('');
+  }
+
+  /* ---------- Course overview cards ---------- */
+  $('#courseCards').innerHTML = MODULES.map(m => `
+    <div class="col-sm-6 col-lg">
+      <a class="course-card" href="#mod-${m.id}" data-open-module="${m.id}">
+        <div class="d-flex justify-content-between align-items-start">
+          <span class="num">${m.n}</span><i class="bi ${m.icon}" aria-hidden="true"></i>
+        </div>
+        <h3>${esc(m.title)}</h3>
+        <p>${OUTPUTS.filter(o => o.module === m.n && o.type === 'assessment').length} progress assessments</p>
+        <span class="go">Open module <i class="bi bi-arrow-right"></i></span>
+      </a>
+    </div>`).join('');
+
+  /* ---------- Module accordion ---------- */
+  const stepsHTML = s => s ? `
+    <ol class="steps">${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>
+    <p class="steps-cap">${esc(s.label)}</p>` : '';
+
+  $('#moduleAccordion').innerHTML = MODULES.map((m, idx) => {
+    const outs = OUTPUTS.filter(o => o.module === m.n);
+    return `
+    <div class="accordion-item" id="mod-${m.id}">
+      <h3 class="accordion-header">
+        <button class="accordion-button ${idx ? 'collapsed' : ''}" type="button" data-bs-toggle="collapse"
+          data-bs-target="#c-${m.id}" aria-expanded="${idx ? 'false' : 'true'}" aria-controls="c-${m.id}">
+          <span class="mod-badge"><i class="bi ${m.icon}" aria-hidden="true"></i></span>
+          <span>Module ${m.n} – ${esc(m.title)}</span>
+        </button>
+      </h3>
+      <div id="c-${m.id}" class="accordion-collapse collapse ${idx ? '' : 'show'}" data-bs-parent="#moduleAccordion">
+        <div class="accordion-body">
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <p>${esc(m.intro)}</p>
+              <p class="mini-h">Topics covered</p>
+              <ul class="topic-list">${m.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+              ${m.steps ? `<p class="mini-h">At a glance</p>${stepsHTML(m.steps)}` : ''}
+              <p class="gained"><strong>Knowledge gained.</strong> ${esc(m.gained)}</p>
+            </div>
+            <div class="col-lg-5">
+              <p class="mini-h mt-0">Outputs in this module</p>
+              ${outs.map(o => `
+                <button type="button" class="out-btn" data-output="${o.id}">
+                  <span><small>${esc(o.label)}</small>${esc(o.title)}</span>
+                  <i class="bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                </button>`).join('')}
+              <p class="mini-h">Laboratory activities</p>
+              <p class="small mb-0" style="color:var(--muted)">No laboratory activity in the available records is linked to this module.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  /* ---------- Assessment grid + filters ---------- */
+  const filters = [{ v: 'all', t: 'All modules' }, ...MODULES.map(m => ({ v: String(m.n), t: `Module ${m.n}` }))];
+  $('#paFilters').innerHTML = filters.map((f, i) =>
+    `<button type="button" class="chip" data-filter="${f.v}" aria-pressed="${i === 0}">${f.t}</button>`).join('');
+
+  const renderPA = f => {
+    const list = assessments.filter(o => f === 'all' || String(o.module) === f);
+    $('#paGrid').innerHTML = list.map(o => `
+      <div class="col-sm-6 col-lg-4 col-xl-3">
+        <button type="button" class="pa-card" data-output="${o.id}">
+          <span class="pa-meta">Module ${o.module} · <span class="nw">${esc(o.label)}</span></span>
+          <h3>${esc(o.title)}</h3>
+          <p>${esc(o.summary)}</p>
+          <span class="go">Read submission <i class="bi bi-arrow-right"></i></span>
+        </button>
+      </div>`).join('');
+  };
+  renderPA('all');
+  $('#paFilters').addEventListener('click', e => {
+    const b = e.target.closest('[data-filter]');
+    if (!b) return;
+    document.querySelectorAll('#paFilters .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    renderPA(b.dataset.filter);
+  });
+
+  /* ---------- Labs ---------- */
+  const labHTML = l => `
+    <div class="col-md-6">
+      <article class="lab-card">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <h3 class="mb-0">${esc(l.title)}</h3><span class="lab-status">${esc(l.status)}</span>
+        </div>
+        <dl>
+          <dt>Related module</dt><dd>${l.module ? `Module ${l.module} – ${esc(modTitle(l.module))}` : 'Not identified in the available records'}</dd>
+          <dt>Submitted file</dt><dd>${esc(l.fileName)}</dd>
+          <dt>Source</dt><dd>${esc(l.source)}</dd>
+          ${l.objective ? `<dt>Objective</dt><dd>${esc(l.objective)}</dd>` : ''}
+          ${l.procedure ? `<dt>Procedure</dt><dd>${esc(l.procedure)}</dd>` : ''}
+          ${l.results ? `<dt>Results</dt><dd>${esc(l.results)}</dd>` : ''}
+          ${l.reflection ? `<dt>Reflection</dt><dd>${esc(l.reflection)}</dd>` : ''}
+        </dl>
+        ${l.screenshots.length ? `<div class="lab-gallery mt-3">${l.screenshots.map(s => `<img src="${esc(s.src)}" alt="${esc(s.alt)}">`).join('')}</div>` : ''}
+        ${l.missing ? `<p class="small mt-3 mb-0" style="color:#a9c9d4"><i class="bi bi-info-circle me-1"></i>${esc(l.missing)}</p>` : ''}
+      </article>
+    </div>`;
+  $('#labGrid').innerHTML = LABS.map(labHTML).join('') + `
+    <div class="col-md-6">
+      <div class="lab-empty">
+        <i class="bi bi-plus-square-dotted" aria-hidden="true"></i>
+        <p class="mb-1"><strong style="color:#fff">More activities will appear here.</strong></p>
+        <p class="small mb-0">The class tracker shows no other laboratory submissions under this name yet.</p>
+      </div>
+    </div>`;
+
+  /* ---------- Assignments ---------- */
+  $('#asgList').innerHTML = assignments.map(o => `
+    <article class="asg">
+      <div>
+        <p class="pa-meta mb-1">${esc(o.label)} · ${esc(o.topic || '')}</p>
+        <h3>${esc(o.title)}</h3>
+        <p>${esc(o.summary)}</p>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button type="button" class="btn btn-accent" data-output="${o.id}"><i class="bi bi-book me-2"></i>Read the submission</button>
+          <a class="btn btn-ghost-ink" href="${esc(docHref(o.file))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-2"></i>Original PDF</a>
+        </div>
+      </div>
+      <ul class="q-list">
+        <li><strong>The “Invisible Manager” concept.</strong> How the OS makes several programs appear to run at once, and what happens without it.</li>
+        <li><strong>Defining the boundary.</strong> Where hardware ends and the OS begins, and why programs need an OS to be portable.</li>
+        <li><strong>Resource competition.</strong> Two print jobs, one printer: who goes first, and by what criteria.</li>
+      </ul>
+    </article>`).join('');
+
+  /* ---------- Skills ---------- */
+  $('#skillGrid').innerHTML = SKILLS.map(s => `
+    <div class="col-sm-6 col-lg-3">
+      <article class="skill">
+        <i class="bi ${s.icon}" aria-hidden="true"></i>
+        <h3>${esc(s.name)}</h3>
+        <p>${esc(s.text)}</p>
+        <div class="ev" aria-label="Evidence">
+          ${s.evidence.map(id => { const o = byId(id); return o ? `<button type="button" data-output="${o.id}">${o.type === 'assignment' ? 'Assignment' : `M${o.module} ${esc(o.label.replace('Progress Assessment', 'PA'))}`}</button>` : ''; }).join('')}
+        </div>
+      </article>
+    </div>`).join('');
+
+  /* ---------- Output viewer (modal) ---------- */
+  const modalEl = $('#outputModal');
+  const modal = new bootstrap.Modal(modalEl);
+  let current = 0;
+
+  const blockHTML = b => typeof b === 'string'
+    ? `<p>${b}</p>`                                   // trusted content from data.js (may hold <strong>/<em>)
+    : `<ol>${b.list.map(li => `<li>${li}</li>`).join('')}</ol>`;
+
+  const fillModal = i => {
+    current = i;
+    const o = OUTPUTS[i];
+    const m = MODULES.find(x => x.n === o.module);
+    $('#outputKicker').textContent = o.type === 'assignment'
+      ? `Assignment · ${o.topic || ''}`
+      : `Module ${o.module} – ${modTitle(o.module)} · ${o.label}`;
+    $('#outputTitle').textContent = o.title;
+
+    // Outputs whose answer is the source of the module's step strip
+    const showSteps = m && m.steps && ['m1-pa2', 'm3-pa3', 'm4-pa4', 'm5-pa1'].includes(o.id);
+
+    $('#outputBody').innerHTML = `
+      <div class="note-box">
+        <p class="tag"><i class="bi bi-pencil-square"></i> Portfolio note: written for this website, not part of the submission</p>
+        <div class="cao">
+          <div><h4>The challenge</h4><p>${esc(o.note.challenge)}</p></div>
+          <div><h4>The approach</h4><p>${esc(o.note.approach)}</p></div>
+          <div><h4>The outcome</h4><p>${esc(o.note.outcome)}</p></div>
+        </div>
+      </div>
+      ${showSteps ? `<div class="modal-steps">${stepsHTML(m.steps)}</div>` : ''}
+      <div class="orig-head">
+        <p class="orig-tag"><i class="bi bi-file-earmark-text"></i> Original submission</p>
+        <a class="btn btn-sm btn-ghost-ink" href="${esc(docHref(o.file))}" target="_blank" rel="noopener">
+          <i class="bi bi-box-arrow-up-right me-1"></i>Open original PDF</a>
+      </div>
+      <div class="orig">
+        ${o.submission.map(s => `${s.q ? `<p class="q">${esc(s.q)}</p>` : ''}${s.a.map(blockHTML).join('')}`).join('')}
+      </div>
+      <p class="fidelity">Reproduced from <em>${esc(o.file.name)}</em> as submitted by Kervie H. Haja. Only line breaks and list numbering lost in the PDF were restored; wording is unchanged.</p>`;
+    $('#prevOutput').disabled = i === 0;
+    $('#nextOutput').disabled = i === OUTPUTS.length - 1;
+    $('#outputBody').scrollTop = 0;
+  };
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-output]');
+    if (!t) return;
+    const i = OUTPUTS.findIndex(o => o.id === t.dataset.output);
+    if (i < 0) return;
+    fillModal(i);
+    modal.show();
+  });
+  $('#prevOutput').addEventListener('click', () => current > 0 && fillModal(current - 1));
+  $('#nextOutput').addEventListener('click', () => current < OUTPUTS.length - 1 && fillModal(current + 1));
+  modalEl.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft' && current > 0) fillModal(current - 1);
+    if (e.key === 'ArrowRight' && current < OUTPUTS.length - 1) fillModal(current + 1);
+  });
+
+  /* ---------- Course card → open matching module ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-open-module]');
+    if (!a) return;
+    const el = document.getElementById('c-' + a.dataset.openModule);
+    if (el) bootstrap.Collapse.getOrCreateInstance(el, { toggle: false }).show();
+  });
+
+  /* ---------- In-page links: scroll by script ----------
+     Handles every "#section" link (sidebar, buttons, footer) in JavaScript
+     instead of relying on the browser's hash jump. This works the same on a
+     normal host, from a local file, and inside embedded/sandboxed viewers. */
+  const sidebar = $('#sidebar');
+  const smallScreen = () => window.matchMedia('(max-width: 1199.98px)').matches;
+  const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const scrollToSection = id => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const offset = smallScreen() ? 68 : 0;                 // height of the top bar on small screens
+    const top = id === 'home' ? 0 : target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion() ? 'auto' : 'smooth' });
+    // move keyboard focus to the destination once scrolling has finished (for screen readers)
+    let done = false;
+    const settle = () => {
+      if (done) return; done = true;
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    };
+    window.addEventListener('scrollend', settle, { once: true });
+    setTimeout(settle, 1200);                              // fallback for browsers without scrollend
+    // highlight right away; scrollspy keeps it in sync afterwards
+    document.querySelectorAll('#sideNav .nav-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+  };
+
+  document.addEventListener('click', e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || link.getAttribute('href').length < 2) return;
+    const id = link.getAttribute('href').slice(1);
+    if (!document.getElementById(id)) return;
+    e.preventDefault();
+    const oc = bootstrap.Offcanvas.getInstance(sidebar);
+    if (smallScreen() && oc && sidebar.classList.contains('show')) {
+      sidebar.addEventListener('hidden.bs.offcanvas', () => scrollToSection(id), { once: true });
+      oc.hide();
+    } else {
+      scrollToSection(id);
+    }
+  });
+
+  /* ---------- Light / dark theme ---------- */
+  const root = document.documentElement;
+  const applyTheme = (t, save) => {
+    root.setAttribute('data-theme', t);
+    root.setAttribute('data-bs-theme', t);
+    document.querySelectorAll('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setTheme === t));
+    document.querySelectorAll('[data-theme-toggle] i').forEach(i => { i.className = t === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars'; });
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'));
+    if (save) { try { localStorage.setItem('cs412-theme', t); } catch (e) { /* storage unavailable */ } }
+  };
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+  document.addEventListener('click', e => {
+    const set = e.target.closest('[data-set-theme]');
+    if (set) applyTheme(set.dataset.setTheme, true);
+    if (e.target.closest('[data-theme-toggle]')) applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+
+  /* ---------- Back to top ---------- */
+  const toTop = $('#toTop');
+  const onScroll = () => toTop.classList.toggle('show', window.scrollY > 600);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    ($('.sb-id') || document.body).focus({ preventScroll: true });
+  });
+
+  /* ---------- Active section highlight ----------
+     The section whose top has passed 35% of the window height is "current".
+     At the very bottom of the page, the last section wins. */
+  const navLinks = [...document.querySelectorAll('#sideNav .nav-link')];
+  const sections = navLinks.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
+  let ticking = false;
+  const updateActive = () => {
+    ticking = false;
+    const line = window.innerHeight * 0.35;
+    let current = sections[0];
+    for (const sec of sections) if (sec.getBoundingClientRect().top <= line) current = sec;
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = sections[sections.length - 1];
+    navLinks.forEach(l => {
+      const on = l.getAttribute('href') === '#' + current.id;
+      l.classList.toggle('active', on);
+      if (on) l.setAttribute('aria-current', 'location'); else l.removeAttribute('aria-current');
+    });
+  };
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateActive); } }, { passive: true });
+  window.addEventListener('resize', updateActive);
+  updateActive();
+}
