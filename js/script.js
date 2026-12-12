@@ -85,16 +85,17 @@
   }).join('');
 
   /* ---------- Assessment grid + filters ---------- */
-  const filters = [{ v: 'all', t: 'All modules' }, ...MODULES.map(m => ({ v: String(m.n), t: `Module ${m.n}` }))];
+  const filters = [{ v: 'all', t: 'All modules', c: assessments.length },
+    ...MODULES.map(m => ({ v: String(m.n), t: `Module ${m.n}`, c: assessments.filter(o => o.module === m.n).length }))];
   $('#paFilters').innerHTML = filters.map((f, i) =>
-    `<button type="button" class="chip" data-filter="${f.v}" aria-pressed="${i === 0}">${f.t}</button>`).join('');
+    `<button type="button" class="chip" data-filter="${f.v}" aria-pressed="${i === 0}">${f.t}<span class="chip-count">${f.c}</span></button>`).join('');
 
   const renderPA = f => {
     const list = assessments.filter(o => f === 'all' || String(o.module) === f);
     $('#paGrid').innerHTML = list.map(o => `
       <div class="col-sm-6 col-lg-4 col-xl-3">
         <button type="button" class="pa-card" data-output="${o.id}">
-          <span class="pa-meta">Module ${o.module} · <span class="nw">${esc(o.label)}</span></span>
+          <span class="pa-meta"><span class="pa-badge">Module ${o.module}</span>${esc(o.label)}</span>
           <h3>${esc(o.title)}</h3>
           <p>${esc(o.summary)}</p>
           <span class="go">Read submission <i class="bi bi-arrow-right"></i></span>
@@ -146,8 +147,8 @@
         <h3>${esc(o.title)}</h3>
         <p>${esc(o.summary)}</p>
         <div class="d-flex flex-wrap gap-2 mt-3">
-          <button type="button" class="btn btn-accent" data-output="${o.id}"><i class="bi bi-book me-2"></i>Read the submission</button>
-          <a class="btn btn-ghost-ink" href="${esc(docHref(o.file))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf me-2"></i>Original PDF</a>
+          <button type="button" class="btn btn-accent" data-output="${o.id}">Read the submission<i class="bi bi-arrow-right"></i></button>
+          <a class="btn btn-ghost-ink" href="${esc(docHref(o.file))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i>Original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
         </div>
       </div>
       <ul class="q-list">
@@ -165,7 +166,7 @@
         <h3>${esc(s.name)}</h3>
         <p>${esc(s.text)}</p>
         <div class="ev" aria-label="Evidence">
-          ${s.evidence.map(id => { const o = byId(id); return o ? `<button type="button" data-output="${o.id}">${o.type === 'assignment' ? 'Assignment' : `M${o.module} ${esc(o.label.replace('Progress Assessment', 'PA'))}`}</button>` : ''; }).join('')}
+          ${s.evidence.map(id => { const o = byId(id); return o ? `<button type="button" data-output="${o.id}"><i class="bi bi-file-earmark-text"></i>${o.type === 'assignment' ? 'Assignment' : `M${o.module} ${esc(o.label.replace('Progress Assessment', 'PA'))}`}</button>` : ''; }).join('')}
         </div>
       </article>
     </div>`).join('');
@@ -204,12 +205,13 @@
       <div class="orig-head">
         <p class="orig-tag"><i class="bi bi-file-earmark-text"></i> Original submission</p>
         <a class="btn btn-sm btn-ghost-ink" href="${esc(docHref(o.file))}" target="_blank" rel="noopener">
-          <i class="bi bi-box-arrow-up-right me-1"></i>Open original PDF</a>
+          <i class="bi bi-file-earmark-pdf"></i>Open original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
       </div>
       <div class="orig">
         ${o.submission.map(s => `${s.q ? `<p class="q">${esc(s.q)}</p>` : ''}${s.a.map(blockHTML).join('')}`).join('')}
       </div>
       <p class="fidelity">Reproduced from <em>${esc(o.file.name)}</em> as submitted by Kervie H. Haja. Only line breaks and list numbering lost in the PDF were restored; wording is unchanged.</p>`;
+    $('#outputCount').textContent = `${i + 1} of ${OUTPUTS.length}`;
     $('#prevOutput').disabled = i === 0;
     $('#nextOutput').disabled = i === OUTPUTS.length - 1;
     $('#outputBody').scrollTop = 0;
