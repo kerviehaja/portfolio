@@ -345,7 +345,17 @@
               <label class="visually-hidden" for="vSelect">Choose a submission</label>
               <select class="form-select" id="vSelect"></select>
             </div>
+            <div class="reader-mode">
+              <div class="btn-group" role="group" aria-label="View as" id="vMode">
+                <button type="button" class="btn btn-outline-primary active" data-mode="text" aria-pressed="true"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Text</button>
+                <button type="button" class="btn btn-outline-primary" data-mode="pdf" aria-pressed="false"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Original PDF</button>
+              </div>
+            </div>
             <article class="paper" id="vPaper" aria-live="polite"></article>
+            <div class="pdf-wrap" id="vPdfWrap" hidden>
+              <p class="pdf-note" id="vPdfNote"></p>
+              <iframe id="vFrame" title="Original PDF" loading="lazy" allow="autoplay"></iframe>
+            </div>
           </div>
         </div>
       </div>

@@ -38,7 +38,7 @@ Terms: *submission* = one progress assessment or the assignment; *original file*
 - **Featured submissions:** edit `FEATURED` in `js/data.js`.
 - **Course stages:** edit `STAGES` in `js/data.js`.
 - **Learning insights** (`insight` in `js/data.js`) and the **reflection** (in `index.html`, marked `EDIT`) were drafted from your submissions; rewrite them in your own words if you like.
-- **Original PDFs:** the "Original PDF" and "Download" buttons point to Google Drive. Those files are private, so visitors see a request-access page. Share each file as "Anyone with the link can view", or copy the PDFs into `assets/documents/` and set `USE_LOCAL_DOCS = true`.
+- **Original PDFs:** stored in Google Drive and shared as "Anyone with the link". The site shows each file's first page (Drive thumbnail), embeds the PDF in the viewer (Text / Original PDF switch), and links to View and Download. If a file is ever made private again, the previews fall back to the text preview automatically.
 
 ## Spacing and layout
 

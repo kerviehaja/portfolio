@@ -19,6 +19,12 @@
     const m = /\/d\/([^/]+)/.exec(f.drive);
     return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : f.drive;
   };
+  // Google Drive file id -> first-page image and embeddable viewer (the files are shared "anyone with the link")
+  const driveId = f => { const m = /\/d\/([^/]+)/.exec(f.drive); return m ? m[1] : ''; };
+  const thumbSrc = (f, w = 800) => `https://drive.google.com/thumbnail?id=${driveId(f)}&sz=w${w}`;
+  const embedSrc = f => `https://drive.google.com/file/d/${driveId(f)}/preview`;
+  // A real page image of the PDF; if it cannot load, the text preview underneath stays visible
+  const pageThumb = (f, alt) => `<img class="page-thumb" src="${thumbSrc(f)}" alt="${esc(alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.parentElement.classList.add('has-thumb')" onerror="this.remove()">`;
   const dlAttrs = () => USE_LOCAL_DOCS ? 'download' : 'target="_blank" rel="noopener"';
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const plain = h => String(h).replace(/<[^>]+>/g, '');
@@ -148,6 +154,7 @@
             ${f ? `
             <h4 class="mod-h mt-4">Learning material</h4>
             <div class="file-line">
+              <div class="thumb-box thumb-sm">${pageThumb(f.file, `First page of ${f.name}`)}<div class="thumb-fallback"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></div></div>
               <p class="file-name"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(f.name)}</p>
               <div class="d-flex flex-wrap gap-2">${fileActions(f.file, 'btn-sm')}</div>
             </div>` : ''}
@@ -240,7 +247,7 @@
           ${fileActions(o.file)}
         </div>
       </div>
-      <button type="button" class="asg-cover" data-output="${o.id}" tabindex="-1" aria-hidden="true">${preview(o, 'paper-tall')}</button>
+      <button type="button" class="asg-cover thumb-box" data-output="${o.id}" tabindex="-1" aria-hidden="true">${pageThumb(o.file, '')}${preview(o, 'paper-tall thumb-fallback')}</button>
     </div></article>`).join('');
 
   /* ---------- Featured submissions (Home) ---------- */
@@ -266,6 +273,7 @@
   $('#docGrid').innerHTML = FILES.filter(f => f.kind !== 'assignment').map(f => `
     <div class="col-md-6 col-xl-4">
       <article class="card doc-card h-100">
+        <a class="doc-cover thumb-box" href="${esc(docHref(f.file))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${pageThumb(f.file, '')}${preview(f.items[0], 'thumb-fallback')}</a>
         <div class="card-body d-flex flex-column">
           <div class="d-flex align-items-start gap-3 mb-3">
             <span class="doc-glyph" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
@@ -331,6 +339,19 @@
     </div>`).join('');
   $('#vSelect').innerHTML = groups.map(g => `<optgroup label="${esc(g.h)}">${g.items.map(o => `<option value="${o.id}">${esc(shortLabel(o))} · ${esc(o.title)}</option>`).join('')}</optgroup>`).join('');
 
+  let mode = 'text';   // 'text' = original wording as text, 'pdf' = the original PDF embedded from Drive
+  const setMode = m => {
+    mode = m;
+    document.querySelectorAll('#vMode [data-mode]').forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+    $('#vPaper').hidden = m !== 'text';
+    $('#vPdfWrap').hidden = m !== 'pdf';
+    if (m === 'pdf') {
+      const src = embedSrc(ORDER[cur].file);
+      const fr = $('#vFrame');
+      if (fr.getAttribute('src') !== src) fr.setAttribute('src', src);
+    }
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('#vMode [data-mode]'); if (b) setMode(b.dataset.mode); });
   const show = i => {
     cur = i;
     const o = ORDER[i];
@@ -372,6 +393,9 @@
     $('#vPrev').disabled = i === 0;
     $('#vNext').disabled = i === ORDER.length - 1;
     $('#vStage').scrollTop = 0;
+    const f2 = fileOf(o);
+    $('#vPdfNote').textContent = f2.items.length > 1 ? `${o.label} is one of ${f2.items.length} submissions in ${o.file.name}; scroll the PDF to find it.` : '';
+    setMode(mode);
   };
   const openSubmission = id => {
     const i = ORDER.findIndex(o => o.id === id);
