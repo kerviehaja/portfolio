@@ -893,3 +893,12 @@ html, body { overflow-anchor: none; }
   #paFilters .filter-btn { min-height: 38px; padding: 5px 6px 5px 12px; font-size: .85rem; }
   #paFilters .filter-btn .badge { margin-left: .4rem !important; min-width: 22px; }
 }
+
+/* Wider assessment cards: 2 per row on laptops/desktops, 3 only on very wide screens */
+@media (min-width: 1800px) { .col-wide-3 { flex: 0 0 auto; width: 33.3333%; } }
+@media (min-width: 1200px) { main .container-xl { padding-left: 36px; padding-right: 36px; } }
+.pa-card .card-body { padding: 22px 24px 8px; }
+.pa-head { padding: 14px 24px; }
+.pa-foot { padding: 14px 24px 20px; }
+.pa-title { font-size: 1.3rem; }
+.pa-sum { font-size: .97rem; }

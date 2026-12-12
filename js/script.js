@@ -108,7 +108,7 @@
       const m = MODULES.find(x => x.n === o.module);
       const num = o.label.replace('Progress Assessment ', '');
       return `
-      <div class="col-md-6 col-xl-4 col-wide-4">
+      <div class="col-md-6 col-wide-3">
         <article class="card pa-card h-100">
           <div class="card-header pa-head d-flex align-items-center gap-3">
             <span class="pa-icon"><i class="bi ${m.icon}" aria-hidden="true"></i></span>
