@@ -310,7 +310,7 @@ main .view { position: relative; z-index: 1; min-height: 100vh; display: flex; f
 .hero-chips li { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; font-size: .86rem; font-weight: 600;
   color: var(--accent-text); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
 .hero-name { font-size: clamp(2.6rem, 6.2vw, 5rem); }
-.portrait { max-width: 440px; margin-inline: auto; }
+.portrait { max-width: 440px; margin-inline: auto 0; }
 .portrait-frame { position: relative; aspect-ratio: 4 / 4.4; border-radius: 28px; overflow: hidden; isolation: isolate;
   background: radial-gradient(120% 90% at 50% 100%, var(--blue) 0%, var(--blue-deep) 38%, var(--navy) 100%);
   border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); }
@@ -322,13 +322,6 @@ main .view { position: relative; z-index: 1; min-height: 100vh; display: flex; f
   background: color-mix(in srgb, var(--white) 92%, transparent); box-shadow: 0 6px 18px rgba(0,0,0,.25); }
 .portrait-cap { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 0 4px; font-size: .88rem; color: var(--muted); }
 .portrait-cap span:first-child { font-weight: 600; color: var(--heading); }
-@media (max-width: 991.98px) {
-  .hero { padding-top: 96px; padding-bottom: 40px; }
-  .portrait { max-width: 300px; }
-  .portrait-frame { border-radius: 22px; }
-  .portrait-logo { width: 52px; left: 12px; bottom: 12px; border-radius: 12px; }
-}
-@media (max-width: 575.98px) { .portrait { max-width: 240px; } .portrait-cap { font-size: .8rem; } }
 
 /* ---------- Featured works ---------- */
 .featured { padding: 8px 0 72px; }
@@ -654,3 +647,175 @@ main .view { position: relative; z-index: 1; min-height: 100vh; display: flex; f
 
 .doc-card .btn { white-space: nowrap; }
 .doc-card .card-body .d-flex.gap-2 > * { flex: 1 1 auto; justify-content: center; }
+
+/* =========================================================================
+   RESPONSIVE LAYER (phones first, then up)
+   One set of reusable rules per component; breakpoints follow Bootstrap.
+   ========================================================================= */
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+a, button, .btn, .card, .list-group-item { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Phone / tablet top bar: logo + name, theme toggle, menu ---------- */
+.topbar { padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); gap: 8px; flex-wrap: nowrap; }
+.tb-brand { gap: 10px; min-width: 0; text-decoration: none; }
+.tb-logo { height: 40px; width: auto; flex: none; }
+.tb-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.tb-name strong { font-family: var(--font-display); font-size: 1rem; color: var(--heading); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-name small { font-size: .72rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.topbar .btn-icon { width: 44px; height: 44px; }
+@media (max-width: 339.98px) { .tb-name small { display: none; } }
+
+/* ---------- Hero: one grid; phones put the portrait beside the chips and the name first ---------- */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 4vw, 64px);
+  grid-template-rows: 1fr repeat(5, auto) 1fr;
+  grid-template-areas: ". portrait" "chips portrait" "name portrait" "lead portrait" "cta portrait" "stats portrait" ". portrait"; }
+.hero-chips { grid-area: chips; }
+.hero-name { grid-area: name; }
+.portrait { grid-area: portrait; width: 100%; align-self: center; }
+.hero-lead { grid-area: lead; }
+.hero-cta { grid-area: cta; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-stats { grid-area: stats; }
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .hero { padding: calc(60px + 32px) 0 40px; }
+  .portrait { max-width: 340px; }
+  .hero-name { font-size: clamp(2.8rem, 6.4vw, 4.4rem); }
+}
+@media (max-width: 767.98px) {
+  .hero { padding: calc(60px + 24px) 0 32px; }
+  .hero-grid { grid-template-columns: auto minmax(0, 1fr); column-gap: 18px; grid-template-rows: none;
+    grid-template-areas: "portrait chips" "name name" "lead lead" "cta cta" "stats stats"; }
+  .portrait { width: clamp(108px, 30vw, 200px); margin: 0; }
+  .portrait-frame { border-radius: 20px; }
+  .portrait-cap { display: none; }
+  .portrait-logo { width: clamp(34px, 10vw, 52px); left: 8px; bottom: 8px; padding: 4px; border-radius: 10px; }
+  .hero-chips { flex-direction: column; align-items: flex-start; align-self: center; margin: 0; }
+  .hero-chips li { font-size: .8rem; border-radius: 14px; line-height: 1.3; }
+  .hero-name { font-size: clamp(2.35rem, 11.5vw, 4rem); margin: 22px 0 14px; letter-spacing: -.03em; }
+  .hero-lead { font-size: 1.02rem; margin-bottom: 22px; }
+  .hero-stats { margin-top: 26px; }
+}
+@media (max-width: 575.98px) {
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+}
+
+
+/* ---------- Section rhythm on small screens ---------- */
+@media (max-width: 991.98px) { main .container-xl { padding-left: 16px; padding-right: 16px; } }
+@media (max-width: 575.98px) {
+  .band { padding: calc(60px + 28px) 0 48px; }
+  .sec-title { font-size: clamp(1.8rem, 9vw, 2.2rem); margin-bottom: 16px; }
+  .featured { padding-bottom: 48px; }
+}
+
+/* ---------- Featured works: swipeable row on phones ---------- */
+.link-more.btn { padding: 10px 0; min-height: 44px; font-weight: 600; }
+@media (max-width: 767.98px) {
+  .snap-row { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-left: -16px; margin-right: -16px; padding: 2px 16px 10px; scroll-padding-inline: 16px; --bs-gutter-x: 12px; }
+  .snap-row::-webkit-scrollbar { display: none; }
+  .snap-row > .snap-item { flex: 0 0 84%; max-width: 340px; scroll-snap-align: start; padding-left: 0; padding-right: 12px; }
+  .feat-card .card-body { padding: 18px; }
+}
+
+/* ---------- Course overview: compact rows on phones ---------- */
+@media (max-width: 575.98px) {
+  .course-card .card-body { display: grid !important; text-align: left; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 14px; align-items: center; padding: 16px 18px; }
+  .course-card .card-body > div:first-child { grid-row: 1 / 3; grid-column: 1; }
+  .course-card .card-body > div:first-child .bi { display: none; }
+  .course-card .num { font-size: 2rem; width: 34px; text-align: center; }
+  .course-card .card-title { grid-column: 2; grid-row: 1; margin: 0 0 4px; font-size: 1.02rem; }
+  .course-card .card-text { grid-column: 2; grid-row: 2; margin: 0; }
+  .course-card .go { grid-column: 3; grid-row: 1 / 3; font-size: 0; margin: 0 !important; }
+  .course-card .go i { font-size: 1.15rem; }
+}
+
+/* ---------- Learning modules: compact, snapping module tabs ---------- */
+@media (max-width: 991.98px) {
+  .module-nav { scroll-snap-type: x proximity; margin-left: -16px; margin-right: -16px; padding: 2px 16px 8px; scroll-padding-inline: 16px; }
+  .module-nav .nav-link { scroll-snap-align: start; padding: 8px 14px 8px 8px; min-height: 48px; max-width: none; }
+  .module-nav .mn-text small, .module-nav .mn-count { display: none; }
+  .module-nav .mn-text { white-space: nowrap; }
+  .mn-num { width: 32px; height: 32px; font-size: .85rem; }
+}
+@media (max-width: 575.98px) {
+  .module-title { font-size: 1.45rem; }
+  .module-intro { font-size: .97rem; }
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps li { padding: 10px 12px; font-size: .88rem; }
+  .gained-box { padding: 14px; gap: 10px; }
+  .insight { padding: 16px 16px 14px 46px; }
+  .insight > i { left: 14px; }
+}
+
+/* ---------- Progress assessments: tighter cards, bigger filter targets ---------- */
+@media (max-width: 1199.98px) {
+  #paFilters { scroll-snap-type: x proximity; }
+  .filter-btn { min-height: 44px; }
+}
+@media (max-width: 575.98px) {
+  .pa-head { padding: 12px 16px; min-height: 0; }
+  .pa-icon { width: 36px; height: 36px; }
+  .pa-card .card-body { padding: 16px 16px 2px; }
+  .pa-title { font-size: 1.14rem; margin-bottom: 6px; }
+  .pa-sum { font-size: .93rem; -webkit-line-clamp: 2; }
+  .pa-foot { padding: 12px 16px 16px; margin-top: 10px; }
+  .pa-foot .btn { min-height: 44px; }
+  .asg { padding: 18px; }
+}
+
+/* ---------- Documents: clear View / PDF / Download controls ---------- */
+.doc-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.doc-actions .btn { min-height: 44px; justify-content: center; white-space: nowrap; font-size: .92rem; }
+.doc-actions .btn:first-child { grid-column: 1 / -1; }
+.doc-card .card-body .d-flex.gap-2 > * { flex: initial; }
+@media (max-width: 575.98px) { .doc-cover { padding: 16px 18px 0; } .doc-cover .paper-mini { height: 150px; } .pm-text { font-size: .7rem; } }
+.reader-actions { display: flex; gap: 8px; flex: none; }
+.reader-actions .btn { min-height: 40px; display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 575.98px) {
+  .reader-head { padding: 10px 12px; gap: 10px; }
+  .doc-glyph { display: none; }
+  .reader-actions .btn { width: 40px; padding: 0; justify-content: center; }
+  .reader-actions .btn span { display: none; }
+  .paper { padding: 24px 18px; border-radius: 8px; }
+  .paper-h { font-size: 1.15rem; }
+  .reader-stage { padding: 12px 10px 32px; }
+}
+
+/* ---------- Skills: stats as one tidy row, finger-sized evidence chips ---------- */
+@media (max-width: 575.98px) {
+  .skill-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 !important; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); }
+  .skill-stats .stat-pill { flex-direction: column; align-items: center; text-align: center; gap: 4px; border: 0; border-radius: 0; box-shadow: none; padding: 12px 6px; }
+  .skill-stats .stat-pill + .stat-pill { border-left: 1px solid var(--border); }
+  .skill-stats .stat-pill .l { white-space: normal; font-size: .72rem; line-height: 1.25; }
+  .skill-row { padding: 18px 16px; }
+}
+@media (max-width: 1199.98px) { .ev .btn { min-height: 40px; padding: 6px 12px; } }
+
+/* ---------- Reflection timeline on phones ---------- */
+@media (max-width: 575.98px) {
+  .journey-card .card-body { padding: 18px; }
+  .journey-title { font-size: 1.15rem; }
+}
+
+/* ---------- Touch: no hover-only effects, clear pressed states ---------- */
+@media (hover: none) {
+  .course-card:hover, .pa-card:hover, .feat-card:hover, .journey-card:hover, .doc-tile:hover { transform: none; box-shadow: var(--shadow-sm); }
+  .pa-card:hover .pa-foot .btn-outline-primary { background: transparent; color: var(--bs-btn-color); border-color: var(--bs-btn-border-color); }
+  .pa-card:hover .pa-foot .btn i, .course-card:hover .go i, .out-list .list-group-item:hover i { transform: none; }
+  .doc-cover:hover .paper-mini { transform: none; }
+}
+.course-card:active, .feat-card:active, .pa-card:active, .doc-tile:active, .journey-card:active { border-color: var(--accent); background-color: var(--surface-2); }
+.btn:active { box-shadow: inset 0 2px 6px rgba(0,0,0,.12); }
+
+/* ---------- Floating back-to-top ---------- */
+.to-top { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 1030;
+  width: 48px; height: 48px; padding: 0; border-radius: 50%; display: grid; place-items: center; font-size: 1.2rem; box-shadow: var(--shadow-md); }
+.to-top[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) { .to-top:not([hidden]) { animation: toTopIn .2s ease-out; } }
+@keyframes toTopIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+body.modal-open .to-top, body:has(.offcanvas-xl.show) .to-top { display: none; }
+@media (max-width: 575.98px) {
+  .course-card .card-text .badge { white-space: nowrap; background: none !important; border: 0; padding: 0; color: var(--muted) !important; font-weight: 500; font-size: .82rem; }
+}

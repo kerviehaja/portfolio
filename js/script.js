@@ -8,6 +8,12 @@
   const byId = id => OUTPUTS.find(o => o.id === id);
   const modTitle = n => (MODULES.find(m => m.n === n) || {}).title || '';
   const docHref = f => (USE_LOCAL_DOCS ? f.local : f.drive);
+  // Direct download: the local copy, or Drive's download endpoint for the same file
+  const dlHref = f => {
+    if (USE_LOCAL_DOCS) return f.local;
+    const m = /\/d\/([^/]+)/.exec(f.drive);
+    return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : f.drive;
+  };
 
   const assessments = OUTPUTS.filter(o => o.type === 'assessment');
   const assignments = OUTPUTS.filter(o => o.type === 'assignment');
@@ -208,9 +214,9 @@
   /* ---------- Featured works (Home) ---------- */
   $('#featuredGrid').innerHTML = FEATURED.map(byId).filter(Boolean).map(o => {
     const m = MODULES.find(x => x.n === o.module);
-    const kind = o.type === 'assignment' ? 'Assignment' : `Module ${o.module} · ${o.label}`;
+    const kind = o.type === 'assignment' ? 'Assignment' : `Module ${o.module} · ${o.label.replace('Progress Assessment', 'PA')}`;
     return `
-    <div class="col-md-4">
+    <div class="col-md-4 snap-item">
       <article class="card feat-card h-100">
         <div class="card-body d-flex flex-column">
           <div class="d-flex align-items-center gap-2 mb-3">
@@ -236,9 +242,10 @@
           <ul class="doc-outs list-unstyled">
             ${d.outputs.map(o => `<li><i class="bi bi-dot" aria-hidden="true"></i>${esc(o.type === 'assignment' ? 'Assignment' : o.label.replace('Progress Assessment', 'PA'))} · ${esc(o.title)}</li>`).join('')}
           </ul>
-          <div class="d-flex flex-wrap gap-2 mt-auto">
-            <button type="button" class="btn btn-primary btn-sm" data-open-doc="${d.key}"><i class="bi bi-book" aria-hidden="true"></i>Open in reader</button>
-            <a class="btn btn-outline-secondary btn-sm" href="${esc(docHref(d.file))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Original PDF<i class="bi bi-box-arrow-up-right ext" aria-hidden="true"></i></a>
+          <div class="doc-actions mt-auto">
+            <button type="button" class="btn btn-primary" data-open-doc="${d.key}"><i class="bi bi-book" aria-hidden="true"></i>View document</button>
+            <a class="btn btn-outline-secondary" href="${esc(docHref(d.file))}" target="_blank" rel="noopener" aria-label="Original PDF of ${esc(d.name)} (opens in a new tab)"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>PDF</a>
+            <a class="btn btn-outline-secondary" href="${esc(dlHref(d.file))}" ${USE_LOCAL_DOCS ? 'download' : 'target="_blank" rel="noopener"'} aria-label="Download ${esc(d.name)}"><i class="bi bi-download" aria-hidden="true"></i>Download</a>
           </div>
         </div>
       </article>
@@ -351,6 +358,8 @@
     $('#docKicker').textContent = `${docLabel(d)} · ${outCountLabel(d.outputs.length)}`;
     $('#docTitle').textContent = d.name;
     $('#docPdf').href = docHref(d.file);
+    $('#docDl').href = dlHref(d.file);
+    if (USE_LOCAL_DOCS) $('#docDl').setAttribute('download', ''); else $('#docDl').target = '_blank';
     $('#docToc').innerHTML = d.outputs.map(o => `
       <a class="list-group-item list-group-item-action" href="#r-${o.id}" data-reader-jump="${o.id}">
         <small>${esc(o.label)}</small>${esc(o.title)}</a>`).join('');
@@ -441,7 +450,7 @@
     }
     if (target && target !== view) {
       // a spot inside the page (e.g. a module): bring it into view
-      requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
@@ -478,6 +487,17 @@
   requestAnimationFrame(toTopNow);
   window.addEventListener('load', () => { toTopNow(); setTimeout(toTopNow, 60); }, { once: true });
   window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (viewOf(id)) showView(id, false); });
+
+  /* ---------- Floating back-to-top (phones / tablets) ---------- */
+  const toTop = $('#toTop');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let toTopTick = false;
+  const syncToTop = () => { toTopTick = false; toTop.hidden = window.scrollY < 560; };
+  window.addEventListener('scroll', () => { if (!toTopTick) { toTopTick = true; requestAnimationFrame(syncToTop); } }, { passive: true });
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    const h = currentView.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  });
 
   /* ---------- Light / dark theme ---------- */
   document.addEventListener('change', e => {

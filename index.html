@@ -16,13 +16,15 @@
   <meta property="og:title" content="Kervie H. Haja · CS 412 Operating Systems Portfolio">
   <meta property="og:description" content="Five modules, sixteen progress assessments and one assignment from CS 412 – Operating Systems.">
   <meta property="og:url" content="https://kervie-cs412-portfolio.vercel.app/">
-  <meta property="og:image" content="https://kervie-cs412-portfolio.vercel.app/assets/images/logo-badge.png">
+  <meta property="og:image" content="https://kervie-cs412-portfolio.vercel.app/assets/images/logo-512.png">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kervie H. Haja","description":"BS Computer Science student, section BSCS 4-1","url":"https://kervie-cs412-portfolio.vercel.app/","sameAs":["https://github.com/kerviehaja"]}</script>
 
   <!-- Bootstrap 5 + Bootstrap Icons + fonts (bundled locally in assets/vendor, so the site also works offline) -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="preload" href="assets/vendor/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/vendor/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/fonts/fonts.css">
   <!-- Site styles -->
   <link rel="stylesheet" href="css/style.css">
@@ -54,7 +56,7 @@
 <!-- Desktop header -->
 <nav class="navbar app-header fixed-top d-none d-xl-flex" aria-label="Site header">
   <a class="navbar-brand app-brand" href="#home" aria-label="Kervie H. Haja – Home">
-    <img src="assets/images/logo-badge.webp" alt="" width="520" height="532">
+    <img src="assets/images/logo-160.webp" alt="" width="160" height="164">
   </a>
   <div class="ms-auto head-actions">
     <div class="d-flex align-items-center gap-2" id="socialLinks" role="navigation" aria-label="Social media"></div>
@@ -65,7 +67,10 @@
 
 <!-- Phone / tablet top bar -->
 <nav class="navbar topbar fixed-top d-xl-none" aria-label="Site header">
-  <a class="navbar-brand tb-brand" href="#home" aria-label="Kervie H. Haja – Home"><img class="tb-logo" src="assets/images/logo-badge.webp" alt="" width="520" height="532"></a>
+  <a class="navbar-brand tb-brand" href="#home" aria-label="Kervie H. Haja – Home">
+    <img class="tb-logo" src="assets/images/logo-96.webp" alt="" width="96" height="98">
+    <span class="tb-name"><strong>Kervie H. Haja</strong><small>CS 412 · BSCS 4-1</small></span>
+  </a>
   <div class="d-flex align-items-center gap-2">
     <button type="button" class="btn btn-chrome btn-icon theme-toggle" data-theme-toggle aria-label="Switch colour theme" title="Switch light / dark mode"><i class="bi bi-moon-stars"></i></button>
     <button type="button" class="btn btn-chrome btn-icon" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation"><i class="bi bi-list"></i></button>
@@ -114,33 +119,29 @@
 <section id="home" class="home" aria-labelledby="heroName">
   <div class="hero">
     <div class="container-xl">
-      <div class="row align-items-center g-4 g-lg-5">
-        <div class="col-lg-7 order-2 order-lg-1">
-          <ul class="hero-chips list-unstyled">
-            <li><i class="bi bi-cpu" aria-hidden="true"></i>CS 412 – Operating Systems</li>
-            <li><i class="bi bi-mortarboard" aria-hidden="true"></i>BSCS 4-1</li>
-          </ul>
-          <h1 class="hero-name" id="heroName">Kervie H. Haja</h1>
-          <p class="hero-lead">I'm a fourth-year Computer Science student, and this is my academic portfolio for Operating Systems. It holds every progress assessment and assignment I submitted for the course, shown exactly as I wrote them.</p>
-          <div class="d-flex flex-wrap gap-3">
-            <a href="#modules" class="btn btn-primary btn-lg">Explore Portfolio<i class="bi bi-arrow-right"></i></a>
-            <a href="#reflection" class="btn btn-outline-secondary btn-lg"><i class="bi bi-signpost-2"></i>View Academic Journey</a>
+      <div class="hero-grid">
+        <ul class="hero-chips list-unstyled">
+          <li><i class="bi bi-cpu" aria-hidden="true"></i>CS 412 – Operating Systems</li>
+          <li><i class="bi bi-mortarboard" aria-hidden="true"></i>BSCS 4-1</li>
+        </ul>
+        <h1 class="hero-name" id="heroName">Kervie H. Haja</h1>
+        <figure class="portrait mb-0">
+          <div class="portrait-frame">
+            <img class="portrait-img" src="assets/images/profile.webp" srcset="assets/images/profile-360.webp 360w, assets/images/profile.webp 640w" sizes="(max-width: 767.98px) 200px, 440px" alt="Portrait of Kervie H. Haja" width="640" height="751" fetchpriority="high" decoding="async">
+            <img class="portrait-logo" src="assets/images/logo-160.webp" alt="Kervie H. Haja logo" width="160" height="164" decoding="async">
           </div>
-          <dl class="hero-stats">
-            <div><dt id="statModules">5</dt><dd>modules</dd></div>
-            <div><dt id="statPA">–</dt><dd>progress assessments</dd></div>
-            <div><dt id="statAsg">–</dt><dd>assignment</dd></div>
-          </dl>
+          <figcaption class="portrait-cap"><span>Kervie H. Haja</span><span>BS Computer Science</span></figcaption>
+        </figure>
+        <p class="hero-lead">I'm a fourth-year Computer Science student, and this is my academic portfolio for Operating Systems. It holds every progress assessment and assignment I submitted for the course, shown exactly as I wrote them.</p>
+        <div class="hero-cta">
+          <a href="#modules" class="btn btn-primary btn-lg">Explore Portfolio<i class="bi bi-arrow-right"></i></a>
+          <a href="#reflection" class="btn btn-outline-secondary btn-lg"><i class="bi bi-signpost-2"></i>View Academic Journey</a>
         </div>
-        <div class="col-lg-5 order-1 order-lg-2">
-          <figure class="portrait mb-0">
-            <div class="portrait-frame">
-              <img class="portrait-img" src="assets/images/profile.webp" alt="Portrait of Kervie H. Haja" width="640" height="751" fetchpriority="high">
-              <img class="portrait-logo" src="assets/images/logo-badge.webp" alt="Kervie H. Haja logo" width="520" height="532">
-            </div>
-            <figcaption class="portrait-cap"><span>Kervie H. Haja</span><span>BS Computer Science</span></figcaption>
-          </figure>
-        </div>
+        <dl class="hero-stats">
+          <div><dt id="statModules">5</dt><dd>modules</dd></div>
+          <div><dt id="statPA">–</dt><dd>progress assessments</dd></div>
+          <div><dt id="statAsg">–</dt><dd>assignment</dd></div>
+        </dl>
       </div>
     </div>
   </div>
@@ -149,9 +150,9 @@
     <div class="container-xl">
       <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
         <h2 class="sec-title sec-title-sm mb-0">Featured works</h2>
-        <a class="link-more" href="#documents">All documents<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <a class="link-more btn btn-link" href="#documents">All documents<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <div class="row g-3" id="featuredGrid"><!-- filled by script.js --></div>
+      <div class="row g-3 snap-row" id="featuredGrid"><!-- filled by script.js --></div>
     </div>
   </div>
 </section>
@@ -312,6 +313,8 @@
 </footer>
 
 
+<button type="button" class="btn btn-primary to-top d-xl-none" id="toTop" aria-label="Back to top" hidden><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
 <!-- ================= OUTPUT VIEWER (modal) ================= -->
 <div class="modal fade" id="outputModal" tabindex="-1" aria-labelledby="outputTitle" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
@@ -343,7 +346,10 @@
           <p class="modal-kicker" id="docKicker"></p>
           <h3 class="modal-title text-truncate" id="docTitle"></h3>
         </div>
-        <a class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex" id="docPdf" href="#" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>Original PDF</a>
+        <div class="reader-actions">
+          <a class="btn btn-sm btn-outline-secondary" id="docPdf" href="#" target="_blank" rel="noopener" aria-label="View the original PDF"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Original PDF</span></a>
+          <a class="btn btn-sm btn-outline-secondary" id="docDl" href="#" rel="noopener" aria-label="Download the original PDF"><i class="bi bi-download" aria-hidden="true"></i><span>Download</span></a>
+        </div>
         <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close reader"></button>
       </div>
       <div class="modal-body p-0">

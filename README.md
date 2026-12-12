@@ -10,7 +10,8 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 - Pages: every sidebar item opens its own page (no long scrolling page). Links like `…/#skills` open that page directly.
 - Header (desktop): full-width Bootstrap navbar with the logo at the left end and Facebook / GitHub / Instagram links at the right end, all the same size. On phones and tablets the social links sit in the footer.
 - Social links: edit `SOCIAL` at the top of `js/data.js` (replace the Facebook and Instagram placeholders with your profile URLs).
-- Logo: `assets/images/logo-badge.webp` (transparent background); `logo-badge.png` is the full-size original.
+- Logo: `assets/images/logo-badge.webp` (transparent background); `logo-badge.png` is the full-size original. Small copies used on the page: `logo-96.webp`, `logo-160.webp`; `logo-512.png` is the link-preview image.
+- Portrait: `profile.webp` (desktop) and `profile-360.webp` (phones). Replace both if you change the photo.
 - Built with standard Bootstrap 5 components (navbar, nav-pills, offcanvas, cards, list-group, badges, btn-group, accordion, modal), re-coloured through Bootstrap's CSS variables.
 - Learning modules: module list on the left (swipeable on phones) with a detail panel for the selected module.
 - Background: one interactive network animation behind every page (follows the pointer, adapts its colours to light and dark pages, pauses when the tab is hidden and respects "reduce motion").
@@ -23,6 +24,10 @@ Home (portrait, logo, introduction, featured works) · About me · Course overvi
 - **Learning insights:** the `insight` line of each module in `js/data.js`. These were drafted from your submissions; rewrite them in your own words if you like.
 - **Portrait:** `assets/images/profile.webp` (transparent background works best).
 - **Original PDFs:** the "Original PDF" buttons link to Google Drive. Those files are currently private, so visitors will see a request-access page. Either share each file as "Anyone with the link can view", or copy the PDFs into `assets/documents/` with the names listed in `js/data.js` and set `USE_LOCAL_DOCS = true`.
+
+## Mobile
+
+Phones get their own layout rather than a shrunken desktop: top bar with logo, name, theme toggle and menu; the portrait beside the course chips with the name as the headline; swipeable featured works and module tabs; compact course, assessment and skill cards; View document / PDF / Download controls; a floating back-to-top button; touch-friendly 44px targets; no hover-only effects; reduced-motion support. Checked at 320, 360, 375, 390, 414, 430, 768, 1024 and 1440px wide, plus phone landscape, in both themes.
 
 ## Theme (blue, black, white · light and dark modes)
 
