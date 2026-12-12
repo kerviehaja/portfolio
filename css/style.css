@@ -1184,3 +1184,10 @@ p { margin-bottom: var(--p-gap); }
   .portrait { width: min(240px, 70%); margin: 0 auto var(--sp-24) !important; }
   .hero-lead { text-align: center; }
 }
+
+/* Phones and tablets: no portrait in the hero */
+@media (max-width: 1199.98px) {
+  .hero .portrait { display: none; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "lead" "cta" "stats"; }
+  .hero-lead { text-align: left; max-width: 62ch; }
+}
