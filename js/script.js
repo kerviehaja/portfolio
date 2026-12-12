@@ -57,44 +57,72 @@
     <ol class="steps">${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>
     <p class="steps-cap">${esc(s.label)}</p>` : '';
 
-  $('#moduleAccordion').innerHTML = MODULES.map((m, idx) => {
-    const outs = OUTPUTS.filter(o => o.module === m.n);
-    return `
-    <div class="accordion-item" id="mod-${m.id}">
-      <h3 class="accordion-header">
-        <button class="accordion-button ${idx ? 'collapsed' : ''}" type="button" data-bs-toggle="collapse"
-          data-bs-target="#c-${m.id}" aria-expanded="${idx ? 'false' : 'true'}" aria-controls="c-${m.id}">
-          <span class="mod-badge"><i class="bi ${m.icon}" aria-hidden="true"></i></span>
-          <span>Module ${m.n} – ${esc(m.title)}</span>
-        </button>
-      </h3>
-      <div id="c-${m.id}" class="accordion-collapse collapse ${idx ? '' : 'show'}" data-bs-parent="#moduleAccordion">
-        <div class="accordion-body">
-          <div class="row g-4">
-            <div class="col-lg-7">
-              <p>${esc(m.intro)}</p>
-              <p class="mini-h">Topics covered</p>
-              <div class="d-flex flex-wrap gap-2">${m.topics.map(t => `<span class="badge rounded-pill topic-badge">${esc(t)}</span>`).join('')}</div>
-              ${m.steps ? `<p class="mini-h">At a glance</p>${stepsHTML(m.steps)}` : ''}
-              <p class="gained"><strong>Knowledge gained.</strong> ${esc(m.gained)}</p>
-            </div>
-            <div class="col-lg-5">
-              <p class="mini-h mt-0">Outputs in this module</p>
-              <div class="list-group out-list">
-              ${outs.map(o => `
-                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3" data-output="${o.id}">
-                  <span><small class="d-block text-body-secondary">${esc(o.label)}</small>${esc(o.title)}</span>
-                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                </button>`).join('')}
+  // Module explorer: module list (Bootstrap nav-pills) + detail panel (tab-content)
+  const outCount = n => OUTPUTS.filter(o => o.module === n).length;
+  $('#moduleExplorer').innerHTML = `
+    <div class="col-lg-4 col-xl-3">
+      <div class="nav nav-pills flex-lg-column module-nav" role="tablist" aria-label="Modules" aria-orientation="vertical">
+        ${MODULES.map((m, i) => `
+        <button class="nav-link${i ? '' : ' active'}" id="tab-${m.id}" data-bs-toggle="pill" data-bs-target="#mod-${m.id}" type="button" role="tab" aria-controls="mod-${m.id}" aria-selected="${i ? 'false' : 'true'}">
+          <span class="mn-num">${String(m.n).padStart(2, '0')}</span>
+          <span class="mn-text"><small>Module ${m.n}</small>${esc(m.title)}</span>
+          <span class="badge rounded-pill mn-count">${outCount(m.n)}</span>
+        </button>`).join('')}
+      </div>
+    </div>
+    <div class="col-lg-8 col-xl-9">
+      <div class="tab-content">
+        ${MODULES.map((m, i) => {
+          const outs = OUTPUTS.filter(o => o.module === m.n);
+          return `
+        <div class="tab-pane fade${i ? '' : ' show active'}" id="mod-${m.id}" role="tabpanel" aria-labelledby="tab-${m.id}" tabindex="0">
+          <article class="card module-card">
+            <header class="module-hero">
+              <div class="d-flex align-items-start gap-3">
+                <span class="module-icon"><i class="bi ${m.icon}" aria-hidden="true"></i></span>
+                <div class="min-w-0">
+                  <p class="module-kicker mb-1">Module ${m.n} of ${MODULES.length}</p>
+                  <h3 class="module-title">${esc(m.title)}</h3>
+                </div>
               </div>
-              <p class="mini-h">Laboratory activities</p>
-              <p class="small mb-0" style="color:var(--muted)">No laboratory activity in the available records is linked to this module.</p>
+              <p class="module-intro">${esc(m.intro)}</p>
+              <div class="module-stats">
+                <div><span class="n">${outs.length}</span><span class="l">outputs</span></div>
+                <div><span class="n">${m.topics.length}</span><span class="l">topics</span></div>
+                <div><span class="n">0</span><span class="l">lab activities linked</span></div>
+              </div>
+            </header>
+            <div class="card-body module-body">
+              <div class="row g-4">
+                <div class="col-xl-7">
+                  <h4 class="mod-h">Topics covered</h4>
+                  <ul class="topic-check list-unstyled">
+                    ${m.topics.map(t => `<li><i class="bi bi-check2-circle" aria-hidden="true"></i><span>${esc(t)}</span></li>`).join('')}
+                  </ul>
+                  ${m.steps ? `<h4 class="mod-h">At a glance</h4>${stepsHTML(m.steps)}` : ''}
+                  <div class="gained-box">
+                    <i class="bi bi-mortarboard" aria-hidden="true"></i>
+                    <div><p class="gained-h mb-1">Knowledge gained</p><p class="mb-0">${esc(m.gained)}</p></div>
+                  </div>
+                </div>
+                <div class="col-xl-5">
+                  <h4 class="mod-h">Outputs in this module</h4>
+                  <div class="list-group out-list">
+                    ${outs.map(o => `
+                    <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3" data-output="${o.id}">
+                      <span><small class="d-block text-body-secondary">${esc(o.label)}</small>${esc(o.title)}</span>
+                      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>`).join('')}
+                  </div>
+                  <p class="lab-note"><i class="bi bi-info-circle" aria-hidden="true"></i>No laboratory activity in the available records is linked to this module.</p>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          </article>
+        </div>`;
+        }).join('')}
       </div>
     </div>`;
-  }).join('');
 
   /* ---------- Assessment grid + filters ---------- */
   const filters = [{ v: 'all', t: 'All modules', c: assessments.length },
@@ -284,8 +312,8 @@
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-open-module]');
     if (!a) return;
-    const el = document.getElementById('c-' + a.dataset.openModule);
-    if (el) bootstrap.Collapse.getOrCreateInstance(el, { toggle: false }).show();
+    const tab = document.getElementById('tab-' + a.dataset.openModule);
+    if (tab) bootstrap.Tab.getOrCreateInstance(tab).show();
   });
 
   /* ---------- Page views: one section per menu item ----------
@@ -388,4 +416,89 @@
     if (e.target.closest('[data-theme-toggle]')) applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
   });
 
+
+  /* ---------- Home background: interactive network ----------
+     Nodes drift slowly and link up when close, like hosts on a network.
+     Moving the pointer pulls nearby nodes in and draws links to it.
+     Runs only while Home is visible; static under "reduce motion". */
+  const net = $('#heroNet');
+  if (net && net.getContext) {
+    const ctx = net.getContext('2d');
+    const hero = $('#home');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, dpr = 1, nodes = [], raf = 0;
+    const pointer = { x: -9999, y: -9999, on: false };
+    const LINK = 130;
+
+    const build = () => {
+      const r = hero.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      net.width = Math.round(W * dpr); net.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(80, Math.max(28, Math.round((W * H) / 16000)));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+        r: Math.random() * 1.6 + 1.1, hot: Math.random() < .14
+      }));
+    };
+
+    const draw = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (const n of nodes) {
+        if (!still) {
+          if (pointer.on) {                       // gentle pull toward the pointer
+            const dx = pointer.x - n.x, dy = pointer.y - n.y, d2 = dx * dx + dy * dy;
+            if (d2 < 200 * 200) { n.vx += dx * 0.00002 * 4; n.vy += dy * 0.00002 * 4; }
+          }
+          n.vx = Math.max(-.6, Math.min(.6, n.vx)); n.vy = Math.max(-.6, Math.min(.6, n.vy));
+          n.x += n.vx; n.y += n.vy;
+          if (n.x < 0 || n.x > W) n.vx *= -1;
+          if (n.y < 0 || n.y > H) n.vy *= -1;
+        }
+      }
+      // links between nearby nodes
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const a = nodes[i], b = nodes[j], dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
+          if (d < LINK) {
+            ctx.strokeStyle = `rgba(127,214,240,${(1 - d / LINK) * .22})`;
+            ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        // links to the pointer
+        if (pointer.on) {
+          const a = nodes[i], d = Math.hypot(a.x - pointer.x, a.y - pointer.y);
+          if (d < 170) {
+            ctx.strokeStyle = `rgba(255,46,126,${(1 - d / 170) * .55})`;
+            ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
+          }
+        }
+      }
+      for (const n of nodes) {
+        ctx.fillStyle = n.hot ? 'rgba(255,46,126,.9)' : 'rgba(201,230,239,.55)';
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.hot ? n.r + .8 : n.r, 0, Math.PI * 2); ctx.fill();
+      }
+    };
+
+    const loop = () => { draw(); raf = requestAnimationFrame(loop); };
+    const running = () => !hero.hidden && document.visibilityState === 'visible';
+    const sync = () => {
+      cancelAnimationFrame(raf); raf = 0;
+      if (!running()) return;
+      if (still) draw(); else loop();
+    };
+
+    const ro = new ResizeObserver(() => { build(); sync(); });
+    ro.observe(hero);
+    new MutationObserver(sync).observe(hero, { attributes: true, attributeFilter: ['hidden'] });
+    document.addEventListener('visibilitychange', sync);
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.on = true;
+      if (still) draw();
+    });
+    hero.addEventListener('pointerleave', () => { pointer.on = false; if (still) draw(); });
+  }
 }
