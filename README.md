@@ -46,7 +46,7 @@ All spacing comes from tokens at the top of `css/style.css`: an 8-point scale (`
 | Token | Phone | Tablet | Desktop |
 |---|---|---|---|
 | `--gutter` (side padding) | 20–24px | 32px | 48px |
-| `--section-y` (section spacing) | 40px | 48px | 56px |
+| `--section-y` (section spacing) | 24px | 24px | 32px |
 | `--card-pad` | 20px | 24px | 24px |
 | `--card-gap` | 16px | 24px | 24px |
 | `--read-w` (long-form text) | | | 720px |

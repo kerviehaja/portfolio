@@ -37,16 +37,16 @@
   --gutter: 20px;          /* page side padding */
   --bar-h: 60px;           /* fixed top bar on phones / tablets */
   --top-offset: var(--bar-h);
-  --section-top: var(--sp-24);
-  --section-y: var(--sp-40);
-  --hero-y: var(--sp-32);
+  --section-top: var(--sp-12);
+  --section-y: var(--sp-24);
+  --hero-y: var(--sp-16);
   --card-pad: 20px;
   --card-pad-lg: 20px;
   --card-gap: 16px;
 }
 @media (min-width: 576px) { :root { --gutter: 24px; --card-pad: 24px; --card-pad-lg: 24px; } }
-@media (min-width: 768px) { :root { --gutter: 32px; --section-top: var(--sp-32); --section-y: var(--sp-48); --hero-y: var(--sp-40); --card-gap: 24px; --card-pad-lg: 28px; } }
-@media (min-width: 1200px) { :root { --gutter: 48px; --top-offset: 0px; --section-top: var(--sp-40); --section-y: 56px; --hero-y: var(--sp-48); --card-pad-lg: 32px; } }
+@media (min-width: 768px) { :root { --gutter: 32px; --section-top: var(--sp-16); --section-y: var(--sp-24); --hero-y: 20px; --card-gap: 24px; --card-pad-lg: 28px; } }
+@media (min-width: 1200px) { :root { --gutter: 48px; --top-offset: 0px; --section-top: 20px; --section-y: var(--sp-32); --hero-y: var(--sp-24); --card-pad-lg: 32px; } }
 
 /* ---------- 2. Semantic tokens: LIGHT ---------- */
 :root, :root[data-theme="light"] {
@@ -287,7 +287,7 @@ html.theme-switching *, html.theme-switching *::before, html.theme-switching *::
 .view[hidden] { display: none !important; }
 main .view { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; overflow: clip; animation: viewIn .35s ease both; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.view > .container-xl:first-child { flex: 1 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+.view > .container-xl:first-child { flex: 1 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: flex-start; position: relative; z-index: 2; }
 #assessments > .container-xl, #skills > .container-xl, #modules > .container-xl, #reflection > .container-xl { justify-content: flex-start; }
 .band.view::after {
   content: ""; position: absolute; z-index: 0; pointer-events: none;
@@ -829,7 +829,7 @@ main .container-xl { max-width: calc(var(--content-max) + 2 * var(--gutter)); pa
 
 /* Page / section rhythm (top bar height added on phones and tablets) */
 .band { padding: calc(var(--top-offset) + var(--section-top)) 0 var(--section-y); }
-.hero { padding: calc(var(--top-offset) + var(--hero-y)) 0 var(--sp-40); }
+.hero { padding: calc(var(--top-offset) + var(--hero-y)) 0 var(--sp-24); }
 .featured { padding: 0 0 var(--section-y); }
 
 /* Headings → text → content */
@@ -850,7 +850,7 @@ main .container-xl { max-width: calc(var(--content-max) + 2 * var(--gutter)); pa
 .hero-lead { margin-bottom: var(--sp-24); }
 .hero-stats { margin-top: var(--sp-40); }
 @media (max-width: 767.98px) {
-  .hero { padding-bottom: var(--sp-32); }
+  .hero { padding-bottom: 20px; }
   .hero-chips { margin-bottom: 0; }
   .hero-name { margin: var(--sp-24) 0 var(--sp-12); }
   .hero-stats { margin-top: var(--sp-32); }
