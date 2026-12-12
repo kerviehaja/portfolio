@@ -1175,3 +1175,12 @@ p { margin-bottom: var(--p-gap); }
 .pdf-page { margin: 0; }
 .pdf-page img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; box-shadow: var(--shadow-sm); }
 .pdf-page figcaption { font-size: .8rem; color: var(--muted); margin-top: var(--sp-8); text-align: center; }
+
+/* Home hero without name/chips: intro, buttons and stats beside the portrait */
+.hero-grid { grid-template-rows: 1fr auto auto auto 1fr; grid-template-areas: ". portrait" "lead portrait" "cta portrait" "stats portrait" ". portrait"; }
+.hero-lead { font-size: clamp(1.15rem, 1.6vw, 1.45rem); color: var(--heading); line-height: 1.5; }
+@media (max-width: 767.98px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "portrait" "lead" "cta" "stats"; }
+  .portrait { width: min(240px, 70%); margin: 0 auto var(--sp-24) !important; }
+  .hero-lead { text-align: center; }
+}
