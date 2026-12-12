@@ -40,6 +40,7 @@ const MODULES = [
     n: 1, id: 'm1', icon: 'bi-cpu', title: 'Operating Systems',
     intro: 'Where the course starts: how operating systems came to exist, how computer hardware changed across generations, and what the CPU actually does when it runs an instruction.',
     topics: ['History and development of operating systems', 'The first OS for the Intel 8080 (Gary Kildall)', 'Computer generations: vacuum tubes to personal computers', 'Control Unit (CU) and Arithmetic Logic Unit (ALU)', 'CPU resource problems and how the OS manages them', 'The instruction cycle'],
+    insight: 'Writing the history out made the CPU stop feeling like a black box. When a question asked for six generations and the module covered four, I kept to the four and said so.',
     gained: 'Explained why operating systems were developed, traced the computer generations covered in the module, and described the CU/ALU split and the fetch–decode–execute cycle.',
     steps: { label: 'Instruction cycle, as described in Progress Assessment 2', items: ['Fetch', 'Decode', 'Execute', 'Store / continue'] }
   },
@@ -47,12 +48,14 @@ const MODULES = [
     n: 2, id: 'm2', icon: 'bi-hdd-rack', title: 'Server Overview',
     intro: 'What servers do for an organization and the hardware that makes them expandable: server roles, expansion and memory slots, external storage interfaces and drives.',
     topics: ['Server roles: file, print, web, remote access, application, email', 'Expansion slots (ISA, EISA, AGP, AMR, CNR, PCI, PCI Express)', 'Colour-coded memory slots and dual-channel memory', 'eSATA and its disadvantages', 'HDD vs SSD and storage capacities'],
+    insight: 'The server roles taught me to look at both sides: every service a server centralises is also something that stops when that server goes down.',
     gained: 'Weighed the advantages and disadvantages of six server roles and explained why expansion slots, memory slot layout and storage choices matter in a server.'
   },
   {
     n: 3, id: 'm3', icon: 'bi-motherboard', title: 'System Installation',
     intro: 'Planning and carrying out a server installation: picking hardware for the workload, choosing a server operating system, and the steps from assembly to monitoring.',
     topics: ['Hardware selection: CPU, RAM, storage, network, redundancy, scalability', 'Server OS options: Ubuntu Server, CentOS, Debian, Windows Server', 'Installation media and BIOS/UEFI boot settings', 'Drivers, updates and post-install configuration', 'Testing, monitoring and security'],
+    insight: 'Putting the installation steps in order showed me that a reliable server is mostly decided in planning, long before the operating system is installed.',
     gained: 'Laid out the criteria for choosing server hardware and an operating system, and described the installation process end to end.',
     steps: { label: 'Server installation process, as described in Progress Assessment 3', items: ['Assemble & test hardware', 'Prepare install media, set BIOS/UEFI', 'Install the OS', 'Drivers & updates', 'Configure for its purpose', 'Test, monitor, secure'] }
   },
@@ -60,6 +63,7 @@ const MODULES = [
     n: 4, id: 'm4', icon: 'bi-diagram-3', title: 'Network Protocols and Services A',
     intro: 'The transport layer, with TCP at the centre: how it guarantees delivery and order, how it differs from UDP, and how a connection is set up.',
     topics: ['TCP as a reliable, connection-oriented protocol', 'Acknowledgments, timeouts and retransmission', 'TCP vs UDP and where each fits', 'The TCP three-way handshake'],
+    insight: 'The handshake and the ACK/retransmit loop finally explained to me why a download arrives complete, and why a video call would rather skip a packet than wait for it.',
     gained: 'Explained how TCP achieves reliable, ordered delivery, compared it with UDP for streaming, gaming and VoIP, and walked through the three-way handshake.',
     steps: { label: 'TCP three-way handshake, as described in Progress Assessment 4', items: ['Client → SYN', 'Server → SYN-ACK', 'Client → ACK', 'Connection established'] }
   },
@@ -67,6 +71,7 @@ const MODULES = [
     n: 5, id: 'm5', icon: 'bi-globe2', title: 'Network Protocols and Services B',
     intro: 'Two services every network depends on: DNS, which turns names into addresses, and DHCP, which hands out addresses automatically.',
     topics: ['DNS as a distributed database', 'Recursive resolvers and authoritative servers', 'Iterative querying: root → TLD → authoritative', 'DHCP leasing, pools, exclusions and reservations', 'Securing DHCP'],
+    insight: 'DNS and DHCP are the services I never noticed until this module. Now I can follow a name all the way to an address, and an address all the way back to its lease.',
     gained: 'Described the DNS resolution chain and caching, and explained DHCP leasing, server configuration and the security risks of unauthorized DHCP.',
     steps: { label: 'DNS resolution path, as described in Progress Assessment 1', items: ['Device asks recursive resolver', 'Root server', 'TLD server', 'Authoritative server', 'IP returned & cached'] }
   }
@@ -494,6 +499,9 @@ const OUTPUTS = [
     ]
   }
 ];
+
+/* Featured on the Home page (ids from OUTPUTS). */
+const FEATURED = ['a1', 'm4-pa4', 'm5-pa1'];
 
 /* -------------------------------------------------------------------------
    Skills — every skill points to the outputs that demonstrate it.

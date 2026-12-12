@@ -12,6 +12,29 @@
   const assessments = OUTPUTS.filter(o => o.type === 'assessment');
   const assignments = OUTPUTS.filter(o => o.type === 'assignment');
 
+  /* Source documents: one per original PDF, in course order */
+  const DOCS = [];
+  OUTPUTS.forEach(o => {
+    let d = DOCS.find(x => x.name === o.file.name);
+    if (!d) DOCS.push(d = { key: 'doc' + DOCS.length, name: o.file.name, file: o.file, outputs: [], kind: o.type });
+    d.outputs.push(o);
+  });
+  const docOf = o => DOCS.find(d => d.name === o.file.name);
+  const docLabel = d => d.kind === 'assignment' ? 'Assignment' : `Module ${d.outputs[0].module}`;
+  const docTitle = d => d.kind === 'assignment' ? d.outputs[0].title : modTitle(d.outputs[0].module);
+  const outCountLabel = n => `${n} ${n === 1 ? 'output' : 'outputs'}`;
+  const plain = h => String(h).replace(/<[^>]+>/g, '');
+  // Small "page" preview built from the first lines of the original text
+  const paperPreview = d => {
+    const first = d.outputs[0].submission[0];
+    const lines = [first.q, ...first.a].filter(Boolean).map(b => typeof b === 'string' ? plain(b) : b.list.map(plain).join(' ')).join(' ');
+    return `<div class="paper-mini" aria-hidden="true">
+      <p class="pm-name">${esc(d.name)}</p>
+      <p class="pm-h">${esc(d.outputs[0].label)}: ${esc(d.outputs[0].title)}</p>
+      <p class="pm-text">${esc(lines.slice(0, 420))}</p>
+    </div>`;
+  };
+
   /* ---------- Hero stats ---------- */
   $('#statPA').textContent = assessments.length;
   $('#statAsg').textContent = assignments.length;
@@ -91,6 +114,11 @@
                     <i class="bi bi-mortarboard" aria-hidden="true"></i>
                     <div><p class="gained-h mb-1">Knowledge gained</p><p class="mb-0">${esc(m.gained)}</p></div>
                   </div>
+                  ${m.insight ? `<figure class="insight mb-0">
+                    <i class="bi bi-quote" aria-hidden="true"></i>
+                    <blockquote class="mb-0"><p>${esc(m.insight)}</p></blockquote>
+                    <figcaption>My learning insight</figcaption>
+                  </figure>` : ''}
                 </div>
                 <div class="col-xl-5">
                   <h4 class="mod-h">Outputs in this module</h4>
@@ -101,6 +129,12 @@
                       <i class="bi bi-chevron-right" aria-hidden="true"></i>
                     </button>`).join('')}
                   </div>
+                  ${(() => { const d = docOf(outs.find(o => o.type === 'assessment') || outs[0]); return d ? `
+                  <h4 class="mod-h mt-4">Source document</h4>
+                  <button type="button" class="doc-tile" data-open-doc="${d.key}" aria-label="Open ${esc(d.name)} in the reader">
+                    ${paperPreview(d)}
+                    <span class="doc-tile-meta"><span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(d.name)}</span><small>${outCountLabel(d.outputs.length)} · Open in reader</small></span>
+                  </button>` : ''; })()}
                 </div>
               </div>
             </div>
@@ -171,6 +205,45 @@
       </ul>
     </div></article>`).join('');
 
+  /* ---------- Featured works (Home) ---------- */
+  $('#featuredGrid').innerHTML = FEATURED.map(byId).filter(Boolean).map(o => {
+    const m = MODULES.find(x => x.n === o.module);
+    const kind = o.type === 'assignment' ? 'Assignment' : `Module ${o.module} · ${o.label}`;
+    return `
+    <div class="col-md-4">
+      <article class="card feat-card h-100">
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="feat-icon"><i class="bi ${o.type === 'assignment' ? 'bi-journal-text' : m.icon}" aria-hidden="true"></i></span>
+            <p class="feat-kind mb-0">${esc(kind)}</p>
+          </div>
+          <h3 class="feat-title">${esc(o.title)}</h3>
+          <p class="feat-sum">${esc(o.summary)}</p>
+          <button type="button" class="btn btn-link feat-go mt-auto stretched-link" data-output="${o.id}">Read the work<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      </article>
+    </div>`;
+  }).join('');
+
+  /* ---------- Documents library ---------- */
+  $('#docGrid').innerHTML = DOCS.map(d => `
+    <div class="col-sm-6 col-lg-4">
+      <article class="card doc-card h-100">
+        <button type="button" class="doc-cover" data-open-doc="${d.key}" aria-label="Open ${esc(d.name)} in the reader">${paperPreview(d)}</button>
+        <div class="card-body d-flex flex-column">
+          <p class="doc-kind mb-1">${esc(docLabel(d))}</p>
+          <h3 class="doc-title">${esc(docTitle(d))}</h3>
+          <ul class="doc-outs list-unstyled">
+            ${d.outputs.map(o => `<li><i class="bi bi-dot" aria-hidden="true"></i>${esc(o.type === 'assignment' ? 'Assignment' : o.label.replace('Progress Assessment', 'PA'))} · ${esc(o.title)}</li>`).join('')}
+          </ul>
+          <div class="d-flex flex-wrap gap-2 mt-auto">
+            <button type="button" class="btn btn-primary btn-sm" data-open-doc="${d.key}"><i class="bi bi-book" aria-hidden="true"></i>Open in reader</button>
+            <a class="btn btn-outline-secondary btn-sm" href="${esc(docHref(d.file))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Original PDF<i class="bi bi-box-arrow-up-right ext" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </article>
+    </div>`).join('');
+
   /* ---------- Skills: one row per skill, with the outputs that show it ---------- */
   const evLabel = o => o.type === 'assignment' ? 'Assignment' : `M${o.module} · PA ${o.label.replace('Progress Assessment ', '')}`;
   $('#skillGrid').innerHTML = SKILLS.map((s, i) => {
@@ -237,8 +310,11 @@
       ${showSteps ? `<div class="modal-steps">${stepsHTML(m.steps)}</div>` : ''}
       <div class="orig-head">
         <p class="orig-tag"><i class="bi bi-file-earmark-text"></i> Original submission</p>
-        <a class="btn btn-sm btn-outline-secondary" href="${esc(docHref(o.file))}" target="_blank" rel="noopener">
-          <i class="bi bi-file-earmark-pdf"></i>Open original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn btn-sm btn-outline-primary" data-open-doc="${docOf(o).key}"><i class="bi bi-book"></i>Open full document</button>
+          <a class="btn btn-sm btn-outline-secondary" href="${esc(docHref(o.file))}" target="_blank" rel="noopener">
+            <i class="bi bi-file-earmark-pdf"></i>Original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
+        </div>
       </div>
       <div class="orig">
         ${o.submission.map(s => `${s.q ? `<p class="q">${esc(s.q)}</p>` : ''}${s.a.map(blockHTML).join('')}`).join('')}
@@ -264,6 +340,60 @@
     if (e.key === 'ArrowLeft' && current > 0) fillModal(current - 1);
     if (e.key === 'ArrowRight' && current < OUTPUTS.length - 1) fillModal(current + 1);
   });
+
+  /* ---------- Document reader (full-screen) ---------- */
+  const docModalEl = $('#docModal');
+  const docModal = new bootstrap.Modal(docModalEl);
+  let tocObserver = null;
+  const openDoc = (key, focusId) => {
+    const d = DOCS.find(x => x.key === key);
+    if (!d) return;
+    $('#docKicker').textContent = `${docLabel(d)} · ${outCountLabel(d.outputs.length)}`;
+    $('#docTitle').textContent = d.name;
+    $('#docPdf').href = docHref(d.file);
+    $('#docToc').innerHTML = d.outputs.map(o => `
+      <a class="list-group-item list-group-item-action" href="#r-${o.id}" data-reader-jump="${o.id}">
+        <small>${esc(o.label)}</small>${esc(o.title)}</a>`).join('');
+    $('#docPaper').innerHTML = `
+      <header class="paper-head">
+        <p class="paper-kicker">${esc(STUDENT.course)} · ${esc(docLabel(d))}</p>
+        <h2 class="paper-title">${esc(docTitle(d))}</h2>
+        <p class="paper-by">Submitted by ${esc(STUDENT.name)} · ${esc(STUDENT.section)}</p>
+      </header>
+      ${d.outputs.map(o => `
+      <section class="paper-sec" id="r-${o.id}" aria-labelledby="rh-${o.id}">
+        <p class="paper-label">${esc(o.label)}</p>
+        <h3 class="paper-h" id="rh-${o.id}">${esc(o.title)}</h3>
+        <div class="orig">${o.submission.map(sb => `${sb.q ? `<p class="q">${esc(sb.q)}</p>` : ''}${sb.a.map(blockHTML).join('')}`).join('')}</div>
+      </section>`).join('')}
+      <p class="fidelity">Text reproduced from <em>${esc(d.name)}</em> as submitted. Only line breaks and list numbering lost in the PDF were restored; wording is unchanged.</p>`;
+    const stage = $('#docStage');
+    stage.scrollTop = 0;
+    if (tocObserver) tocObserver.disconnect();
+    tocObserver = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        document.querySelectorAll('#docToc .list-group-item').forEach(a => a.classList.toggle('active', a.dataset.readerJump === en.target.id.slice(2)));
+      });
+    }, { root: stage, rootMargin: '0px 0px -70% 0px' });
+    document.querySelectorAll('#docPaper .paper-sec').forEach(sec => tocObserver.observe(sec));
+    const first = $('#docToc .list-group-item'); if (first) first.classList.add('active');
+    if (modalEl.classList.contains('show')) {
+      modalEl.addEventListener('hidden.bs.modal', () => docModal.show(), { once: true });
+      modal.hide();
+    } else docModal.show();
+    if (focusId) docModalEl.addEventListener('shown.bs.modal', () => { const t = document.getElementById('r-' + focusId); if (t) stage.scrollTop = t.offsetTop - 12; }, { once: true });
+  };
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-open-doc]');
+    if (t) { e.preventDefault(); openDoc(t.dataset.openDoc); return; }
+    const j = e.target.closest('[data-reader-jump]');
+    if (j) {
+      e.preventDefault(); e.stopPropagation();
+      const sec = document.getElementById('r-' + j.dataset.readerJump);
+      if (sec) { $('#docStage').scrollTo({ top: sec.offsetTop - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true }); }
+    }
+  }, true);
 
   /* ---------- Course card → open matching module ---------- */
   document.addEventListener('click', e => {
@@ -304,6 +434,11 @@
       document.title = `${pageName} · Kervie H. Haja · CS 412`;
     }
     const target = document.getElementById(id);
+    // a module link (#mod-m3) also selects that module's tab
+    if (target && target.classList.contains('tab-pane')) {
+      const tab = document.getElementById('tab-' + id.replace('mod-', ''));
+      if (tab) bootstrap.Tab.getOrCreateInstance(tab).show();
+    }
     if (target && target !== view) {
       // a spot inside the page (e.g. a module): bring it into view
       requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));

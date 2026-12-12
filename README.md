@@ -15,6 +15,15 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 - Learning modules: module list on the left (swipeable on phones) with a detail panel for the selected module.
 - Background: one interactive network animation behind every page (follows the pointer, adapts its colours to light and dark pages, pauses when the tab is hidden and respects "reduce motion").
 
+## Pages
+
+Home (portrait, logo, introduction, featured works) · About me · Course overview · Learning modules (topics, steps, knowledge gained, a personal learning insight and the source document for each module) · Progress assessments · Assignments · **Documents** (one card per original PDF, opening a full-screen reader with a table of contents) · Skills acquired · Learning reflection (academic journey timeline).
+
+- **Featured works:** edit `FEATURED` in `js/data.js` (output ids).
+- **Learning insights:** the `insight` line of each module in `js/data.js`. These were drafted from your submissions; rewrite them in your own words if you like.
+- **Portrait:** `assets/images/profile.webp` (transparent background works best).
+- **Original PDFs:** the "Original PDF" buttons link to Google Drive. Those files are currently private, so visitors will see a request-access page. Either share each file as "Anyone with the link can view", or copy the PDFs into `assets/documents/` with the names listed in `js/data.js` and set `USE_LOCAL_DOCS = true`.
+
 ## Theme (blue, black, white · light and dark modes)
 
 All colours live at the top of `css/style.css`:

@@ -4,10 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kervie H. Haja · CS 412 Operating Systems Portfolio</title>
-  <meta name="claude:search" content="A web-based academic portfolio for a CS 412 Operating Systems course. Visitors browse five course modules, open each progress assessment and the assignment to read the original submitted answers, and see skills and a learning reflection. Clean blue, black and white design with light and dark modes, a sidebar menu and an interactive network background; also called a student e-portfolio or course portfolio.">
+  <meta name="claude:search" content="A web-based academic portfolio for a CS 412 Operating Systems course. Visitors see a hero with the student's portrait and logo and featured works, then browse five course modules and a document library with a full-screen reader, open each progress assessment and the assignment to read the original submitted answers, and see skills and a learning reflection. Clean blue, black and white design with light and dark modes, a sidebar menu and an interactive network background; also called a student e-portfolio or course portfolio.">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-  <meta name="description" content="Academic portfolio of Kervie H. Haja (BSCS 4-1) for CS 412 – Operating Systems.">
+  <meta name="description" content="Academic portfolio of Kervie H. Haja (BSCS 4-1): five modules, sixteen progress assessments and one assignment from CS 412 – Operating Systems, shown as originally submitted.">
+  <meta name="author" content="Kervie H. Haja">
+  <link rel="canonical" href="https://kervie-cs412-portfolio.vercel.app/">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Kervie H. Haja · CS 412 Operating Systems Portfolio">
+  <meta property="og:description" content="Five modules, sixteen progress assessments and one assignment from CS 412 – Operating Systems.">
+  <meta property="og:url" content="https://kervie-cs412-portfolio.vercel.app/">
+  <meta property="og:image" content="https://kervie-cs412-portfolio.vercel.app/assets/images/logo-badge.png">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kervie H. Haja","description":"BS Computer Science student, section BSCS 4-1","url":"https://kervie-cs412-portfolio.vercel.app/","sameAs":["https://github.com/kerviehaja"]}</script>
 
   <!-- Bootstrap 5 + Bootstrap Icons + fonts (bundled locally in assets/vendor, so the site also works offline) -->
   <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css">
@@ -76,6 +87,7 @@
       <a class="nav-link" href="#modules"><i class="bi bi-collection"></i>Learning modules</a>
       <a class="nav-link" href="#assessments"><i class="bi bi-clipboard-check"></i>Progress assessments</a>
       <a class="nav-link" href="#assignments"><i class="bi bi-journal-text"></i>Assignments</a>
+      <a class="nav-link" href="#documents"><i class="bi bi-file-earmark-richtext"></i>Documents</a>
       <p class="sb-group">Growth</p>
       <a class="nav-link" href="#skills"><i class="bi bi-award"></i>Skills acquired</a>
       <a class="nav-link" href="#reflection"><i class="bi bi-chat-quote"></i>Learning reflection</a>
@@ -98,28 +110,51 @@
 
 <main id="main">
 
-<!-- ================= HERO ================= -->
-<header id="home" class="hero">
-  <div class="container-xl">
-    <div class="row align-items-center g-4 g-lg-5">
-      <div class="col-lg-9 col-xl-8">
-        <p class="hero-kicker">CS 412 – Operating Systems · BSCS 4-1</p>
-        <h1 class="hero-name">Kervie<br>H. Haja</h1>
-        <p class="hero-lead">This portfolio documents my learning journey in Operating Systems: from how an OS manages the CPU, through servers and their installation, to the protocols and services that keep a network running. Every answer shown here is my own submitted work.</p>
-        <div class="d-flex flex-wrap gap-3">
-          <a href="#modules" class="btn btn-primary btn-lg">Explore My Portfolio<i class="bi bi-arrow-right"></i></a>
-          <a href="#reflection" class="btn btn-outline-secondary btn-lg"><i class="bi bi-journal-richtext"></i>View My Academic Journey</a>
+<!-- ================= HOME: hero + featured works ================= -->
+<section id="home" class="home" aria-labelledby="heroName">
+  <div class="hero">
+    <div class="container-xl">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7 order-2 order-lg-1">
+          <ul class="hero-chips list-unstyled">
+            <li><i class="bi bi-cpu" aria-hidden="true"></i>CS 412 – Operating Systems</li>
+            <li><i class="bi bi-mortarboard" aria-hidden="true"></i>BSCS 4-1</li>
+          </ul>
+          <h1 class="hero-name" id="heroName">Kervie H. Haja</h1>
+          <p class="hero-lead">I'm a fourth-year Computer Science student, and this is my academic portfolio for Operating Systems. It holds every progress assessment and assignment I submitted for the course, shown exactly as I wrote them.</p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#modules" class="btn btn-primary btn-lg">Explore Portfolio<i class="bi bi-arrow-right"></i></a>
+            <a href="#reflection" class="btn btn-outline-secondary btn-lg"><i class="bi bi-signpost-2"></i>View Academic Journey</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt id="statModules">5</dt><dd>modules</dd></div>
+            <div><dt id="statPA">–</dt><dd>progress assessments</dd></div>
+            <div><dt id="statAsg">–</dt><dd>assignment</dd></div>
+          </dl>
         </div>
-        <dl class="hero-stats">
-          <div><dt id="statModules">5</dt><dd>modules</dd></div>
-          <div><dt id="statPA">–</dt><dd>progress assessments</dd></div>
-          <div><dt id="statAsg">–</dt><dd>assignment</dd></div>
-        </dl>
+        <div class="col-lg-5 order-1 order-lg-2">
+          <figure class="portrait mb-0">
+            <div class="portrait-frame">
+              <img class="portrait-img" src="assets/images/profile.webp" alt="Portrait of Kervie H. Haja" width="640" height="751" fetchpriority="high">
+              <img class="portrait-logo" src="assets/images/logo-badge.webp" alt="Kervie H. Haja logo" width="520" height="532">
+            </div>
+            <figcaption class="portrait-cap"><span>Kervie H. Haja</span><span>BS Computer Science</span></figcaption>
+          </figure>
+        </div>
       </div>
-
     </div>
   </div>
-</header>
+
+  <div class="featured">
+    <div class="container-xl">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+        <h2 class="sec-title sec-title-sm mb-0">Featured works</h2>
+        <a class="link-more" href="#documents">All documents<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="row g-3" id="featuredGrid"><!-- filled by script.js --></div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= ABOUT ================= -->
 <section id="about" class="band band-ice">
@@ -129,8 +164,8 @@
         <h2 class="sec-title">About me</h2>
         <p class="lead-ink">I'm <strong>Kervie H. Haja</strong>, a fourth-year student in the Bachelor of Science in Computer Science program, section BSCS 4-1.</p>
         <!-- EDIT: add a sentence or two in your own words about what draws you to computing. -->
-        <p>CS 412 – Operating Systems asked me to look underneath the applications I use every day: how the operating system shares one CPU among many programs, what a server needs in order to serve, and how devices find and talk to each other on a network.</p>
-        <p>I built this portfolio to keep a clear record of that work. It collects my progress assessments and assignment for the course, organized by module, so my instructor and anyone else can see what I studied and how I explained it.</p>
+        <p>I like understanding what happens underneath the applications I use every day, and this course gave me the vocabulary for it. I built this portfolio so that my instructor, and anyone else who is interested, can see what I studied and how I explained it in my own words.</p>
+        <p>One rule guided how I answered: stay with the source material. When a question went further than the module did, I wrote about what the module covered and said so plainly, instead of filling the gap with something I could not support.</p>
         <div class="row g-3 mt-2 facts-row">
           <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-mortarboard" aria-hidden="true"></i>Program</p><p class="fact-v">BS Computer Science</p></div></div></div>
           <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-calendar3" aria-hidden="true"></i>Year &amp; section</p><p class="fact-v">4th year · BSCS 4-1</p></div></div></div>
@@ -147,7 +182,7 @@
     <div class="row g-4 mb-4">
       <div class="col-lg-5"><h2 class="sec-title">Course overview</h2></div>
       <div class="col-lg-7">
-        <p>CS 412 moves from the operating system itself to the servers it runs on and the network services those servers provide. The course is organized into five modules. Here you can open each module, read my progress assessments in full, and see the skills each one demonstrates.</p>
+        <p>The course runs in three stages: the operating system itself, then the servers it runs on, then the protocols and services that connect them. Each card below is one module and opens its full page.</p>
       </div>
     </div>
     <div class="row g-3" id="courseCards"><!-- filled by script.js --></div>
@@ -179,6 +214,14 @@
   <div class="container-xl">
     <h2 class="sec-title">Assignments</h2>
     <div id="asgList"><!-- filled by script.js --></div>
+  </div>
+</section>
+
+<!-- ================= DOCUMENTS ================= -->
+<section id="documents" class="band band-ice">
+  <div class="container-xl">
+    <h2 class="sec-title">Documents</h2>
+    <div class="row g-3 g-lg-4" id="docGrid"><!-- filled by script.js --></div>
   </div>
 </section>
 
@@ -285,6 +328,29 @@
         <button type="button" class="btn btn-outline-secondary" id="prevOutput"><i class="bi bi-chevron-left"></i>Previous</button>
         <span class="modal-count" id="outputCount" aria-live="polite"></span>
         <button type="button" class="btn btn-outline-secondary" id="nextOutput">Next<i class="bi bi-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= DOCUMENT READER (modal) ================= -->
+<div class="modal fade" id="docModal" tabindex="-1" aria-labelledby="docTitle" aria-hidden="true">
+  <div class="modal-dialog modal-fullscreen">
+    <div class="modal-content">
+      <div class="modal-header reader-head">
+        <span class="doc-glyph" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
+        <div class="min-w-0 me-auto">
+          <p class="modal-kicker" id="docKicker"></p>
+          <h3 class="modal-title text-truncate" id="docTitle"></h3>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary d-none d-sm-inline-flex" id="docPdf" href="#" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>Original PDF</a>
+        <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close reader"></button>
+      </div>
+      <div class="modal-body p-0">
+        <div class="reader">
+          <nav class="reader-toc" aria-label="In this document"><p class="reader-toc-h">In this document</p><div class="list-group list-group-flush" id="docToc"></div></nav>
+          <div class="reader-stage" id="docStage" tabindex="0"><div class="paper" id="docPaper"></div></div>
+        </div>
       </div>
     </div>
   </div>
