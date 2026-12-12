@@ -16,14 +16,28 @@ A static, responsive portfolio site (HTML + Bootstrap 5 + Bootstrap Icons + vani
 - Learning modules: module list on the left (swipeable on phones) with a detail panel for the selected module.
 - Background: one interactive network animation behind every page (follows the pointer, adapts its colours to light and dark pages, pauses when the tab is hidden and respects "reduce motion").
 
-## Pages
+## Pages and what each is for
 
-Home (portrait, logo, introduction, featured works) · About me · Course overview · Learning modules (topics, steps, knowledge gained, a personal learning insight and the source document for each module) · Progress assessments · Assignments · **Documents** (one card per original PDF, opening a full-screen reader with a table of contents) · Skills acquired · Learning reflection (academic journey timeline).
+| Page | Purpose |
+|---|---|
+| Home | What this portfolio is, at a glance; featured submissions |
+| About me | Who I am, how I answered, and how to read the portfolio (original submissions vs. portfolio notes vs. original files) |
+| Course overview | How the course is structured: five modules in three stages |
+| Learning modules | What each module taught: topics, steps, what I can now explain, my insight, its progress assessments and original file |
+| Progress assessments | Each of the 16 progress assessments on its own card, with a page preview |
+| Assignments | The assignment, what it asked, and a page preview |
+| Documents | The 6 original PDF files, with every submission inside each file listed separately |
+| Skills acquired | Each skill with the submissions that show it |
+| Learning reflection | My journey through the three stages, two moments that shaped my work, what I'm taking forward, key takeaways |
 
-- **Featured works:** edit `FEATURED` in `js/data.js` (output ids).
-- **Learning insights:** the `insight` line of each module in `js/data.js`. These were drafted from your submissions; rewrite them in your own words if you like.
-- **Portrait:** `assets/images/profile.webp` (transparent background works best).
-- **Original PDFs:** the "Original PDF" buttons link to Google Drive. Those files are currently private, so visitors will see a request-access page. Either share each file as "Anyone with the link can view", or copy the PDFs into `assets/documents/` with the names listed in `js/data.js` and set `USE_LOCAL_DOCS = true`.
+Every submission opens in one full-screen **submission viewer**: portfolio note (labelled), original text, original file, Previous/Next, and a list of all 17 submissions (a picker on phones).
+
+Terms: *submission* = one progress assessment or the assignment; *original file* = the PDF it came from (one PDF can hold several submissions).
+
+- **Featured submissions:** edit `FEATURED` in `js/data.js`.
+- **Course stages:** edit `STAGES` in `js/data.js`.
+- **Learning insights** (`insight` in `js/data.js`) and the **reflection** (in `index.html`, marked `EDIT`) were drafted from your submissions; rewrite them in your own words if you like.
+- **Original PDFs:** the "Original PDF" and "Download" buttons point to Google Drive. Those files are private, so visitors see a request-access page. Share each file as "Anyone with the link can view", or copy the PDFs into `assets/documents/` and set `USE_LOCAL_DOCS = true`.
 
 ## Spacing and layout
 

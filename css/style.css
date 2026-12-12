@@ -482,7 +482,7 @@ main .view { position: relative; z-index: 1; min-height: 100vh; display: flex; f
    ASSIGNMENTS
    ========================================================================= */
 .asg-card { background: var(--surface); border-radius: var(--radius-lg); }
-.asg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; padding: 32px; }
+.asg { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--sp-40); align-items: start; }
 @media (max-width: 767.98px) { .asg { grid-template-columns: minmax(0, 1fr); padding: 22px; gap: 18px; } }
 .asg h3 { font-size: 1.6rem; line-height: 1.15; }
 .pa-meta { font-size: .82rem; color: var(--accent-text); font-weight: 600; }
@@ -618,7 +618,7 @@ main .view { position: relative; z-index: 1; min-height: 100vh; display: flex; f
 /* =========================================================================
    DOCUMENT READER (full-screen modal)
    ========================================================================= */
-#docModal .modal-content { background: var(--bg); }
+#viewer .modal-content { background: var(--bg); }
 .reader-head { align-items: center; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--border); }
 .reader-head .modal-kicker { margin-bottom: 2px; }
 .reader-head .modal-title { font-size: 1.15rem; }
@@ -641,18 +641,13 @@ main .view { position: relative; z-index: 1; min-height: 100vh; display: flex; f
 .paper-label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 4px; }
 .paper-h { font-size: 1.3rem; margin-bottom: 16px; }
 @media (max-width: 991.98px) {
-  .reader { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
-  .reader-toc { border-right: 0; border-bottom: 1px solid var(--border); padding: 10px 12px; overflow-x: auto; overflow-y: hidden; }
-  .reader-toc-h { display: none; }
-  .reader-toc { scrollbar-width: none; }
-  .reader-toc .list-group { flex-direction: row; flex-wrap: nowrap; gap: 6px; width: max-content; }
-  .reader-toc .list-group-item { flex: none; width: auto; white-space: nowrap; margin: 0; padding: 8px 12px; border: 1px solid var(--border) !important; }
-  .reader-toc .list-group-item small { display: none; }
+  .reader { grid-template-columns: minmax(0, 1fr); }
+  .reader-toc { display: none; }
   .paper { padding: 32px 24px; }
   .reader-stage { padding: 18px 12px 40px; }
 }
-#docModal .modal-body { overflow: hidden; display: flex; }
-#docModal .reader { flex: 1 1 auto; min-height: 0; height: auto; width: 100%; }
+#viewer .modal-body { overflow: hidden; display: flex; }
+#viewer .reader { flex: 1 1 auto; min-height: 0; height: auto; width: 100%; }
 
 .doc-card .btn { white-space: nowrap; }
 .doc-card .card-body .d-flex.gap-2 > * { flex: 1 1 auto; justify-content: center; }
@@ -898,7 +893,6 @@ main .container-xl { max-width: calc(var(--content-max) + 2 * var(--gutter)); pa
 .skill-stats { margin-bottom: var(--sp-32) !important; }
 
 /* Reading width inside the viewers */
-#outputModal .modal-body > * { max-width: 760px; margin-left: auto; margin-right: auto; }
 .paper { max-width: calc(var(--read-w) + 2 * 56px); }
 
 /* About: facts as one list card at every width (fits the reading column) */
@@ -916,3 +910,92 @@ main .container-xl { max-width: calc(var(--content-max) + 2 * var(--gutter)); pa
 @media (max-width: 1199.98px) {
   #paFilters { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 6px; scroll-padding-inline: var(--gutter); width: calc(100% + 2 * var(--gutter)); }
 }
+
+/* =========================================================================
+   CONTENT STRUCTURE (audit pass)
+   ========================================================================= */
+.sub-title { font-size: 1.2rem; font-weight: 700; margin: var(--sp-48) 0 var(--sp-16); }
+
+/* About: how to read this portfolio */
+.guide { height: 100%; padding: var(--sp-16) var(--sp-16) var(--sp-16) 0; border-top: 2px solid var(--accent); }
+.guide > i { font-size: 1.25rem; color: var(--accent-text); }
+.guide-h { font-weight: 700; color: var(--heading); margin: var(--sp-8) 0 var(--sp-4); }
+.guide-t { font-size: .92rem; color: var(--muted); margin: 0; text-align: left; hyphens: manual; }
+
+/* Course overview: stages with module rows */
+.stage-head { margin-bottom: var(--sp-16); padding-top: var(--sp-16); border-top: 2px solid var(--accent); }
+.stage-no { font-size: .8rem; font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 var(--sp-4); }
+.stage-title { font-size: 1.3rem; margin: 0 0 var(--sp-8); }
+.stage-text { font-size: .94rem; color: var(--muted); margin: 0; text-align: left; hyphens: manual; min-height: 3.2em; }
+.course-card .card-body { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--sp-16); align-items: center; padding: var(--sp-16) var(--card-pad); }
+.course-card .num { font-size: 2rem; width: 34px; text-align: center; }
+.cc-mod { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); }
+.course-card .card-title { margin: 2px 0 var(--sp-4) !important; font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; color: var(--heading); line-height: 1.25; }
+.cc-meta { display: block; font-size: .85rem; color: var(--muted); }
+.cc-go { color: var(--accent-text); font-size: 1.15rem; transition: transform .18s ease; }
+@media (hover: hover) { .course-card:hover .cc-go { transform: translateX(3px); } }
+@media (max-width: 991.98px) { .stage + .stage { margin-top: var(--sp-8); } .stage-text { min-height: 0; } }
+
+/* Learning modules: original file line */
+.file-line { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--sp-16); background: var(--surface-2); }
+.file-name { font-weight: 600; color: var(--heading); margin: 0 0 var(--sp-4); display: flex; gap: var(--sp-8); align-items: center; }
+.file-name i { color: var(--accent-text); }
+.file-note { font-size: .86rem; color: var(--muted); margin: 0 0 var(--sp-12); text-align: left; }
+
+/* Progress assessments: page preview + clear actions */
+.pa-cover { display: block; width: 100%; border: 0; border-bottom: 1px solid var(--border); padding: var(--sp-16) var(--card-pad) 0; background: var(--surface-blue); cursor: pointer; }
+.pa-cover .paper-mini { height: 112px; border-radius: 6px 6px 0 0; padding: 12px 14px 0; }
+.pa-cover .pm-text { font-size: .6rem; }
+.btn-icon-sq { width: 44px; min-height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.pa-foot .btn-outline-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* Assignments: content + page preview */
+.asg-cover { border: 0; padding: var(--sp-16) var(--sp-16) 0; background: var(--surface-blue); border-radius: var(--radius); cursor: pointer; align-self: stretch; }
+.paper-tall { height: 300px; }
+.paper-tall .pm-text { font-size: .7rem; }
+@media (max-width: 767.98px) { .asg-cover { order: -1; } .paper-tall { height: 160px; } }
+
+/* Documents: original files with each submission listed */
+.doc-card .doc-glyph { width: 44px; height: 44px; }
+.doc-items .list-group-item { padding: var(--sp-12) var(--sp-16); }
+.doc-item-label { flex: none; min-width: 52px; font-size: .78rem; font-weight: 700; color: var(--accent-text); }
+.doc-item-title { font-weight: 500; color: var(--heading); }
+.doc-items .btn { min-height: 36px; min-width: 64px; }
+@media (max-width: 1199.98px) { .doc-items .btn { min-height: 40px; } }
+
+/* Reflection */
+.refl-intro { max-width: var(--read-w); }
+.refl-intro + .sub-title { margin-top: var(--sp-40); }
+.moment { background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.moment .card-body { padding: var(--card-pad); }
+.moment p:not(.journey-tag) { font-size: .95rem; text-align: left; hyphens: manual; }
+.refl-ahead { max-width: var(--read-w); }
+.journey-title { font-size: 1.2rem; }
+
+/* Submission viewer */
+.reader-toc { padding: var(--sp-16) var(--sp-12) var(--sp-24); }
+.toc-group { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: var(--sp-16) var(--sp-12) var(--sp-4); }
+.toc-group:first-child { margin-top: 0; }
+.reader-toc .list-group-item { padding: 8px 12px; font-size: .9rem; }
+.reader-pick { max-width: calc(var(--read-w) + 2 * 56px); margin: 0 auto var(--sp-12); }
+@media (min-width: 992px) { .reader-pick { display: none; } }
+.paper-file { font-size: .85rem; color: var(--muted); margin: var(--sp-8) 0 0; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
+.paper-file i { color: var(--accent-text); }
+.paper-file span { color: var(--muted); }
+.paper .note-box { margin: 0 0 var(--sp-24); }
+.paper .note-box summary { cursor: pointer; list-style: none; margin: 0; }
+.paper .note-box summary::-webkit-details-marker { display: none; }
+.paper .note-box summary::after { content: "\F282"; font-family: bootstrap-icons; margin-left: auto; transition: transform .2s ease; }
+.paper .note-box[open] summary { margin-bottom: var(--sp-12); }
+.paper .note-box[open] summary::after { transform: rotate(180deg); }
+.paper .orig-tag { margin: 0 0 var(--sp-16); }
+.paper .cao { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 767.98px) { .paper .cao { grid-template-columns: minmax(0, 1fr); } }
+.reader-foot { justify-content: space-between; padding: var(--sp-12) var(--gutter); border-top: 1px solid var(--border); background: var(--surface); }
+.reader-foot .btn { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+#viewer .modal-content { display: flex; flex-direction: column; }
+@media (max-width: 1199.98px) { .file-line .btn { min-height: 44px; } }
+.doc-card .doc-actions .btn:first-child { grid-column: auto; }
+.asg-cover { display: flex; flex-direction: column; }
+.asg-cover .paper-tall { flex: 1 1 auto; height: auto; min-height: 260px; border-radius: 6px 6px 0 0; }
+@media (max-width: 767.98px) { .asg-cover .paper-tall { min-height: 0; height: 160px; } }

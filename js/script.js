@@ -1,12 +1,17 @@
 /* =========================================================================
    CS 412 Portfolio · rendering + interactions
-   Reads content from js/data.js (STUDENT, SOCIAL, MODULES, OUTPUTS, SKILLS).
+   Reads content from js/data.js (STUDENT, SOCIAL, MODULES, STAGES, OUTPUTS, SKILLS, FEATURED).
+
+   Terms used on the page:
+     submission     = one progress assessment or the assignment (an entry in OUTPUTS)
+     original file  = the PDF a submission comes from (one PDF can hold several submissions)
    ========================================================================= */
 {
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const byId = id => OUTPUTS.find(o => o.id === id);
-  const modTitle = n => (MODULES.find(m => m.n === n) || {}).title || '';
+  const modOf = n => MODULES.find(m => m.n === n);
+  const modTitle = n => (modOf(n) || {}).title || '';
   const docHref = f => (USE_LOCAL_DOCS ? f.local : f.drive);
   // Direct download: the local copy, or Drive's download endpoint for the same file
   const dlHref = f => {
@@ -14,68 +19,86 @@
     const m = /\/d\/([^/]+)/.exec(f.drive);
     return m ? `https://drive.google.com/uc?export=download&id=${m[1]}` : f.drive;
   };
+  const dlAttrs = () => USE_LOCAL_DOCS ? 'download' : 'target="_blank" rel="noopener"';
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const plain = h => String(h).replace(/<[^>]+>/g, '');
 
   const assessments = OUTPUTS.filter(o => o.type === 'assessment');
   const assignments = OUTPUTS.filter(o => o.type === 'assignment');
+  const pasOf = n => assessments.filter(o => o.module === n);
+  const shortLabel = o => o.type === 'assignment' ? 'Assignment' : o.label.replace('Progress Assessment', 'PA');
+  const kindLabel = o => o.type === 'assignment' ? 'Assignment' : `Module ${o.module} · ${o.label}`;
 
-  /* Source documents: one per original PDF, in course order */
-  const DOCS = [];
+  /* Original files (one per PDF), in course order */
+  const FILES = [];
   OUTPUTS.forEach(o => {
-    let d = DOCS.find(x => x.name === o.file.name);
-    if (!d) DOCS.push(d = { key: 'doc' + DOCS.length, name: o.file.name, file: o.file, outputs: [], kind: o.type });
-    d.outputs.push(o);
+    let f = FILES.find(x => x.name === o.file.name);
+    if (!f) FILES.push(f = { name: o.file.name, file: o.file, items: [], kind: o.type, module: o.module });
+    f.items.push(o);
   });
-  const docOf = o => DOCS.find(d => d.name === o.file.name);
-  const docLabel = d => d.kind === 'assignment' ? 'Assignment' : `Module ${d.outputs[0].module}`;
-  const docTitle = d => d.kind === 'assignment' ? d.outputs[0].title : modTitle(d.outputs[0].module);
-  const outCountLabel = n => `${n} ${n === 1 ? 'output' : 'outputs'}`;
-  const plain = h => String(h).replace(/<[^>]+>/g, '');
-  // Small "page" preview built from the first lines of the original text
-  const paperPreview = d => {
-    const first = d.outputs[0].submission[0];
-    const lines = [first.q, ...first.a].filter(Boolean).map(b => typeof b === 'string' ? plain(b) : b.list.map(plain).join(' ')).join(' ');
-    return `<div class="paper-mini" aria-hidden="true">
-      <p class="pm-name">${esc(d.name)}</p>
-      <p class="pm-h">${esc(d.outputs[0].label)}: ${esc(d.outputs[0].title)}</p>
-      <p class="pm-text">${esc(lines.slice(0, 420))}</p>
+  const fileOf = o => FILES.find(f => f.name === o.file.name);
+
+  /* Page-style preview of ONE submission, built from its original text */
+  const preview = (o, cls = '') => {
+    const first = o.submission[0];
+    const text = [first.q, ...first.a].filter(Boolean).map(b => typeof b === 'string' ? plain(b) : b.list.map(plain).join(' ')).join(' ');
+    return `<div class="paper-mini ${cls}" aria-hidden="true">
+      <p class="pm-name">${esc(o.file.name)}</p>
+      <p class="pm-h">${esc(o.label)}: ${esc(o.title)}</p>
+      <p class="pm-text">${esc(text.slice(0, 360))}</p>
     </div>`;
   };
+  const fileActions = (f, size = '') => `
+    <a class="btn btn-outline-secondary ${size}" href="${esc(docHref(f))}" target="_blank" rel="noopener" aria-label="Open the original PDF, ${esc(f.name)} (new tab)"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Original PDF</a>
+    <a class="btn btn-outline-secondary ${size}" href="${esc(dlHref(f))}" ${dlAttrs()} aria-label="Download ${esc(f.name)}"><i class="bi bi-download" aria-hidden="true"></i>Download</a>`;
 
-  /* ---------- Hero stats ---------- */
+  /* ---------- Home: stats ---------- */
   $('#statPA').textContent = assessments.length;
   $('#statAsg').textContent = assignments.length;
   $('#year').textContent = new Date().getFullYear();
 
-  /* ---------- Social links (desktop header) ---------- */
+  /* ---------- Social links ---------- */
   const socialHTML = SOCIAL.map(x => `
     <a class="btn btn-chrome btn-icon social-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.name)}" title="${esc(x.name)}">
       <i class="bi ${esc(x.icon)}" aria-hidden="true"></i>
     </a>`).join('');
-  $('#socialLinks').innerHTML = socialHTML;   // desktop header
-  $('#footSocial').innerHTML = socialHTML;    // footer (phones / tablets)
+  $('#socialLinks').innerHTML = socialHTML;
+  $('#footSocial').innerHTML = socialHTML;
 
-  /* ---------- Course overview cards ---------- */
-  $('#courseCards').innerHTML = MODULES.map(m => `
-    <div class="col-sm-6 col-lg">
-      <a class="card course-card h-100 text-decoration-none" href="#mod-${m.id}" data-open-module="${m.id}">
-        <div class="card-body d-flex flex-column">
-          <div class="d-flex justify-content-between align-items-start">
-            <span class="num">${m.n}</span><i class="bi ${m.icon} fs-4" aria-hidden="true"></i>
+  /* ---------- Course overview: three stages, each with its modules ---------- */
+  $('#courseStages').innerHTML = STAGES.map(st => `
+    <section class="col-lg-4 stage" aria-labelledby="stage-${st.n}">
+      <div class="stage-head">
+        <p class="stage-no">Stage ${st.n}</p>
+        <h3 class="stage-title" id="stage-${st.n}">${esc(st.title)}</h3>
+        <p class="stage-text">${esc(st.text)}</p>
+      </div>
+      <div class="d-grid gap-3">
+        ${st.modules.map(n => { const m = modOf(n); const pa = pasOf(n).length; const asg = assignments.filter(o => o.module === n).length; return `
+        <a class="card course-card text-decoration-none" href="#mod-${m.id}" data-open-module="${m.id}">
+          <div class="card-body">
+            <span class="num" aria-hidden="true">${m.n}</span>
+            <span class="cc-text">
+              <span class="cc-mod">Module ${m.n}</span>
+              <span class="card-title d-block">${esc(m.title)}</span>
+              <span class="cc-meta">${plural(pa, 'progress assessment', 'progress assessments')}${asg ? ` · ${plural(asg, 'related assignment', 'related assignments')}` : ''}</span>
+            </span>
+            <i class="bi bi-arrow-right cc-go" aria-hidden="true"></i>
           </div>
-          <h3 class="card-title">${esc(m.title)}</h3>
-          <p class="card-text"><span class="badge rounded-pill text-bg-secondary-soft">${OUTPUTS.filter(o => o.module === m.n && o.type === 'assessment').length} progress assessments</span></p>
-          <span class="go mt-auto">Open module <i class="bi bi-arrow-right"></i></span>
-        </div>
-      </a>
-    </div>`).join('');
+        </a>`; }).join('')}
+      </div>
+    </section>`).join('');
 
-  /* ---------- Module accordion ---------- */
+  /* ---------- Learning modules ---------- */
   const stepsHTML = s => s ? `
     <ol class="steps">${s.items.map(i => `<li>${esc(i)}</li>`).join('')}</ol>
     <p class="steps-cap">${esc(s.label)}</p>` : '';
+  const subRow = o => `
+    <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3" data-output="${o.id}">
+      <span><small class="d-block text-body-secondary">${esc(o.label)}</small>${esc(o.title)}</span>
+      <i class="bi bi-chevron-right" aria-hidden="true"></i>
+    </button>`;
 
-  // Module explorer: module list (Bootstrap nav-pills) + detail panel (tab-content)
-  const outCount = n => OUTPUTS.filter(o => o.module === n).length;
   $('#moduleExplorer').innerHTML = `
     <div class="col-lg-4 col-xl-3">
       <div class="nav nav-pills flex-lg-column module-nav" role="tablist" aria-label="Modules" aria-orientation="vertical">
@@ -83,14 +106,16 @@
         <button class="nav-link${i ? '' : ' active'}" id="tab-${m.id}" data-bs-toggle="pill" data-bs-target="#mod-${m.id}" type="button" role="tab" aria-controls="mod-${m.id}" aria-selected="${i ? 'false' : 'true'}">
           <span class="mn-num">${String(m.n).padStart(2, '0')}</span>
           <span class="mn-text"><small>Module ${m.n}</small>${esc(m.title)}</span>
-          <span class="badge rounded-pill mn-count">${outCount(m.n)}</span>
+          <span class="badge rounded-pill mn-count" title="${plural(pasOf(m.n).length, 'progress assessment', 'progress assessments')}">${pasOf(m.n).length}</span>
         </button>`).join('')}
       </div>
     </div>
     <div class="col-lg-8 col-xl-9">
       <div class="tab-content">
         ${MODULES.map((m, i) => {
-          const outs = OUTPUTS.filter(o => o.module === m.n);
+          const pas = pasOf(m.n);
+          const asg = assignments.filter(o => o.module === m.n);
+          const f = pas[0] ? fileOf(pas[0]) : null;
           return `
         <div class="tab-pane fade${i ? '' : ' show active'}" id="mod-${m.id}" role="tabpanel" aria-labelledby="tab-${m.id}" tabindex="0">
           <article class="card module-card">
@@ -104,7 +129,7 @@
               </div>
               <p class="module-intro">${esc(m.intro)}</p>
               <div class="module-stats">
-                <div><span class="n">${outs.length}</span><span class="l">outputs</span></div>
+                <div><span class="n">${pas.length}</span><span class="l">${pas.length === 1 ? 'progress assessment' : 'progress assessments'}</span></div>
                 <div><span class="n">${m.topics.length}</span><span class="l">topics</span></div>
               </div>
             </header>
@@ -118,7 +143,7 @@
                   ${m.steps ? `<h4 class="mod-h">At a glance</h4>${stepsHTML(m.steps)}` : ''}
                   <div class="gained-box">
                     <i class="bi bi-mortarboard" aria-hidden="true"></i>
-                    <div><p class="gained-h mb-1">Knowledge gained</p><p class="mb-0">${esc(m.gained)}</p></div>
+                    <div><p class="gained-h mb-1">What I can now explain</p><p class="mb-0">${esc(m.gained)}</p></div>
                   </div>
                   ${m.insight ? `<figure class="insight mb-0">
                     <i class="bi bi-quote" aria-hidden="true"></i>
@@ -127,20 +152,16 @@
                   </figure>` : ''}
                 </div>
                 <div class="col-xl-5">
-                  <h4 class="mod-h">Outputs in this module</h4>
-                  <div class="list-group out-list">
-                    ${outs.map(o => `
-                    <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3" data-output="${o.id}">
-                      <span><small class="d-block text-body-secondary">${esc(o.label)}</small>${esc(o.title)}</span>
-                      <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                    </button>`).join('')}
-                  </div>
-                  ${(() => { const d = docOf(outs.find(o => o.type === 'assessment') || outs[0]); return d ? `
-                  <h4 class="mod-h mt-4">Source document</h4>
-                  <button type="button" class="doc-tile" data-open-doc="${d.key}" aria-label="Open ${esc(d.name)} in the reader">
-                    ${paperPreview(d)}
-                    <span class="doc-tile-meta"><span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(d.name)}</span><small>${outCountLabel(d.outputs.length)} · Open in reader</small></span>
-                  </button>` : ''; })()}
+                  <h4 class="mod-h">Progress assessments</h4>
+                  <div class="list-group out-list">${pas.map(subRow).join('')}</div>
+                  ${asg.length ? `<h4 class="mod-h mt-4">Related assignment</h4><div class="list-group out-list">${asg.map(subRow).join('')}</div>` : ''}
+                  ${f ? `
+                  <h4 class="mod-h mt-4">Original file</h4>
+                  <div class="file-line">
+                    <p class="file-name"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>${esc(f.name)}</p>
+                    <p class="file-note">Holds ${plural(f.items.length, 'submission', 'submissions')} from this module.</p>
+                    <div class="d-flex flex-wrap gap-2">${fileActions(f.file, 'btn-sm')}</div>
+                  </div>` : ''}
                 </div>
               </div>
             </div>
@@ -150,17 +171,16 @@
       </div>
     </div>`;
 
-  /* ---------- Assessment grid + filters ---------- */
+  /* ---------- Progress assessments: one card per submission ---------- */
   const filters = [{ v: 'all', t: 'All modules', c: assessments.length },
-    ...MODULES.map(m => ({ v: String(m.n), t: `Module ${m.n}`, c: assessments.filter(o => o.module === m.n).length }))];
+    ...MODULES.map(m => ({ v: String(m.n), t: `Module ${m.n}`, c: pasOf(m.n).length }))];
   $('#paFilters').innerHTML = filters.map((f, i) =>
     `<button type="button" class="btn btn-outline-secondary rounded-pill filter-btn${i === 0 ? ' active' : ''}" data-filter="${f.v}" aria-pressed="${i === 0}">${f.t}<span class="badge rounded-pill ms-2">${f.c}</span></button>`).join('');
 
   const renderPA = f => {
     const list = assessments.filter(o => f === 'all' || String(o.module) === f);
     $('#paGrid').innerHTML = list.map(o => {
-      const m = MODULES.find(x => x.n === o.module);
-      const num = o.label.replace('Progress Assessment ', '');
+      const m = modOf(o.module);
       return `
       <div class="col-md-6 col-wide-3">
         <article class="card pa-card h-100">
@@ -170,14 +190,16 @@
               <p class="pa-mod mb-0">Module ${o.module}</p>
               <p class="pa-modname mb-0">${esc(m.title)}</p>
             </div>
-            <span class="badge rounded-pill pa-num" title="${esc(o.label)}">PA ${esc(num)}</span>
+            <span class="badge rounded-pill pa-num" title="${esc(o.label)}">${esc(shortLabel(o))}</span>
           </div>
+          <button type="button" class="pa-cover" data-output="${o.id}" tabindex="-1" aria-hidden="true">${preview(o)}</button>
           <div class="card-body">
             <h3 class="card-title pa-title">${esc(o.title)}</h3>
             <p class="card-text pa-sum">${esc(o.summary)}</p>
           </div>
-          <div class="card-footer pa-foot">
-            <button type="button" class="btn btn-outline-primary w-100 stretched-link" data-output="${o.id}" aria-label="Read submission: ${esc(o.title)}">Read submission<i class="bi bi-arrow-right"></i></button>
+          <div class="card-footer pa-foot d-flex gap-2">
+            <button type="button" class="btn btn-outline-primary flex-grow-1" data-output="${o.id}" aria-label="Read submission: ${esc(o.title)}">Read submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="btn btn-outline-secondary btn-icon-sq" href="${esc(docHref(o.file))}" target="_blank" rel="noopener" aria-label="Original PDF for ${esc(o.title)} (new tab)" title="Original PDF"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i></a>
           </div>
         </article>
       </div>`;
@@ -195,64 +217,73 @@
   /* ---------- Assignments ---------- */
   $('#asgList').innerHTML = assignments.map(o => `
     <article class="card asg-card"><div class="card-body asg">
-      <div>
+      <div class="min-w-0">
         <p class="pa-meta mb-1">${esc(o.label)} · ${esc(o.topic || '')}</p>
         <h3>${esc(o.title)}</h3>
         <p>${esc(o.summary)}</p>
-        <div class="d-flex flex-wrap gap-2 mt-3">
-          <button type="button" class="btn btn-primary" data-output="${o.id}">Read the submission<i class="bi bi-arrow-right"></i></button>
-          <a class="btn btn-outline-secondary" href="${esc(docHref(o.file))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i>Original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
+        <h4 class="mod-h mt-4">What it asked</h4>
+        <ul class="list-group list-group-flush q-list">
+          <li class="list-group-item"><strong>The “Invisible Manager” concept.</strong> How the OS makes several programs appear to run at once, and what happens without it.</li>
+          <li class="list-group-item"><strong>Defining the boundary.</strong> Where hardware ends and the OS begins, and why programs need an OS to be portable.</li>
+          <li class="list-group-item"><strong>Resource competition.</strong> Two print jobs, one printer: who goes first, and by what criteria.</li>
+        </ul>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <button type="button" class="btn btn-primary" data-output="${o.id}">Read submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          ${fileActions(o.file)}
         </div>
       </div>
-      <ul class="list-group list-group-flush q-list">
-        <li class="list-group-item"><strong>The “Invisible Manager” concept.</strong> How the OS makes several programs appear to run at once, and what happens without it.</li>
-        <li class="list-group-item"><strong>Defining the boundary.</strong> Where hardware ends and the OS begins, and why programs need an OS to be portable.</li>
-        <li class="list-group-item"><strong>Resource competition.</strong> Two print jobs, one printer: who goes first, and by what criteria.</li>
-      </ul>
+      <button type="button" class="asg-cover" data-output="${o.id}" tabindex="-1" aria-hidden="true">${preview(o, 'paper-tall')}</button>
     </div></article>`).join('');
 
-  /* ---------- Featured works (Home) ---------- */
+  /* ---------- Featured submissions (Home) ---------- */
   $('#featuredGrid').innerHTML = FEATURED.map(byId).filter(Boolean).map(o => {
-    const m = MODULES.find(x => x.n === o.module);
-    const kind = o.type === 'assignment' ? 'Assignment' : `Module ${o.module} · ${o.label.replace('Progress Assessment', 'PA')}`;
+    const m = modOf(o.module);
     return `
     <div class="col-md-4 snap-item">
       <article class="card feat-card h-100">
         <div class="card-body d-flex flex-column">
           <div class="d-flex align-items-center gap-2 mb-3">
             <span class="feat-icon"><i class="bi ${o.type === 'assignment' ? 'bi-journal-text' : m.icon}" aria-hidden="true"></i></span>
-            <p class="feat-kind mb-0">${esc(kind)}</p>
+            <p class="feat-kind mb-0">${esc(o.type === 'assignment' ? 'Assignment' : `Module ${o.module} · ${shortLabel(o)}`)}</p>
           </div>
           <h3 class="feat-title">${esc(o.title)}</h3>
           <p class="feat-sum">${esc(o.summary)}</p>
-          <button type="button" class="btn btn-link feat-go mt-auto stretched-link" data-output="${o.id}">Read the work<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          <button type="button" class="btn btn-link feat-go mt-auto stretched-link" data-output="${o.id}">Read submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
         </div>
       </article>
     </div>`;
   }).join('');
 
-  /* ---------- Documents library ---------- */
-  $('#docGrid').innerHTML = DOCS.map(d => `
-    <div class="col-sm-6 col-lg-4">
+  /* ---------- Documents: the original files, each submission listed on its own ---------- */
+  $('#docGrid').innerHTML = FILES.map(f => {
+    const where = f.kind === 'assignment' ? 'Assignment' : `Module ${f.module} – ${modTitle(f.module)}`;
+    return `
+    <div class="col-lg-6">
       <article class="card doc-card h-100">
-        <button type="button" class="doc-cover" data-open-doc="${d.key}" aria-label="Open ${esc(d.name)} in the reader">${paperPreview(d)}</button>
         <div class="card-body d-flex flex-column">
-          <p class="doc-kind mb-1">${esc(docLabel(d))}</p>
-          <h3 class="doc-title">${esc(docTitle(d))}</h3>
-          <ul class="doc-outs list-unstyled">
-            ${d.outputs.map(o => `<li><i class="bi bi-dot" aria-hidden="true"></i>${esc(o.type === 'assignment' ? 'Assignment' : o.label.replace('Progress Assessment', 'PA'))} · ${esc(o.title)}</li>`).join('')}
-          </ul>
-          <div class="doc-actions mt-auto">
-            <button type="button" class="btn btn-primary" data-open-doc="${d.key}"><i class="bi bi-book" aria-hidden="true"></i>View document</button>
-            <a class="btn btn-outline-secondary" href="${esc(docHref(d.file))}" target="_blank" rel="noopener" aria-label="Original PDF of ${esc(d.name)} (opens in a new tab)"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>PDF</a>
-            <a class="btn btn-outline-secondary" href="${esc(dlHref(d.file))}" ${USE_LOCAL_DOCS ? 'download' : 'target="_blank" rel="noopener"'} aria-label="Download ${esc(d.name)}"><i class="bi bi-download" aria-hidden="true"></i>Download</a>
+          <div class="d-flex align-items-start gap-3 mb-3">
+            <span class="doc-glyph" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
+            <div class="min-w-0">
+              <h3 class="doc-title mb-1">${esc(f.name)}</h3>
+              <p class="doc-kind mb-0">${esc(where)} · ${plural(f.items.length, 'submission', 'submissions')}</p>
+            </div>
           </div>
+          <ul class="list-group doc-items mb-4">
+            ${f.items.map(o => `
+            <li class="list-group-item d-flex align-items-center gap-3">
+              <span class="doc-item-label">${esc(shortLabel(o))}</span>
+              <span class="flex-grow-1 min-w-0 doc-item-title">${esc(o.title)}</span>
+              <button type="button" class="btn btn-sm btn-outline-primary" data-output="${o.id}" aria-label="Read ${esc(o.label)}: ${esc(o.title)}">Read</button>
+            </li>`).join('')}
+          </ul>
+          <div class="doc-actions mt-auto">${fileActions(f.file)}</div>
         </div>
       </article>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 
-  /* ---------- Skills: one row per skill, with the outputs that show it ---------- */
-  const evLabel = o => o.type === 'assignment' ? 'Assignment' : `M${o.module} · PA ${o.label.replace('Progress Assessment ', '')}`;
+  /* ---------- Skills ---------- */
+  const evLabel = o => o.type === 'assignment' ? 'Assignment' : `M${o.module} · ${shortLabel(o)}`;
   $('#skillGrid').innerHTML = SKILLS.map((s, i) => {
     const ev = s.evidence.map(byId).filter(Boolean);
     return `
@@ -269,140 +300,104 @@
           </div>
         </div>
         <div class="col-lg-5">
-          <p class="ev-label mb-2">Demonstrated in</p>
+          <p class="ev-label mb-2">Shown in</p>
           <div class="ev d-flex flex-wrap gap-2">
             ${ev.map(o => `<button type="button" class="btn btn-sm btn-light" data-output="${o.id}" title="${esc(o.title)}"><i class="bi bi-file-earmark-text"></i>${esc(evLabel(o))}</button>`).join('')}
           </div>
         </div>
         <div class="col-lg-2">
-          <div class="skill-count"><span class="n">${ev.length}</span><span class="l">${ev.length === 1 ? 'output' : 'outputs'}</span></div>
+          <div class="skill-count"><span class="n">${ev.length}</span><span class="l">${ev.length === 1 ? 'submission' : 'submissions'}</span></div>
         </div>
       </div>
     </div>`;
   }).join('');
   $('#skillStats').innerHTML = [
-    [SKILLS.length, 'skill areas'], [assessments.length, 'progress assessments'], [assignments.length, assignments.length === 1 ? 'assignment' : 'assignments']
+    [SKILLS.length, 'skill areas'], [MODULES.length, 'modules covered'], [assessments.length + assignments.length, 'submissions as evidence']
   ].map(([n, l]) => `<div class="stat-pill"><span class="n">${n}</span><span class="l">${l}</span></div>`).join('');
 
-  /* ---------- Output viewer (modal) ---------- */
-  const modalEl = $('#outputModal');
-  const modal = new bootstrap.Modal(modalEl);
-  let current = 0;
+  /* ---------- Submission viewer (one full-screen viewer for every submission) ---------- */
+  const viewerEl = $('#viewer');
+  const viewer = new bootstrap.Modal(viewerEl);
+  const ORDER = [...assessments, ...assignments];       // module order, then the assignment
+  let cur = 0;
 
   const blockHTML = b => typeof b === 'string'
-    ? `<p>${b}</p>`                                   // trusted content from data.js (may hold <strong>/<em>)
+    ? `<p>${b}</p>`                                     // trusted content from data.js (may hold <strong>/<em>)
     : `<ol>${b.list.map(li => `<li>${li}</li>`).join('')}</ol>`;
+  const STEP_SOURCES = ['m1-pa2', 'm3-pa3', 'm4-pa4', 'm5-pa1'];   // answers that the module step strips come from
 
-  const fillModal = i => {
-    current = i;
-    const o = OUTPUTS[i];
-    const m = MODULES.find(x => x.n === o.module);
-    $('#outputKicker').textContent = o.type === 'assignment'
-      ? `Assignment · ${o.topic || ''}`
-      : `Module ${o.module} – ${modTitle(o.module)} · ${o.label}`;
-    $('#outputTitle').textContent = o.title;
+  // Table of contents (desktop) + picker (phones), grouped by module
+  const groups = [...MODULES.map(m => ({ h: `Module ${m.n} · ${m.title}`, items: pasOf(m.n) })), { h: 'Assignment', items: assignments }];
+  $('#vToc').innerHTML = groups.map(g => `
+    <p class="toc-group">${esc(g.h)}</p>
+    <div class="list-group list-group-flush">
+      ${g.items.map(o => `<button type="button" class="list-group-item list-group-item-action" data-viewer-go="${o.id}"><small>${esc(shortLabel(o))}</small>${esc(o.title)}</button>`).join('')}
+    </div>`).join('');
+  $('#vSelect').innerHTML = groups.map(g => `<optgroup label="${esc(g.h)}">${g.items.map(o => `<option value="${o.id}">${esc(shortLabel(o))} · ${esc(o.title)}</option>`).join('')}</optgroup>`).join('');
 
-    // Outputs whose answer is the source of the module's step strip
-    const showSteps = m && m.steps && ['m1-pa2', 'm3-pa3', 'm4-pa4', 'm5-pa1'].includes(o.id);
-
-    $('#outputBody').innerHTML = `
-      <div class="note-box">
-        <p class="tag"><i class="bi bi-pencil-square"></i> Portfolio note: written for this website, not part of the submission</p>
+  const show = i => {
+    cur = i;
+    const o = ORDER[i];
+    const m = modOf(o.module);
+    const f = fileOf(o);
+    $('#vKicker').textContent = kindLabel(o);
+    $('#vTitle').textContent = o.title;
+    $('#vPdf').href = docHref(o.file);
+    $('#vDl').href = dlHref(o.file);
+    if (USE_LOCAL_DOCS) $('#vDl').setAttribute('download', ''); else $('#vDl').target = '_blank';
+    $('#vPaper').innerHTML = `
+      <header class="paper-head">
+        <p class="paper-kicker">${esc(STUDENT.course)} · ${o.type === 'assignment' ? 'Assignment' : `Module ${o.module} – ${esc(m.title)}`}</p>
+        <h2 class="paper-title">${esc(o.title)}</h2>
+        <p class="paper-by">${esc(o.label)} · Submitted by ${esc(STUDENT.name)}, ${esc(STUDENT.section)}</p>
+        <p class="paper-file"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i>Original file: ${esc(o.file.name)}${f.items.length > 1 ? ` <span>(1 of ${f.items.length} submissions in this file)</span>` : ''}</p>
+      </header>
+      <details class="note-box" open>
+        <summary class="tag"><i class="bi bi-pencil-square" aria-hidden="true"></i> Portfolio note: written for this website, not part of the submission</summary>
         <div class="cao">
-          <div><h4>The challenge</h4><p>${esc(o.note.challenge)}</p></div>
-          <div><h4>The approach</h4><p>${esc(o.note.approach)}</p></div>
-          <div><h4>The outcome</h4><p>${esc(o.note.outcome)}</p></div>
+          <div><h4>The task</h4><p>${esc(o.note.challenge)}</p></div>
+          <div><h4>My approach</h4><p>${esc(o.note.approach)}</p></div>
+          <div><h4>The result</h4><p>${esc(o.note.outcome)}</p></div>
         </div>
-      </div>
-      ${showSteps ? `<div class="modal-steps">${stepsHTML(m.steps)}</div>` : ''}
-      <div class="orig-head">
-        <p class="orig-tag"><i class="bi bi-file-earmark-text"></i> Original submission</p>
-        <div class="d-flex flex-wrap gap-2">
-          <button type="button" class="btn btn-sm btn-outline-primary" data-open-doc="${docOf(o).key}"><i class="bi bi-book"></i>Open full document</button>
-          <a class="btn btn-sm btn-outline-secondary" href="${esc(docHref(o.file))}" target="_blank" rel="noopener">
-            <i class="bi bi-file-earmark-pdf"></i>Original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
-        </div>
-      </div>
+      </details>
+      ${m && m.steps && STEP_SOURCES.includes(o.id) ? `<div class="modal-steps">${stepsHTML(m.steps)}</div>` : ''}
+      <h3 class="orig-tag"><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Original submission</h3>
       <div class="orig">
         ${o.submission.map(s => `${s.q ? `<p class="q">${esc(s.q)}</p>` : ''}${s.a.map(blockHTML).join('')}`).join('')}
       </div>
-      <p class="fidelity">Reproduced from <em>${esc(o.file.name)}</em> as submitted by Kervie H. Haja. Only line breaks and list numbering lost in the PDF were restored; wording is unchanged.</p>`;
-    $('#outputCount').textContent = `${i + 1} of ${OUTPUTS.length}`;
-    $('#prevOutput').disabled = i === 0;
-    $('#nextOutput').disabled = i === OUTPUTS.length - 1;
-    $('#outputBody').scrollTop = 0;
+      <p class="fidelity">Reproduced from <em>${esc(o.file.name)}</em> as submitted. Only line breaks and list numbering lost in the PDF were restored; the wording is unchanged.</p>`;
+    document.querySelectorAll('#vToc [data-viewer-go]').forEach(b => {
+      const on = b.dataset.viewerGo === o.id;
+      b.classList.toggle('active', on);
+      if (on) { b.setAttribute('aria-current', 'true'); b.scrollIntoView({ block: 'nearest' }); } else b.removeAttribute('aria-current');
+    });
+    $('#vSelect').value = o.id;
+    $('#vCount').textContent = `${i + 1} of ${ORDER.length}`;
+    $('#vPrev').disabled = i === 0;
+    $('#vNext').disabled = i === ORDER.length - 1;
+    $('#vStage').scrollTop = 0;
+  };
+  const openSubmission = id => {
+    const i = ORDER.findIndex(o => o.id === id);
+    if (i < 0) return;
+    show(i);
+    if (!viewerEl.classList.contains('show')) viewer.show();
   };
 
   document.addEventListener('click', e => {
     const t = e.target.closest('[data-output]');
-    if (!t) return;
-    const i = OUTPUTS.findIndex(o => o.id === t.dataset.output);
-    if (i < 0) return;
-    fillModal(i);
-    modal.show();
+    if (t) { e.preventDefault(); openSubmission(t.dataset.output); return; }
+    const g = e.target.closest('[data-viewer-go]');
+    if (g) openSubmission(g.dataset.viewerGo);
   });
-  $('#prevOutput').addEventListener('click', () => current > 0 && fillModal(current - 1));
-  $('#nextOutput').addEventListener('click', () => current < OUTPUTS.length - 1 && fillModal(current + 1));
-  modalEl.addEventListener('keydown', e => {
-    if (e.key === 'ArrowLeft' && current > 0) fillModal(current - 1);
-    if (e.key === 'ArrowRight' && current < OUTPUTS.length - 1) fillModal(current + 1);
+  $('#vSelect').addEventListener('change', e => openSubmission(e.target.value));
+  $('#vPrev').addEventListener('click', () => cur > 0 && show(cur - 1));
+  $('#vNext').addEventListener('click', () => cur < ORDER.length - 1 && show(cur + 1));
+  viewerEl.addEventListener('keydown', e => {
+    if (e.target.matches('select, input, textarea')) return;
+    if (e.key === 'ArrowLeft' && cur > 0) show(cur - 1);
+    if (e.key === 'ArrowRight' && cur < ORDER.length - 1) show(cur + 1);
   });
-
-  /* ---------- Document reader (full-screen) ---------- */
-  const docModalEl = $('#docModal');
-  const docModal = new bootstrap.Modal(docModalEl);
-  let tocObserver = null;
-  const openDoc = (key, focusId) => {
-    const d = DOCS.find(x => x.key === key);
-    if (!d) return;
-    $('#docKicker').textContent = `${docLabel(d)} · ${outCountLabel(d.outputs.length)}`;
-    $('#docTitle').textContent = d.name;
-    $('#docPdf').href = docHref(d.file);
-    $('#docDl').href = dlHref(d.file);
-    if (USE_LOCAL_DOCS) $('#docDl').setAttribute('download', ''); else $('#docDl').target = '_blank';
-    $('#docToc').innerHTML = d.outputs.map(o => `
-      <a class="list-group-item list-group-item-action" href="#r-${o.id}" data-reader-jump="${o.id}">
-        <small>${esc(o.label)}</small>${esc(o.title)}</a>`).join('');
-    $('#docPaper').innerHTML = `
-      <header class="paper-head">
-        <p class="paper-kicker">${esc(STUDENT.course)} · ${esc(docLabel(d))}</p>
-        <h2 class="paper-title">${esc(docTitle(d))}</h2>
-        <p class="paper-by">Submitted by ${esc(STUDENT.name)} · ${esc(STUDENT.section)}</p>
-      </header>
-      ${d.outputs.map(o => `
-      <section class="paper-sec" id="r-${o.id}" aria-labelledby="rh-${o.id}">
-        <p class="paper-label">${esc(o.label)}</p>
-        <h3 class="paper-h" id="rh-${o.id}">${esc(o.title)}</h3>
-        <div class="orig">${o.submission.map(sb => `${sb.q ? `<p class="q">${esc(sb.q)}</p>` : ''}${sb.a.map(blockHTML).join('')}`).join('')}</div>
-      </section>`).join('')}
-      <p class="fidelity">Text reproduced from <em>${esc(d.name)}</em> as submitted. Only line breaks and list numbering lost in the PDF were restored; wording is unchanged.</p>`;
-    const stage = $('#docStage');
-    stage.scrollTop = 0;
-    if (tocObserver) tocObserver.disconnect();
-    tocObserver = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        document.querySelectorAll('#docToc .list-group-item').forEach(a => a.classList.toggle('active', a.dataset.readerJump === en.target.id.slice(2)));
-      });
-    }, { root: stage, rootMargin: '0px 0px -70% 0px' });
-    document.querySelectorAll('#docPaper .paper-sec').forEach(sec => tocObserver.observe(sec));
-    const first = $('#docToc .list-group-item'); if (first) first.classList.add('active');
-    if (modalEl.classList.contains('show')) {
-      modalEl.addEventListener('hidden.bs.modal', () => docModal.show(), { once: true });
-      modal.hide();
-    } else docModal.show();
-    if (focusId) docModalEl.addEventListener('shown.bs.modal', () => { const t = document.getElementById('r-' + focusId); if (t) stage.scrollTop = t.offsetTop - 12; }, { once: true });
-  };
-  document.addEventListener('click', e => {
-    const t = e.target.closest('[data-open-doc]');
-    if (t) { e.preventDefault(); openDoc(t.dataset.openDoc); return; }
-    const j = e.target.closest('[data-reader-jump]');
-    if (j) {
-      e.preventDefault(); e.stopPropagation();
-      const sec = document.getElementById('r-' + j.dataset.readerJump);
-      if (sec) { $('#docStage').scrollTo({ top: sec.offsetTop - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); sec.setAttribute('tabindex', '-1'); sec.focus({ preventScroll: true }); }
-    }
-  }, true);
 
   /* ---------- Course card → open matching module ---------- */
   document.addEventListener('click', e => {

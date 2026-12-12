@@ -500,6 +500,13 @@ const OUTPUTS = [
   }
 ];
 
+/* Course structure: how the five modules group into three stages (Course overview page). */
+const STAGES = [
+  { n: 1, title: 'The operating system', text: 'What the OS is, why it was needed, and how it shares the CPU.', modules: [1] },
+  { n: 2, title: 'Servers', text: 'What a server provides, the hardware behind it, and how to install one.', modules: [2, 3] },
+  { n: 3, title: 'Networks', text: 'The protocols that move data and the services that keep a network usable.', modules: [4, 5] }
+];
+
 /* Featured on the Home page (ids from OUTPUTS). */
 const FEATURED = ['a1', 'm4-pa4', 'm5-pa1'];
 

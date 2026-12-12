@@ -132,7 +132,7 @@
           </div>
           <figcaption class="portrait-cap"><span>Kervie H. Haja</span><span>BS Computer Science</span></figcaption>
         </figure>
-        <p class="hero-lead">I'm a fourth-year Computer Science student, and this is my academic portfolio for Operating Systems. It holds every progress assessment and assignment I submitted for the course, shown exactly as I wrote them.</p>
+        <p class="hero-lead">This is my academic portfolio for Operating Systems: every progress assessment and assignment I submitted, kept in its original wording, organised by module and paired with what I learned from it.</p>
         <div class="hero-cta">
           <a href="#modules" class="btn btn-primary btn-lg">Explore Portfolio<i class="bi bi-arrow-right"></i></a>
           <a href="#reflection" class="btn btn-outline-secondary btn-lg"><i class="bi bi-signpost-2"></i>View Academic Journey</a>
@@ -149,8 +149,8 @@
   <div class="featured">
     <div class="container-xl">
       <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
-        <h2 class="sec-title sec-title-sm mb-0">Featured works</h2>
-        <a class="link-more btn btn-link" href="#documents">All documents<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <h2 class="sec-title sec-title-sm mb-0">Featured submissions</h2>
+        <a class="link-more btn btn-link" href="#assessments">All progress assessments<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
       <div class="row grid-cards snap-row" id="featuredGrid"><!-- filled by script.js --></div>
     </div>
@@ -165,12 +165,19 @@
         <h2 class="sec-title">About me</h2>
         <p class="lead-ink">I'm <strong>Kervie H. Haja</strong>, a fourth-year student in the Bachelor of Science in Computer Science program, section BSCS 4-1.</p>
         <!-- EDIT: add a sentence or two in your own words about what draws you to computing. -->
-        <p>I like understanding what happens underneath the applications I use every day, and this course gave me the vocabulary for it. I built this portfolio so that my instructor, and anyone else who is interested, can see what I studied and how I explained it in my own words.</p>
+        <p>I built this portfolio as my record of CS 412, so that my instructor, and anyone else who is interested, can see what I studied and how I explained it.</p>
         <p>One rule guided how I answered: stay with the source material. When a question went further than the module did, I wrote about what the module covered and said so plainly, instead of filling the gap with something I could not support.</p>
         <div class="row g-3 mt-2 facts-row">
           <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-mortarboard" aria-hidden="true"></i>Program</p><p class="fact-v">BS Computer Science</p></div></div></div>
           <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-calendar3" aria-hidden="true"></i>Year &amp; section</p><p class="fact-v">4th year · BSCS 4-1</p></div></div></div>
           <div class="col-md-4"><div class="card fact h-100"><div class="card-body"><p class="fact-k"><i class="bi bi-cpu" aria-hidden="true"></i>Course</p><p class="fact-v">CS 412 – Operating Systems</p></div></div></div>
+        </div>
+
+        <h3 class="sub-title">How to read this portfolio</h3>
+        <div class="row g-3 read-guide">
+          <div class="col-md-4"><div class="guide"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><p class="guide-h">Original submissions</p><p class="guide-t">My answers exactly as submitted. Only line breaks and list numbering lost in the PDF were restored.</p></div></div>
+          <div class="col-md-4"><div class="guide"><i class="bi bi-pencil-square" aria-hidden="true"></i><p class="guide-h">Portfolio notes</p><p class="guide-t">Short notes on each task, my approach and the result, written for this website and labelled as such.</p></div></div>
+          <div class="col-md-4"><div class="guide"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><p class="guide-h">Original files</p><p class="guide-t">The PDFs the submissions come from, listed on the Documents page.</p></div></div>
         </div>
       </div>
     </div>
@@ -183,10 +190,10 @@
     <div class="row g-3 g-lg-4 align-items-end sec-head">
       <div class="col-lg-5"><h2 class="sec-title">Course overview</h2></div>
       <div class="col-lg-7">
-        <p>The course runs in three stages: the operating system itself, then the servers it runs on, then the protocols and services that connect them. Each card below is one module and opens its full page.</p>
+        <p>Five modules in three stages, from the operating system on one machine, to servers, to the network between them. Each module opens its own page.</p>
       </div>
     </div>
-    <div class="row grid-cards" id="courseCards"><!-- filled by script.js --></div>
+    <div class="row grid-cards stages" id="courseStages"><!-- filled by script.js --></div>
   </div>
 </section>
 
@@ -241,49 +248,67 @@
 <section id="reflection" class="band band-white">
   <div class="container-xl">
     <h2 class="visually-hidden">Learning reflection</h2>
-    <!-- EDIT: this reflection was drafted from the submitted work. Rewrite any part in your own voice. -->
+    <!-- EDIT: this reflection was drafted from your submitted work. Rewrite any part in your own voice. -->
     <div class="row g-4 g-xl-5">
       <div class="col-xl-8">
+        <p class="lead-ink refl-intro">Looking back over my submissions, CS 412 moved me from a single computer, to the servers that run on it, to the network that connects them. This is how that went, the two moments that shaped how I answered, and what I am taking forward.</p>
+
+        <h3 class="sub-title">My journey through the course</h3>
         <ol class="journey list-unstyled mb-0">
           <li class="journey-step">
             <span class="journey-node"><i class="bi bi-cpu" aria-hidden="true"></i></span>
             <div class="card journey-card"><div class="card-body">
-              <p class="journey-tag">Assignment &amp; Module 1 · Operating Systems</p>
-              <h3 class="journey-title">Understanding what the OS does</h3>
-              <p class="mb-0">The first assignment set the direction for the whole course. Explaining how one CPU can make a browser, a music player and a word processor all seem to run at once meant understanding that the OS is constantly switching between programs, fast enough that we never notice. From there, Module 1 gave me the history behind it: why operating systems were needed at all, how hardware moved through the generations, and how the CPU fetches, decodes and executes every instruction.</p>
+              <p class="journey-tag">Stage 1 · Module 1 and the assignment</p>
+              <h4 class="journey-title">Understanding what the OS does</h4>
+              <p class="mb-0">The assignment and Module 1 started with the operating system itself. Explaining how one CPU can make a browser, a music player and a word processor all seem to run at once meant understanding that the OS is constantly switching between programs, fast enough that we never notice. Module 1 then gave me the history behind it: why operating systems were needed at all, how hardware moved through the generations, and how the CPU fetches, decodes and executes every instruction.</p>
             </div></div>
           </li>
           <li class="journey-step">
             <span class="journey-node"><i class="bi bi-hdd-rack" aria-hidden="true"></i></span>
             <div class="card journey-card"><div class="card-body">
-              <p class="journey-tag">Modules 2–3 · Server Overview &amp; System Installation</p>
-              <h3 class="journey-title">From one computer to servers</h3>
-              <p class="mb-0">Modules 2 and 3 moved the focus from a single computer to servers. I learned to weigh what each server role gives an organization against what it costs when that server goes down. I also learned that small details like coloured memory slots and expansion slots decide how far a server can grow. Choosing hardware and an operating system for a server, then installing it step by step, showed me that a reliable system is planned before it is built.</p>
+              <p class="journey-tag">Stage 2 · Modules 2–3</p>
+              <h4 class="journey-title">From one computer to servers</h4>
+              <p class="mb-0">Modules 2 and 3 moved the focus from a single computer to servers. I learned to weigh what each server role gives an organization against what it costs when that server goes down, and that small details like coloured memory slots and expansion slots decide how far a server can grow. Choosing hardware and an operating system for a server, then installing it step by step, showed me that a reliable system is planned before it is built.</p>
             </div></div>
           </li>
           <li class="journey-step">
             <span class="journey-node"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
             <div class="card journey-card"><div class="card-body">
-              <p class="journey-tag">Modules 4–5 · Network Protocols and Services</p>
-              <h3 class="journey-title">Onto the network</h3>
+              <p class="journey-tag">Stage 3 · Modules 4–5</p>
+              <h4 class="journey-title">Onto the network</h4>
               <p class="mb-0">Modules 4 and 5 took me onto the network. TCP's acknowledgments, retransmission and three-way handshake explained why a web page or a file arrives complete. UDP explained why a video call would rather drop a packet than wait for it. DNS and DHCP showed me two services that work out of sight, turning names into addresses and giving every device its address automatically.</p>
             </div></div>
           </li>
-          <li class="journey-step">
-            <span class="journey-node"><i class="bi bi-compass" aria-hidden="true"></i></span>
-            <div class="card journey-card"><div class="card-body">
-              <p class="journey-tag">Looking ahead</p>
-              <h3 class="journey-title">What I'm taking with me</h3>
-              <p class="mb-0">One habit I kept throughout was answering from the material. When a question asked about six generations of computers but the module covered four, I wrote about the four and said so. I want to carry that into my work: explain clearly, stay accurate, and be honest about the limits of what I know. Server setup, network troubleshooting and documenting technical work are all places where this course will be directly useful.</p>
-              <!-- EDIT (optional): add a paragraph about a challenge you faced in the course, in your own words. -->
-            </div></div>
-          </li>
         </ol>
+
+        <h3 class="sub-title">Two moments that shaped my work</h3>
+        <div class="row g-3 moments">
+          <div class="col-md-6">
+            <article class="card moment h-100"><div class="card-body d-flex flex-column">
+              <p class="journey-tag">Module 1 · Progress Assessment 1</p>
+              <h4 class="journey-title">When the question went past the module</h4>
+              <p>The question asked for six generations of computers, but the module covered four. I wrote about those four and added a note saying so, rather than adding generations I could not support from the material. I kept that habit for the rest of the course.</p>
+              <button type="button" class="btn btn-link feat-go mt-auto" data-output="m1-pa1">See the submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            </div></article>
+          </div>
+          <div class="col-md-6">
+            <article class="card moment h-100"><div class="card-body d-flex flex-column">
+              <p class="journey-tag">Assignment · Resource competition</p>
+              <h4 class="journey-title">Defending my own rule</h4>
+              <p>Two print jobs, one printer: I had to choose an order and justify it. I put urgency first, then fairness by arrival, then file size. It was the one question where I had to defend a rule of my own instead of describing how something works.</p>
+              <button type="button" class="btn btn-link feat-go mt-auto" data-output="a1">See the submission<i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            </div></article>
+          </div>
+        </div>
+
+        <h3 class="sub-title">What I'm taking with me</h3>
+        <p class="refl-ahead">I want to keep answering the way I did here: explain clearly, stay accurate, and be honest about the limits of what I know. Server setup, network troubleshooting and documenting technical work are the places where this course will be most directly useful to me.</p>
+        <!-- EDIT (optional): add a paragraph about a challenge you faced in the course, in your own words. -->
       </div>
       <div class="col-xl-4">
-        <aside class="card takeaways">
+        <aside class="card takeaways" aria-labelledby="tkTitle">
           <div class="card-body">
-            <h3 class="takeaways-title"><i class="bi bi-lightbulb" aria-hidden="true"></i>Key takeaways</h3>
+            <h3 class="takeaways-title" id="tkTitle"><i class="bi bi-lightbulb" aria-hidden="true"></i>Key takeaways</h3>
             <ul class="list-group list-group-flush">
               <li class="list-group-item"><span class="tk-n">1</span><span>The OS creates the illusion of programs running at once by switching the CPU between them very quickly.</span></li>
               <li class="list-group-item"><span class="tk-n">2</span><span>A reliable server is planned before it is built: hardware, operating system, then installation.</span></li>
@@ -315,48 +340,38 @@
 
 <button type="button" class="btn btn-primary to-top d-xl-none" id="toTop" aria-label="Back to top" hidden><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
 
-<!-- ================= OUTPUT VIEWER (modal) ================= -->
-<div class="modal fade" id="outputModal" tabindex="-1" aria-labelledby="outputTitle" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-md-down">
-    <div class="modal-content">
-      <div class="modal-header">
-        <div>
-          <p class="modal-kicker" id="outputKicker"></p>
-          <h3 class="modal-title" id="outputTitle"></h3>
-        </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-      </div>
-      <div class="modal-body" id="outputBody"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" id="prevOutput"><i class="bi bi-chevron-left"></i>Previous</button>
-        <span class="modal-count" id="outputCount" aria-live="polite"></span>
-        <button type="button" class="btn btn-outline-secondary" id="nextOutput">Next<i class="bi bi-chevron-right"></i></button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ================= DOCUMENT READER (modal) ================= -->
-<div class="modal fade" id="docModal" tabindex="-1" aria-labelledby="docTitle" aria-hidden="true">
+<!-- ================= SUBMISSION VIEWER (full screen) ================= -->
+<div class="modal fade" id="viewer" tabindex="-1" aria-labelledby="vTitle" aria-hidden="true">
   <div class="modal-dialog modal-fullscreen">
     <div class="modal-content">
       <div class="modal-header reader-head">
-        <span class="doc-glyph" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
+        <span class="doc-glyph" aria-hidden="true"><i class="bi bi-file-earmark-text"></i></span>
         <div class="min-w-0 me-auto">
-          <p class="modal-kicker" id="docKicker"></p>
-          <h3 class="modal-title text-truncate" id="docTitle"></h3>
+          <p class="modal-kicker" id="vKicker"></p>
+          <h3 class="modal-title text-truncate" id="vTitle"></h3>
         </div>
         <div class="reader-actions">
-          <a class="btn btn-sm btn-outline-secondary" id="docPdf" href="#" target="_blank" rel="noopener" aria-label="View the original PDF"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Original PDF</span></a>
-          <a class="btn btn-sm btn-outline-secondary" id="docDl" href="#" rel="noopener" aria-label="Download the original PDF"><i class="bi bi-download" aria-hidden="true"></i><span>Download</span></a>
+          <a class="btn btn-sm btn-outline-secondary" id="vPdf" href="#" target="_blank" rel="noopener" aria-label="Open the original PDF (new tab)"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span>Original PDF</span></a>
+          <a class="btn btn-sm btn-outline-secondary" id="vDl" href="#" rel="noopener" aria-label="Download the original PDF"><i class="bi bi-download" aria-hidden="true"></i><span>Download</span></a>
         </div>
-        <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close reader"></button>
+        <button type="button" class="btn-close ms-2" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body p-0">
         <div class="reader">
-          <nav class="reader-toc" aria-label="In this document"><p class="reader-toc-h">In this document</p><div class="list-group list-group-flush" id="docToc"></div></nav>
-          <div class="reader-stage" id="docStage" tabindex="0"><div class="paper" id="docPaper"></div></div>
+          <nav class="reader-toc" aria-label="All submissions"><div id="vToc"></div></nav>
+          <div class="reader-stage" id="vStage" tabindex="0">
+            <div class="reader-pick">
+              <label class="visually-hidden" for="vSelect">Choose a submission</label>
+              <select class="form-select" id="vSelect"></select>
+            </div>
+            <article class="paper" id="vPaper" aria-live="polite"></article>
+          </div>
         </div>
+      </div>
+      <div class="modal-footer reader-foot">
+        <button type="button" class="btn btn-outline-secondary" id="vPrev"><i class="bi bi-chevron-left" aria-hidden="true"></i>Previous</button>
+        <span class="modal-count" id="vCount"></span>
+        <button type="button" class="btn btn-outline-secondary" id="vNext">Next<i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
     </div>
   </div>
