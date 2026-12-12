@@ -152,7 +152,7 @@
         <h2 class="sec-title sec-title-sm mb-0">Featured works</h2>
         <a class="link-more btn btn-link" href="#documents">All documents<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
       </div>
-      <div class="row g-3 snap-row" id="featuredGrid"><!-- filled by script.js --></div>
+      <div class="row grid-cards snap-row" id="featuredGrid"><!-- filled by script.js --></div>
     </div>
   </div>
 </section>
@@ -180,13 +180,13 @@
 <!-- ================= COURSE OVERVIEW ================= -->
 <section id="course" class="band band-white">
   <div class="container-xl">
-    <div class="row g-4 mb-4">
+    <div class="row g-3 g-lg-4 align-items-end sec-head">
       <div class="col-lg-5"><h2 class="sec-title">Course overview</h2></div>
       <div class="col-lg-7">
         <p>The course runs in three stages: the operating system itself, then the servers it runs on, then the protocols and services that connect them. Each card below is one module and opens its full page.</p>
       </div>
     </div>
-    <div class="row g-3" id="courseCards"><!-- filled by script.js --></div>
+    <div class="row grid-cards" id="courseCards"><!-- filled by script.js --></div>
   </div>
 </section>
 
@@ -206,7 +206,7 @@
       <div class="filter-row mb-0" role="group" aria-label="Filter by module" id="paFilters"><!-- filled by script.js --></div>
       <p class="pa-count mb-0" id="paCount" aria-live="polite"></p>
     </div>
-    <div class="row g-3" id="paGrid"><!-- filled by script.js --></div>
+    <div class="row grid-cards" id="paGrid"><!-- filled by script.js --></div>
   </div>
 </section>
 
@@ -222,7 +222,7 @@
 <section id="documents" class="band band-ice">
   <div class="container-xl">
     <h2 class="sec-title">Documents</h2>
-    <div class="row g-3 g-lg-4" id="docGrid"><!-- filled by script.js --></div>
+    <div class="row grid-cards" id="docGrid"><!-- filled by script.js --></div>
   </div>
 </section>
 
@@ -230,7 +230,7 @@
 <section id="skills" class="band band-ice">
   <div class="container-xl">
     <h2 class="visually-hidden">Skills and knowledge acquired</h2>
-    <div class="skill-stats d-flex flex-wrap gap-2 mb-4" id="skillStats"><!-- filled by script.js --></div>
+    <div class="skill-stats d-flex flex-wrap gap-2" id="skillStats"><!-- filled by script.js --></div>
     <div class="card skill-panel">
       <div class="list-group list-group-flush skill-list" id="skillGrid"><!-- filled by script.js --></div>
     </div>
@@ -317,7 +317,7 @@
 
 <!-- ================= OUTPUT VIEWER (modal) ================= -->
 <div class="modal fade" id="outputModal" tabindex="-1" aria-labelledby="outputTitle" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-md-down">
     <div class="modal-content">
       <div class="modal-header">
         <div>

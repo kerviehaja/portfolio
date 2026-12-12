@@ -25,6 +25,21 @@ Home (portrait, logo, introduction, featured works) · About me · Course overvi
 - **Portrait:** `assets/images/profile.webp` (transparent background works best).
 - **Original PDFs:** the "Original PDF" buttons link to Google Drive. Those files are currently private, so visitors will see a request-access page. Either share each file as "Anyone with the link can view", or copy the PDFs into `assets/documents/` with the names listed in `js/data.js` and set `USE_LOCAL_DOCS = true`.
 
+## Spacing and layout
+
+All spacing comes from tokens at the top of `css/style.css`: an 8-point scale (`--sp-4` … `--sp-104`) plus layout tokens that change per breakpoint, so each component has one rule:
+
+| Token | Phone | Tablet | Desktop |
+|---|---|---|---|
+| `--gutter` (side padding) | 20–24px | 32px | 48px |
+| `--section-y` (section spacing) | 56px | 72px | 88px |
+| `--card-pad` | 20px | 24px | 24px |
+| `--card-gap` | 16px | 24px | 24px |
+| `--read-w` (long-form text) | | | 720px |
+| `--content-max` | | | 1200px |
+
+Card grids use the `.grid-cards` class (gap = `--card-gap`).
+
 ## Mobile
 
 Phones get their own layout rather than a shrunken desktop: top bar with logo, name, theme toggle and menu; the portrait beside the course chips with the name as the headline; swipeable featured works and module tabs; compact course, assessment and skill cards; View document / PDF / Download controls; a floating back-to-top button; touch-friendly 44px targets; no hover-only effects; reduced-motion support. Checked at 320, 360, 375, 390, 414, 430, 768, 1024 and 1440px wide, plus phone landscape, in both themes.
