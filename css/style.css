@@ -1120,3 +1120,21 @@ p { margin-bottom: var(--p-gap); }
   #sideNav { padding-top: 0; }
   #sideNav > .sb-group:first-child { margin-top: 0; }
 }
+
+/* Phone/tablet menu: one rhythm for every gap, one left edge for every label */
+@media (max-width: 1199.98px) {
+  :root { --menu-gap: 12px; --menu-indent: 12px; }       /* indent = the links' own inner padding */
+  .sb-head { padding: var(--menu-gap) calc(var(--chrome-pad) + var(--menu-indent)); }
+  .sidebar .sb-inner { padding: var(--menu-gap) var(--chrome-pad); }
+  #sideNav { padding: 0; gap: 2px; }
+  .sb-group { margin: var(--menu-gap) var(--menu-indent) 4px; }
+  #sideNav > .sb-group:first-child { margin-top: 0; }
+  .sb-nav .nav-link { padding-left: var(--menu-indent); padding-right: var(--menu-indent); }
+  .sb-foot { padding-top: var(--menu-gap); margin-top: auto; }
+  .sb-foot .sb-group { margin-top: 0; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) { :root { --menu-gap: 16px; } }
+@media (max-width: 1199.98px) {
+  .sb-group { margin-top: calc(var(--menu-gap) - 2px); }        /* minus the 2px gap between links */
+  .sb-foot { padding-top: var(--menu-gap); }
+}
