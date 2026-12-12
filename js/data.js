@@ -27,6 +27,14 @@ const STUDENT = {
   course: 'CS 412 – Operating Systems'
 };
 
+/* Social media links shown at the right end of the desktop header.
+   EDIT: replace the Facebook and Instagram links with your own profile URLs. */
+const SOCIAL = [
+  { name: 'Facebook',  icon: 'bi-facebook',  url: 'https://www.facebook.com/' },   // EDIT: your Facebook profile
+  { name: 'GitHub',    icon: 'bi-github',    url: 'https://github.com/kerviehaja' },
+  { name: 'Instagram', icon: 'bi-instagram', url: 'https://www.instagram.com/' }   // EDIT: your Instagram profile
+];
+
 const MODULES = [
   {
     n: 1, id: 'm1', icon: 'bi-cpu', title: 'Operating Systems',

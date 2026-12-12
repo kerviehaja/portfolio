@@ -32,25 +32,38 @@
 
 
 <!-- ================= NAVIGATION =================
-     One sidebar: fixed on the left from 1200px up, slide-in (offcanvas) below that. -->
-<header class="topbar d-xl-none">
-  <a class="tb-brand" href="#home" aria-label="Kervie H. Haja – Home"><img class="tb-logo" src="assets/images/logo-badge.webp" alt="" width="520" height="532"></a>
+     Desktop (≥1200px): full-width Bootstrap navbar on top (logo · breadcrumb · social links)
+     with the sidebar pinned below it on the left.
+     Phones/tablets: compact top bar; the same sidebar slides in from the right (offcanvas). -->
+
+<!-- Desktop header -->
+<nav class="navbar app-header fixed-top d-none d-xl-flex" aria-label="Site header">
+  <a class="navbar-brand app-brand" href="#home" aria-label="Kervie H. Haja – Home">
+    <img src="assets/images/logo-badge.webp" alt="" width="520" height="532">
+  </a>
+  <ol class="breadcrumb app-crumb mb-0">
+    <li class="breadcrumb-item">CS 412 Portfolio</li>
+    <li class="breadcrumb-item active" aria-current="page" id="dbTitle">Home</li>
+  </ol>
+  <div class="ms-auto d-flex align-items-center gap-2" id="socialLinks" role="navigation" aria-label="Social media"></div>
+</nav>
+
+<!-- Phone / tablet top bar -->
+<nav class="navbar topbar fixed-top d-xl-none" aria-label="Site header">
+  <a class="navbar-brand tb-brand" href="#home" aria-label="Kervie H. Haja – Home"><img class="tb-logo" src="assets/images/logo-badge.webp" alt="" width="520" height="532"></a>
   <div class="d-flex align-items-center gap-2">
-    <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch colour theme"><i class="bi bi-moon-stars"></i></button>
-    <button type="button" class="icon-btn" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation"><i class="bi bi-list"></i></button>
+    <button type="button" class="btn btn-outline-light btn-icon" data-theme-toggle aria-label="Switch colour theme"><i class="bi bi-moon-stars"></i></button>
+    <button type="button" class="btn btn-outline-light btn-icon" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Open navigation"><i class="bi bi-list"></i></button>
   </div>
-</header>
+</nav>
 
-<aside class="offcanvas-xl offcanvas-end sidebar" tabindex="-1" id="sidebar" aria-label="Site navigation">
-  <div class="sb-inner">
-    <div class="sb-head">
-      <a href="#home" class="sb-id" aria-label="Kervie H. Haja – Home">
-        <img class="sb-logo" src="assets/images/logo-badge.webp" alt="" width="520" height="532">
-      </a>
-      <button type="button" class="btn-close btn-close-white d-xl-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close navigation"></button>
-    </div>
-
-    <nav id="sideNav" class="sb-nav" aria-label="Sections">
+<aside class="offcanvas-xl offcanvas-end sidebar" tabindex="-1" id="sidebar" aria-labelledby="sidebarLabel" data-bs-theme="dark">
+  <div class="offcanvas-header sb-head d-xl-none">
+    <h2 class="offcanvas-title sb-title" id="sidebarLabel">Menu</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Close navigation"></button>
+  </div>
+  <div class="offcanvas-body sb-inner">
+    <nav id="sideNav" class="nav nav-pills flex-column sb-nav" aria-label="Sections">
       <p class="sb-group">Overview</p>
       <a class="nav-link" href="#home"><i class="bi bi-house"></i>Home</a>
       <a class="nav-link" href="#about"><i class="bi bi-person"></i>About me</a>
@@ -61,15 +74,17 @@
       <a class="nav-link" href="#labs"><i class="bi bi-pc-display"></i>Laboratory activities</a>
       <a class="nav-link" href="#assignments"><i class="bi bi-journal-text"></i>Assignments</a>
       <p class="sb-group">Growth</p>
-      <a class="nav-link" href="#skills"><i class="bi bi-stars"></i>Skills acquired</a>
+      <a class="nav-link" href="#skills"><i class="bi bi-award"></i>Skills acquired</a>
       <a class="nav-link" href="#reflection"><i class="bi bi-chat-quote"></i>Learning reflection</a>
     </nav>
 
     <div class="sb-foot">
       <p class="sb-group mb-2">Appearance</p>
-      <div class="theme-switch" role="group" aria-label="Colour theme">
-        <button type="button" data-set-theme="light" aria-pressed="false"><i class="bi bi-sun"></i>Light</button>
-        <button type="button" data-set-theme="dark" aria-pressed="false"><i class="bi bi-moon-stars"></i>Dark</button>
+      <div class="btn-group w-100 theme-switch" role="group" aria-label="Colour theme">
+        <input type="radio" class="btn-check" name="theme" id="themeLight" value="light" autocomplete="off">
+        <label class="btn btn-outline-light" for="themeLight"><i class="bi bi-sun"></i>Light</label>
+        <input type="radio" class="btn-check" name="theme" id="themeDark" value="dark" autocomplete="off">
+        <label class="btn btn-outline-light" for="themeDark"><i class="bi bi-moon-stars"></i>Dark</label>
       </div>
     </div>
   </div>
@@ -81,13 +96,13 @@
 <header id="home" class="hero">
   <div class="container-xl">
     <div class="row align-items-center g-4 g-lg-5">
-      <div class="col-lg-7 col-xxl-6">
+      <div class="col-lg-7">
         <p class="hero-kicker">CS 412 – Operating Systems · BSCS 4-1</p>
         <h1 class="hero-name">Kervie<br>H. Haja</h1>
         <p class="hero-lead">This portfolio documents my learning journey in Operating Systems: from how an OS manages the CPU, through servers and their installation, to the protocols and services that keep a network running. Every answer shown here is my own submitted work.</p>
         <div class="d-flex flex-wrap gap-3">
-          <a href="#modules" class="btn btn-accent btn-lg">Explore My Portfolio<i class="bi bi-arrow-right"></i></a>
-          <a href="#reflection" class="btn btn-ghost btn-lg"><i class="bi bi-journal-richtext"></i>View My Academic Journey</a>
+          <a href="#modules" class="btn btn-primary btn-lg">Explore My Portfolio<i class="bi bi-arrow-right"></i></a>
+          <a href="#reflection" class="btn btn-outline-light btn-lg"><i class="bi bi-journal-richtext"></i>View My Academic Journey</a>
         </div>
         <dl class="hero-stats">
           <div><dt id="statModules">5</dt><dd>modules</dd></div>
@@ -95,7 +110,7 @@
           <div><dt id="statAsg">–</dt><dd>assignment</dd></div>
         </dl>
       </div>
-      <div class="col-lg-5 col-xxl-6">
+      <div class="col-lg-5">
         <!-- Hero picture: the course as a signal passing through five modules -->
         <figure class="hero-art" aria-label="Illustration: a signal passing through the five course modules">
           <svg viewBox="0 0 560 460" role="img" aria-hidden="true">
@@ -143,12 +158,12 @@
         <!-- EDIT: add a sentence or two in your own words about what draws you to computing. -->
         <p>CS 412 – Operating Systems asked me to look underneath the applications I use every day: how the operating system shares one CPU among many programs, what a server needs in order to serve, and how devices find and talk to each other on a network.</p>
         <p>I built this portfolio to keep a clear record of that work. It collects my progress assessments and assignment for the course, organized by module, so my instructor and anyone else can see what I studied and how I explained it.</p>
-        <dl class="facts">
-          <div><dt>Program</dt><dd>BS Computer Science</dd></div>
-          <div><dt>Year &amp; section</dt><dd>4th year · BSCS 4-1</dd></div>
-          <div><dt>Course</dt><dd>CS 412 – Operating Systems</dd></div>
-          <div><dt>Portfolio type</dt><dd>Web-based academic portfolio</dd></div>
-        </dl>
+        <div class="row g-3 mt-2 facts-row">
+          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k">Program</p><p class="fact-v">BS Computer Science</p></div></div></div>
+          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k">Year &amp; section</p><p class="fact-v">4th year · BSCS 4-1</p></div></div></div>
+          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k">Course</p><p class="fact-v">CS 412 – Operating Systems</p></div></div></div>
+          <div class="col-6"><div class="card fact h-100"><div class="card-body"><p class="fact-k">Portfolio type</p><p class="fact-v">Web-based academic portfolio</p></div></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -243,6 +258,7 @@
         <p class="mb-0">BSCS 4-1 · CS 412 – Operating Systems · Academic Portfolio</p>
       </div>
       <div class="col-md-5 text-md-end">
+        <div class="d-flex gap-2 justify-content-md-end mb-3 foot-social" id="footSocial" role="navigation" aria-label="Social media"></div>
         <nav class="foot-links" aria-label="Footer">
           <a href="#modules">Modules</a><a href="#assessments">Assessments</a><a href="#reflection">Reflection</a><a href="#home">Back to top</a>
         </nav>
@@ -253,7 +269,6 @@
   </div>
 </footer>
 
-<button type="button" class="to-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
 
 <!-- ================= OUTPUT VIEWER (modal) ================= -->
 <div class="modal fade" id="outputModal" tabindex="-1" aria-labelledby="outputTitle" aria-hidden="true">
@@ -268,9 +283,9 @@
       </div>
       <div class="modal-body" id="outputBody"></div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-ghost-ink" id="prevOutput"><i class="bi bi-chevron-left"></i>Previous</button>
+        <button type="button" class="btn btn-outline-secondary" id="prevOutput"><i class="bi bi-chevron-left"></i>Previous</button>
         <span class="modal-count" id="outputCount" aria-live="polite"></span>
-        <button type="button" class="btn btn-ghost-ink" id="nextOutput">Next<i class="bi bi-chevron-right"></i></button>
+        <button type="button" class="btn btn-outline-secondary" id="nextOutput">Next<i class="bi bi-chevron-right"></i></button>
       </div>
     </div>
   </div>

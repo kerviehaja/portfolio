@@ -29,16 +29,26 @@
     wave.innerHTML = bars.join('');
   }
 
+  /* ---------- Social links (desktop header) ---------- */
+  const socialHTML = SOCIAL.map(x => `
+    <a class="btn btn-outline-light btn-icon social-link" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(x.name)}" title="${esc(x.name)}">
+      <i class="bi ${esc(x.icon)}" aria-hidden="true"></i>
+    </a>`).join('');
+  $('#socialLinks').innerHTML = socialHTML;   // desktop header
+  $('#footSocial').innerHTML = socialHTML;    // footer (phones / tablets)
+
   /* ---------- Course overview cards ---------- */
   $('#courseCards').innerHTML = MODULES.map(m => `
     <div class="col-sm-6 col-lg">
-      <a class="course-card" href="#mod-${m.id}" data-open-module="${m.id}">
-        <div class="d-flex justify-content-between align-items-start">
-          <span class="num">${m.n}</span><i class="bi ${m.icon}" aria-hidden="true"></i>
+      <a class="card course-card h-100 text-decoration-none" href="#mod-${m.id}" data-open-module="${m.id}">
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between align-items-start">
+            <span class="num">${m.n}</span><i class="bi ${m.icon} fs-4" aria-hidden="true"></i>
+          </div>
+          <h3 class="card-title">${esc(m.title)}</h3>
+          <p class="card-text"><span class="badge rounded-pill text-bg-secondary-soft">${OUTPUTS.filter(o => o.module === m.n && o.type === 'assessment').length} progress assessments</span></p>
+          <span class="go mt-auto">Open module <i class="bi bi-arrow-right"></i></span>
         </div>
-        <h3>${esc(m.title)}</h3>
-        <p>${OUTPUTS.filter(o => o.module === m.n && o.type === 'assessment').length} progress assessments</p>
-        <span class="go">Open module <i class="bi bi-arrow-right"></i></span>
       </a>
     </div>`).join('');
 
@@ -64,17 +74,19 @@
             <div class="col-lg-7">
               <p>${esc(m.intro)}</p>
               <p class="mini-h">Topics covered</p>
-              <ul class="topic-list">${m.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+              <div class="d-flex flex-wrap gap-2">${m.topics.map(t => `<span class="badge rounded-pill topic-badge">${esc(t)}</span>`).join('')}</div>
               ${m.steps ? `<p class="mini-h">At a glance</p>${stepsHTML(m.steps)}` : ''}
               <p class="gained"><strong>Knowledge gained.</strong> ${esc(m.gained)}</p>
             </div>
             <div class="col-lg-5">
               <p class="mini-h mt-0">Outputs in this module</p>
+              <div class="list-group out-list">
               ${outs.map(o => `
-                <button type="button" class="out-btn" data-output="${o.id}">
-                  <span><small>${esc(o.label)}</small>${esc(o.title)}</span>
-                  <i class="bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                <button type="button" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3" data-output="${o.id}">
+                  <span><small class="d-block text-body-secondary">${esc(o.label)}</small>${esc(o.title)}</span>
+                  <i class="bi bi-chevron-right" aria-hidden="true"></i>
                 </button>`).join('')}
+              </div>
               <p class="mini-h">Laboratory activities</p>
               <p class="small mb-0" style="color:var(--muted)">No laboratory activity in the available records is linked to this module.</p>
             </div>
@@ -88,17 +100,19 @@
   const filters = [{ v: 'all', t: 'All modules', c: assessments.length },
     ...MODULES.map(m => ({ v: String(m.n), t: `Module ${m.n}`, c: assessments.filter(o => o.module === m.n).length }))];
   $('#paFilters').innerHTML = filters.map((f, i) =>
-    `<button type="button" class="chip" data-filter="${f.v}" aria-pressed="${i === 0}">${f.t}<span class="chip-count">${f.c}</span></button>`).join('');
+    `<button type="button" class="btn btn-outline-secondary rounded-pill filter-btn${i === 0 ? ' active' : ''}" data-filter="${f.v}" aria-pressed="${i === 0}">${f.t}<span class="badge rounded-pill ms-2">${f.c}</span></button>`).join('');
 
   const renderPA = f => {
     const list = assessments.filter(o => f === 'all' || String(o.module) === f);
     $('#paGrid').innerHTML = list.map(o => `
       <div class="col-sm-6 col-lg-4 col-xl-3">
-        <button type="button" class="pa-card" data-output="${o.id}">
-          <span class="pa-meta"><span class="pa-badge">Module ${o.module}</span>${esc(o.label)}</span>
-          <h3>${esc(o.title)}</h3>
-          <p>${esc(o.summary)}</p>
-          <span class="go">Read submission <i class="bi bi-arrow-right"></i></span>
+        <button type="button" class="card pa-card h-100 w-100 text-start" data-output="${o.id}">
+          <div class="card-body d-flex flex-column">
+            <span class="pa-meta"><span class="badge text-bg-dark pa-badge">Module ${o.module}</span>${esc(o.label)}</span>
+            <h3 class="card-title">${esc(o.title)}</h3>
+            <p class="card-text">${esc(o.summary)}</p>
+            <span class="go mt-auto">Read submission <i class="bi bi-arrow-right"></i></span>
+          </div>
         </button>
       </div>`).join('');
   };
@@ -106,16 +120,16 @@
   $('#paFilters').addEventListener('click', e => {
     const b = e.target.closest('[data-filter]');
     if (!b) return;
-    document.querySelectorAll('#paFilters .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    document.querySelectorAll('#paFilters .filter-btn').forEach(c => { c.setAttribute('aria-pressed', c === b); c.classList.toggle('active', c === b); });
     renderPA(b.dataset.filter);
   });
 
   /* ---------- Labs ---------- */
   const labHTML = l => `
     <div class="col-md-6">
-      <article class="lab-card">
+      <article class="card lab-card h-100"><div class="card-body">
         <div class="d-flex justify-content-between align-items-start gap-2">
-          <h3 class="mb-0">${esc(l.title)}</h3><span class="lab-status">${esc(l.status)}</span>
+          <h3 class="card-title mb-0">${esc(l.title)}</h3><span class="badge rounded-pill text-bg-primary">${esc(l.status)}</span>
         </div>
         <dl>
           <dt>Related module</dt><dd>${l.module ? `Module ${l.module} – ${esc(modTitle(l.module))}` : 'Not identified in the available records'}</dd>
@@ -127,48 +141,48 @@
           ${l.reflection ? `<dt>Reflection</dt><dd>${esc(l.reflection)}</dd>` : ''}
         </dl>
         ${l.screenshots.length ? `<div class="lab-gallery mt-3">${l.screenshots.map(s => `<img src="${esc(s.src)}" alt="${esc(s.alt)}">`).join('')}</div>` : ''}
-        ${l.missing ? `<p class="small mt-3 mb-0" style="color:#a9c9d4"><i class="bi bi-info-circle me-1"></i>${esc(l.missing)}</p>` : ''}
-      </article>
+        ${l.missing ? `<div class="alert alert-info-soft small mt-3 mb-0 d-flex gap-2" role="note"><i class="bi bi-info-circle"></i><span>${esc(l.missing)}</span></div>` : ''}
+      </div></article>
     </div>`;
   $('#labGrid').innerHTML = LABS.map(labHTML).join('') + `
     <div class="col-md-6">
-      <div class="lab-empty">
+      <div class="card lab-empty h-100"><div class="card-body d-flex flex-column justify-content-center">
         <i class="bi bi-plus-square-dotted" aria-hidden="true"></i>
         <p class="mb-1"><strong style="color:#fff">More activities will appear here.</strong></p>
         <p class="small mb-0">The class tracker shows no other laboratory submissions under this name yet.</p>
-      </div>
+      </div></div>
     </div>`;
 
   /* ---------- Assignments ---------- */
   $('#asgList').innerHTML = assignments.map(o => `
-    <article class="asg">
+    <article class="card asg-card"><div class="card-body asg">
       <div>
         <p class="pa-meta mb-1">${esc(o.label)} · ${esc(o.topic || '')}</p>
         <h3>${esc(o.title)}</h3>
         <p>${esc(o.summary)}</p>
         <div class="d-flex flex-wrap gap-2 mt-3">
-          <button type="button" class="btn btn-accent" data-output="${o.id}">Read the submission<i class="bi bi-arrow-right"></i></button>
-          <a class="btn btn-ghost-ink" href="${esc(docHref(o.file))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i>Original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
+          <button type="button" class="btn btn-primary" data-output="${o.id}">Read the submission<i class="bi bi-arrow-right"></i></button>
+          <a class="btn btn-outline-secondary" href="${esc(docHref(o.file))}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i>Original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
         </div>
       </div>
-      <ul class="q-list">
-        <li><strong>The “Invisible Manager” concept.</strong> How the OS makes several programs appear to run at once, and what happens without it.</li>
-        <li><strong>Defining the boundary.</strong> Where hardware ends and the OS begins, and why programs need an OS to be portable.</li>
-        <li><strong>Resource competition.</strong> Two print jobs, one printer: who goes first, and by what criteria.</li>
+      <ul class="list-group list-group-flush q-list">
+        <li class="list-group-item"><strong>The “Invisible Manager” concept.</strong> How the OS makes several programs appear to run at once, and what happens without it.</li>
+        <li class="list-group-item"><strong>Defining the boundary.</strong> Where hardware ends and the OS begins, and why programs need an OS to be portable.</li>
+        <li class="list-group-item"><strong>Resource competition.</strong> Two print jobs, one printer: who goes first, and by what criteria.</li>
       </ul>
-    </article>`).join('');
+    </div></article>`).join('');
 
   /* ---------- Skills ---------- */
   $('#skillGrid').innerHTML = SKILLS.map(s => `
     <div class="col-sm-6 col-lg-3">
-      <article class="skill">
+      <article class="card skill h-100"><div class="card-body d-flex flex-column">
         <i class="bi ${s.icon}" aria-hidden="true"></i>
-        <h3>${esc(s.name)}</h3>
-        <p>${esc(s.text)}</p>
-        <div class="ev" aria-label="Evidence">
-          ${s.evidence.map(id => { const o = byId(id); return o ? `<button type="button" data-output="${o.id}"><i class="bi bi-file-earmark-text"></i>${o.type === 'assignment' ? 'Assignment' : `M${o.module} ${esc(o.label.replace('Progress Assessment', 'PA'))}`}</button>` : ''; }).join('')}
+        <h3 class="card-title">${esc(s.name)}</h3>
+        <p class="card-text">${esc(s.text)}</p>
+        <div class="ev mt-auto" aria-label="Evidence">
+          ${s.evidence.map(id => { const o = byId(id); return o ? `<button type="button" class="btn btn-sm btn-light" data-output="${o.id}"><i class="bi bi-file-earmark-text"></i>${o.type === 'assignment' ? 'Assignment' : `M${o.module} ${esc(o.label.replace('Progress Assessment', 'PA'))}`}</button>` : ''; }).join('')}
         </div>
-      </article>
+      </div></article>
     </div>`).join('');
 
   /* ---------- Output viewer (modal) ---------- */
@@ -204,7 +218,7 @@
       ${showSteps ? `<div class="modal-steps">${stepsHTML(m.steps)}</div>` : ''}
       <div class="orig-head">
         <p class="orig-tag"><i class="bi bi-file-earmark-text"></i> Original submission</p>
-        <a class="btn btn-sm btn-ghost-ink" href="${esc(docHref(o.file))}" target="_blank" rel="noopener">
+        <a class="btn btn-sm btn-outline-secondary" href="${esc(docHref(o.file))}" target="_blank" rel="noopener">
           <i class="bi bi-file-earmark-pdf"></i>Open original PDF<i class="bi bi-box-arrow-up-right ext"></i></a>
       </div>
       <div class="orig">
@@ -278,7 +292,9 @@
         l.classList.toggle('active', on);
         if (on) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
       });
-      document.title = `${navLinks.find(l => l.classList.contains('active')).textContent.trim()} · Kervie H. Haja · CS 412`;
+      const pageName = navLinks.find(l => l.classList.contains('active')).textContent.trim();
+      document.title = `${pageName} · Kervie H. Haja · CS 412`;
+      $('#dbTitle').textContent = pageName;
     }
     const target = document.getElementById(id);
     if (target && target !== view) {
@@ -317,30 +333,21 @@
   window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if (viewOf(id)) showView(id, false); });
 
   /* ---------- Light / dark theme ---------- */
+  document.addEventListener('change', e => {
+    if (e.target.matches('input[name="theme"]')) applyTheme(e.target.value, true);
+  });
   const root = document.documentElement;
   const applyTheme = (t, save) => {
     root.setAttribute('data-theme', t);
     root.setAttribute('data-bs-theme', t);
-    document.querySelectorAll('[data-set-theme]').forEach(b => b.setAttribute('aria-pressed', b.dataset.setTheme === t));
+    document.querySelectorAll('input[name="theme"]').forEach(r => { r.checked = r.value === t; });
     document.querySelectorAll('[data-theme-toggle] i').forEach(i => { i.className = t === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars'; });
     document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'));
     if (save) { try { localStorage.setItem('cs412-theme', t); } catch (e) { /* storage unavailable */ } }
   };
   applyTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
   document.addEventListener('click', e => {
-    const set = e.target.closest('[data-set-theme]');
-    if (set) applyTheme(set.dataset.setTheme, true);
     if (e.target.closest('[data-theme-toggle]')) applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
-  });
-
-  /* ---------- Back to top ---------- */
-  const toTop = $('#toTop');
-  const onScroll = () => toTop.classList.toggle('show', window.scrollY > 600);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  toTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    ($('.sb-id') || document.body).focus({ preventScroll: true });
   });
 
 }
