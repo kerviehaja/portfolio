@@ -1089,3 +1089,12 @@ body[data-bg="ink"]   { background: var(--ink); }
 body[data-bg="ice"]   { background: var(--ice); }
 body[data-bg="white"] { background: var(--white); }
 :root[data-theme="dark"] body[data-bg="white"] { background: #06222e; }
+
+/* Phones / tablets: no kicker or big name on Home (the logo in the top bar already shows it) */
+@media (max-width: 1199.98px) {
+  .hero .hero-kicker { display: none; }
+  .hero .hero-name {               /* kept for screen readers, hidden visually */
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+}
