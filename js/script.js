@@ -487,7 +487,9 @@
   const toTop = $('#toTop');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let toTopTick = false;
-  const syncToTop = () => { toTopTick = false; toTop.hidden = window.scrollY < 560; };
+  let footerVisible = false;   // hide the button while the footer is on screen, so it never covers it
+  const syncToTop = () => { toTopTick = false; toTop.hidden = window.scrollY < 560 || footerVisible; };
+  new IntersectionObserver(([en]) => { footerVisible = en.isIntersecting; syncToTop(); }).observe(document.querySelector('.site-footer'));
   window.addEventListener('scroll', () => { if (!toTopTick) { toTopTick = true; requestAnimationFrame(syncToTop); } }, { passive: true });
   toTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
