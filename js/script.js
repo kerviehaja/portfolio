@@ -1,6 +1,6 @@
 /* =========================================================================
    CS 412 Portfolio · rendering + interactions
-   Reads content from js/data.js (STUDENT, MODULES, OUTPUTS, LABS, SKILLS).
+   Reads content from js/data.js (STUDENT, SOCIAL, MODULES, OUTPUTS, SKILLS).
    ========================================================================= */
 {
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -89,7 +89,6 @@
               <div class="module-stats">
                 <div><span class="n">${outs.length}</span><span class="l">outputs</span></div>
                 <div><span class="n">${m.topics.length}</span><span class="l">topics</span></div>
-                <div><span class="n">0</span><span class="l">lab activities linked</span></div>
               </div>
             </header>
             <div class="card-body module-body">
@@ -114,7 +113,6 @@
                       <i class="bi bi-chevron-right" aria-hidden="true"></i>
                     </button>`).join('')}
                   </div>
-                  <p class="lab-note"><i class="bi bi-info-circle" aria-hidden="true"></i>No laboratory activity in the available records is linked to this module.</p>
                 </div>
               </div>
             </div>
@@ -165,35 +163,6 @@
     document.querySelectorAll('#paFilters .filter-btn').forEach(c => { c.setAttribute('aria-pressed', c === b); c.classList.toggle('active', c === b); });
     renderPA(b.dataset.filter);
   });
-
-  /* ---------- Labs ---------- */
-  const labHTML = l => `
-    <div class="col-md-6">
-      <article class="card lab-card h-100"><div class="card-body">
-        <div class="d-flex justify-content-between align-items-start gap-2">
-          <h3 class="card-title mb-0">${esc(l.title)}</h3><span class="badge rounded-pill text-bg-primary">${esc(l.status)}</span>
-        </div>
-        <dl>
-          <dt>Related module</dt><dd>${l.module ? `Module ${l.module} – ${esc(modTitle(l.module))}` : 'Not identified in the available records'}</dd>
-          <dt>Submitted file</dt><dd>${esc(l.fileName)}</dd>
-          <dt>Source</dt><dd>${esc(l.source)}</dd>
-          ${l.objective ? `<dt>Objective</dt><dd>${esc(l.objective)}</dd>` : ''}
-          ${l.procedure ? `<dt>Procedure</dt><dd>${esc(l.procedure)}</dd>` : ''}
-          ${l.results ? `<dt>Results</dt><dd>${esc(l.results)}</dd>` : ''}
-          ${l.reflection ? `<dt>Reflection</dt><dd>${esc(l.reflection)}</dd>` : ''}
-        </dl>
-        ${l.screenshots.length ? `<div class="lab-gallery mt-3">${l.screenshots.map(s => `<img src="${esc(s.src)}" alt="${esc(s.alt)}">`).join('')}</div>` : ''}
-        ${l.missing ? `<div class="alert alert-info-soft small mt-3 mb-0 d-flex gap-2" role="note"><i class="bi bi-info-circle"></i><span>${esc(l.missing)}</span></div>` : ''}
-      </div></article>
-    </div>`;
-  $('#labGrid').innerHTML = LABS.map(labHTML).join('') + `
-    <div class="col-md-6">
-      <div class="card lab-empty h-100"><div class="card-body d-flex flex-column justify-content-center">
-        <i class="bi bi-plus-square-dotted" aria-hidden="true"></i>
-        <p class="mb-1"><strong style="color:#fff">More activities will appear here.</strong></p>
-        <p class="small mb-0">The class tracker shows no other laboratory submissions under this name yet.</p>
-      </div></div>
-    </div>`;
 
   /* ---------- Assignments ---------- */
   $('#asgList').innerHTML = assignments.map(o => `
@@ -437,8 +406,8 @@
       const v = currentView;
       const dark = root.getAttribute('data-theme') === 'dark' || (v && (v.classList.contains('hero') || v.classList.contains('band-ink')));
       return dark
-        ? { line: '127,214,240', lineA: .22, node: 'rgba(201,230,239,.55)' }
-        : { line: '6,34,46',     lineA: .14, node: 'rgba(6,34,46,.32)' };
+        ? { line: '96,165,250', lineA: .22, node: 'rgba(214,218,227,.55)' }
+        : { line: '11,13,18',     lineA: .14, node: 'rgba(11,13,18,.32)' };
     };
 
     const draw = () => {
@@ -468,13 +437,13 @@
         if (pointer.on) {
           const d = Math.hypot(a.x - pointer.x, a.y - pointer.y);
           if (d < REACH) {
-            ctx.strokeStyle = `rgba(255,46,126,${(1 - d / REACH) * .5})`;
+            ctx.strokeStyle = `rgba(37,99,235,${(1 - d / REACH) * .5})`;
             ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(pointer.x, pointer.y); ctx.stroke();
           }
         }
       }
       for (const n of nodes) {
-        ctx.fillStyle = n.hot ? 'rgba(255,46,126,.85)' : pal.node;
+        ctx.fillStyle = n.hot ? 'rgba(37,99,235,.85)' : pal.node;
         ctx.beginPath(); ctx.arc(n.x, n.y, n.hot ? n.r + .8 : n.r, 0, Math.PI * 2); ctx.fill();
       }
     };

@@ -496,23 +496,6 @@ const OUTPUTS = [
 ];
 
 /* -------------------------------------------------------------------------
-   Laboratory activities
-   Only what the records show. Add a lab by copying the object below and
-   filling in objective / procedure / screenshots (assets/images/...).
-   ------------------------------------------------------------------------- */
-const LABS = [
-  {
-    id: 'lab1', title: 'Laboratory Activity 1',
-    module: null,          // not identifiable from the available records
-    status: 'Submitted',
-    fileName: 'OPERATING SYSTEM.pdf',
-    source: 'Recorded under your name in the class tracker “Laboratory Activities BSCS 4-1”.',
-    missing: 'The submitted file is not in the connected Google Drive, so its objective, procedure, screenshots and results are not shown here yet.',
-    objective: null, procedure: null, screenshots: [], results: null, reflection: null
-  }
-];
-
-/* -------------------------------------------------------------------------
    Skills — every skill points to the outputs that demonstrate it.
    ------------------------------------------------------------------------- */
 const SKILLS = [
